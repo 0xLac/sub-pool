@@ -618,8 +618,10 @@ def main() -> int:
             clash_region_names.setdefault(r, []).append(name)
 
     order = [r for r in order if region_names.get(r)]
-    url = "http://www.gstatic.com/generate_204"
+    url = "https://www.gstatic.com/generate_204"
 
+    def rc(r):
+        return "other" if r == "OTHER" else r.lower()
 
     (OUT / "v2ray-base64.txt").write_text(
         base64.b64encode("\n".join(out_links).encode()).decode() + "\n")
@@ -627,20 +629,35 @@ def main() -> int:
     (OUT / "singbox.json").write_text(json.dumps({
         "log": {"level": "info", "timestamp": True},
         "experimental": {
-            "clash_api": {"external_controller": "127.0.0.1:9090"}
+            "clash_api": {
+                "external_controller": "127.0.0.1:9090",
+                "external_ui": "ui",
+                "external_ui_download_url": "https://github.com/MetaCubeX/metacubexd/archive/refs/heads/gh-pages.zip",
+                "external_ui_download_detour": "direct",
+            },
+            "cache_file": {"enabled": True},
         },
         "inbounds": [{"type": "mixed", "tag": "mixed-in", "listen": "127.0.0.1", "listen_port": 2080}],
         "outbounds": sb_outs + [
-            {"type": "urltest", "tag": "auto", "outbounds": names,
-             "url": url, "interval": "5m", "tolerance": 50},
+            {"type": "urltest", "tag": "all-auto", "outbounds": names,
+             "url": url, "interval": "1m", "tolerance": 50},
+            {"type": "selector", "tag": "all", "outbounds": names},
         ] + [
-            {"type": "urltest", "tag": region_label(r), "outbounds": region_names[r],
-             "url": url, "interval": "5m", "tolerance": 50}
+            {"type": "urltest", "tag": f"{rc(r)}-auto", "outbounds": region_names[r],
+             "url": url, "interval": "1m", "tolerance": 50}
+            for r in order
+        ] + [
+            {"type": "selector", "tag": rc(r), "outbounds": region_names[r]}
             for r in order
         ] + [
             {"type": "selector", "tag": "proxy",
-             "outbounds": ["auto"] + [region_label(r) for r in order] + names + ["direct"],
-             "default": "auto"},
+             "outbounds": [rc(r) for r in order] + [f"{rc(r)}-auto" for r in order]
+                          + ["all-auto", "all", "direct"],
+             "default": "all-auto"},
+            {"type": "selector", "tag": "GLOBAL",
+             "outbounds": ["direct", "proxy"] + [rc(r) for r in order]
+                          + [f"{rc(r)}-auto" for r in order],
+             "default": "direct"},
             {"type": "direct", "tag": "direct"},
         ],
         "route": {"final": "proxy", "auto_detect_interface": True},
