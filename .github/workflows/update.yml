@@ -24,7 +24,7 @@ jobs:
           python-version: "3.12"
 
       - name: install deps
-        run: pip install --quiet pyyaml
+        run: pip install --quiet pyyaml aioquic
 
       - name: update
         run: python3 update.py

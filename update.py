@@ -26,9 +26,9 @@ ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "output"
 SOURCES = ROOT / "sources.txt"
 
-MAX_TEST = 1200      # max candidates to latency-test per run
-MAX_KEEP = 150       # max nodes kept in outputs
-CONCURRENCY = 96
+MAX_TEST = 2500      # max candidates to latency-test per run
+MAX_KEEP = 300       # max nodes kept in outputs
+CONCURRENCY = 128
 TIMEOUT = 1.5
 UA = "Mozilla/5.0 (compatible; sub-pool/1.0)"
 
@@ -235,48 +235,58 @@ def tcp_ping(node):
 
 
 UDP_TYPES = {"hysteria2"}
-UDP_PLACEHOLDER_MS = 150
 
 
-def udp_ping(node):
-    """QUIC nodes (hysteria2) never accept TCP, so probe with a UDP poke instead."""
-    host, port = node["server"], node["port"]
-    fam = socket.AF_INET6 if ":" in host else socket.AF_INET
-    s = socket.socket(fam, socket.SOCK_DGRAM)
-    s.settimeout(TIMEOUT)
+def quic_ping_batch(nodes, concurrency=32, timeout=3.0):
+    """hysteria2 runs over QUIC: do a real QUIC/TLS handshake to measure RTT."""
+    if not nodes:
+        return []
     try:
-        s.connect((host, port))
-        s.send(b"\x00" * 32)
-        try:
-            s.recv(64)
-        except ConnectionRefusedError:
-            return None
-        except Exception:
-            pass  # timeout = no ICMP reject, treat as alive
-        return UDP_PLACEHOLDER_MS
+        import asyncio
+        import ssl
+        from aioquic.asyncio.client import connect
+        from aioquic.quic.configuration import QuicConfiguration
+    except Exception as e:
+        print(f"[warn] aioquic unavailable, dropping {len(nodes)} QUIC nodes ({e})", file=sys.stderr)
+        return [None] * len(nodes)
+
+    async def one(n, sem):
+        cfg = QuicConfiguration(is_client=True, alpn_protocols=["h3"],
+                                server_name=n.get("sni") or n["server"])
+        cfg.verify_mode = ssl.CERT_NONE
+        t0 = time.time()
+        async with sem:
+            try:
+                cm = connect(n["server"], n["port"], configuration=cfg, wait_connected=True)
+                await asyncio.wait_for(cm.__aenter__(), timeout=timeout)
+                await cm.__aexit__(None, None, None)
+                return int((time.time() - t0) * 1000)
+            except Exception:
+                return None
+
+    async def run():
+        sem = asyncio.Semaphore(concurrency)
+        return await asyncio.gather(*[one(n, sem) for n in nodes])
+
+    try:
+        return asyncio.run(run())
     except Exception:
-        return None
-    finally:
-        s.close()
+        return [None] * len(nodes)
 
 
 def ping(node):
-    if node["type"] in UDP_TYPES:
-        return udp_ping(node)
     return tcp_ping(node)
 
 
-KEEP_TYPES = {"vmess", "vless", "hysteria2", "anytls", "naive", "snell", "wireguard"}
-LINK_PREFIXES = ("vmess://", "vless://", "hysteria2://", "hy2://", "anytls://",
+KEEP_TYPES = {"vless", "trojan", "hysteria2", "anytls", "naive", "snell", "wireguard"}
+LINK_PREFIXES = ("vless://", "trojan://", "hysteria2://", "hy2://", "anytls://",
                  "naive+https://", "snell://", "wireguard://", "wg://")
-
-
-TYPE_QUOTA = {"vless": 60, "hysteria2": 30, "vmess": 40, "anytls": 10,
-              "naive": 5, "snell": 5, "wireguard": 5}
+TYPE_QUOTA = {"vless": 120, "trojan": 60, "hysteria2": 60, "anytls": 20,
+              "naive": 10, "snell": 10, "wireguard": 10}
 
 
 def proto_rank(n):
-    """Lower is better: reality > vision > anytls > hysteria2 > others > vmess."""
+    """Lower is better: reality > vision > anytls > hysteria2 > others."""
     t = n["type"]
     if t == "vless":
         if (n.get("security") or "") == "reality":
@@ -284,7 +294,7 @@ def proto_rank(n):
         if norm_flow(n.get("flow")) == "xtls-rprx-vision":
             return 1
         return 4
-    return {"anytls": 2, "hysteria2": 3, "vmess": 5}.get(t, 4)
+    return {"anytls": 2, "hysteria2": 3, "trojan": 4}.get(t, 4)
 
 
 # ---------------------------------------------------------------- regions
@@ -544,10 +554,16 @@ def main() -> int:
     if len(nodes) > MAX_TEST:
         nodes = random.sample(nodes, MAX_TEST)
 
+    quic_nodes = [n for n in nodes if n["type"] in UDP_TYPES]
+    tcp_nodes = [n for n in nodes if n["type"] not in UDP_TYPES]
     with ThreadPoolExecutor(max_workers=CONCURRENCY) as ex:
-        lat = list(ex.map(ping, nodes))
-
-    alive = [(d, n) for d, n in zip(lat, nodes) if d is not None]
+        tcp_lat = list(ex.map(tcp_ping, tcp_nodes))
+    quic_lat = quic_ping_batch(quic_nodes)
+    alive = [(d, n) for d, n in zip(tcp_lat, tcp_nodes) if d is not None]
+    alive += [(d, n) for d, n in zip(quic_lat, quic_nodes) if d is not None]
+    print(f"[ping] {len(alive)} alive of {len(nodes)} tested "
+          f"(tcp {sum(1 for x in tcp_lat if x is not None)}/{len(tcp_nodes)}, "
+          f"quic {sum(1 for x in quic_lat if x is not None)}/{len(quic_nodes)})")
     # per-protocol quotas so one protocol can't crowd the others out entirely
     # (rank before latency inside each bucket)
     by_type = {}
@@ -563,7 +579,6 @@ def main() -> int:
         spare.sort(key=lambda x: (proto_rank(x[1]), x[0]))
         kept.extend(spare[: MAX_KEEP - len(kept)])
     alive = kept[:MAX_KEEP]
-    print(f"[ping] {len(alive)} alive of {len(nodes)} tested")
 
     OUT.mkdir(exist_ok=True)
     if not alive:
