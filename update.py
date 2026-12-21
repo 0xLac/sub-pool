@@ -736,6 +736,15 @@ def main() -> int:
     }, ensure_ascii=False, indent=1) + "\n")
 
     import yaml
+    # inline ad rules: remote rule-provider needs a download at load time and
+    # fails hard on mobile when raw.githubusercontent.com is unreachable
+    clash_ads_rules = []
+    if ads_rule:
+        clash_ads_rules += [f"DOMAIN,{d},REJECT" for d in ads_rule.get("domain", [])]
+        clash_ads_rules += [f"DOMAIN-SUFFIX,{d},REJECT" for d in ads_rule.get("domain_suffix", [])]
+        clash_ads_rules += [f"DOMAIN-KEYWORD,{d},REJECT" for d in ads_rule.get("domain_keyword", [])]
+        clash_ads_rules += [f"IP-CIDR,{d},REJECT,no-resolve" for d in ads_rule.get("ip_cidr", [])]
+        print(f"[ads] clash inline rules: {len(clash_ads_rules)}")
     clash = {
         "mixed-port": 7890,
         "allow-lan": False,
@@ -763,16 +772,7 @@ def main() -> int:
              "interval": 300, "tolerance": 50, "proxies": clash_region_names[r]}
             for r in order if clash_region_names.get(r)
         ],
-        "rule-providers": {
-            "AWAvenue-Ads-Rule": {
-                "type": "http",
-                "behavior": "domain",
-                "url": "https://raw.githubusercontent.com/TG-Twilight/AWAvenue-Ads-Rule/main/Filters/AWAvenue-Ads-Rule-Clash.yaml",
-                "path": "./ruleset/AWAvenue-Ads-Rule.yaml",
-                "interval": 86400,
-            }
-        },
-        "rules": ["RULE-SET,AWAvenue-Ads-Rule,REJECT", "MATCH,PROXY"],
+        "rules": clash_ads_rules + ["MATCH,PROXY"],
     }
     (OUT / "clash.yaml").write_text(yaml.safe_dump(clash, allow_unicode=True, sort_keys=False))
 
