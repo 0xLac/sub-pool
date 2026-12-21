@@ -1,26 +1,38 @@
 {
- "updated": "2026-12-21T10:28:49Z",
+ "updated": "2026-12-21T10:31:02Z",
  "nodes": 150,
- "median_ms": 41,
+ "median_ms": 385,
  "regions": {
+  "HK": 6,
+  "TW": 3,
   "JP": 7,
-  "SG": 2,
-  "US": 89,
-  "KR": 1,
-  "GB": 4,
-  "DE": 7,
-  "NL": 3,
-  "FR": 1,
-  "CA": 20,
-  "AU": 1,
+  "SG": 6,
+  "US": 24,
+  "KR": 2,
+  "GB": 6,
+  "DE": 14,
+  "NL": 7,
+  "FR": 3,
+  "CA": 8,
+  "IN": 1,
   "LK": 2,
-  "CO": 1,
+  "CH": 6,
+  "ES": 4,
+  "FI": 1,
+  "IT": 6,
+  "MO": 2,
   "MX": 2,
-  "OTHER": 10
+  "PL": 1,
+  "RO": 1,
+  "SA": 1,
+  "SE": 7,
+  "VN": 1,
+  "OTHER": 29
  },
  "types": {
-  "vless": 54,
-  "vmess": 96
+  "vless": 116,
+  "anytls": 5,
+  "hysteria2": 29
  },
  "clash_nodes": 150
 }
