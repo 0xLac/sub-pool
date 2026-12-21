@@ -393,7 +393,9 @@ def region_label(code: str) -> str:
 # ---------------------------------------------------------------- exporters
 def clean_name(name: str, i: int) -> str:
     s = "".join(ch for ch in (name or "") if ch.isprintable() and ch not in "\r\n\t")
-    s = s.replace("|", "/").replace(",", " ").strip()
+    # strip URL-breaking characters so clients can PATCH /proxies/<tag> safely
+    s = re.sub(r'[#/\\?&=%:@\[\]{}<>"\'`|^~;,*]', ' ', s)
+    s = re.sub(r'\s+', ' ', s).strip()
     s = s[:36] or "node"
     return f"{i:03d}-{s}"
 
@@ -637,7 +639,19 @@ def main() -> int:
             },
             "cache_file": {"enabled": True},
         },
-        "inbounds": [{"type": "mixed", "tag": "mixed-in", "listen": "127.0.0.1", "listen_port": 2080}],
+        "inbounds": [
+            {"type": "tun", "address": ["172.19.0.0/30", "fdfe:dcba:9876::0/126"],
+             "stack": "mixed", "auto_route": True,
+             "platform": {"http_proxy": {"enabled": True, "server": "127.0.0.1", "server_port": 7890}}},
+            {"type": "mixed", "tag": "mixed-in", "listen": "127.0.0.1", "listen_port": 7890},
+        ],
+        "dns": {
+            "servers": [
+                {"tag": "ali", "type": "https", "server": "223.5.5.5"},
+                {"tag": "google", "type": "https", "server": "8.8.8.8", "detour": "proxy"},
+            ],
+            "rules": [],
+        },
         "outbounds": sb_outs + [
             {"type": "urltest", "tag": "all-auto", "outbounds": names,
              "url": url, "interval": "1m", "tolerance": 50},
@@ -657,10 +671,22 @@ def main() -> int:
             {"type": "selector", "tag": "GLOBAL",
              "outbounds": ["direct", "proxy"] + [rc(r) for r in order]
                           + [f"{rc(r)}-auto" for r in order],
-             "default": "direct"},
+             "default": "proxy"},
             {"type": "direct", "tag": "direct"},
         ],
-        "route": {"final": "proxy", "auto_detect_interface": True},
+        "route": {
+            "auto_detect_interface": True,
+            "default_domain_resolver": {"server": "ali"},
+            "rules": [
+                {"action": "sniff"},
+                {"type": "logical", "mode": "or",
+                 "rules": [{"port": 53}, {"protocol": "dns"}], "action": "hijack-dns"},
+                {"ip_is_private": True, "action": "route", "outbound": "direct"},
+                {"clash_mode": "Global", "action": "route", "outbound": "GLOBAL"},
+                {"clash_mode": "Direct", "action": "route", "outbound": "direct"},
+            ],
+            "final": "proxy",
+        },
     }, ensure_ascii=False, indent=1) + "\n")
 
     import yaml
