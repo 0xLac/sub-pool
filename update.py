@@ -486,13 +486,16 @@ def to_singbox(n, tag):
 def to_clash(n, name):
     p = {"name": name, "type": n["type"], "server": n["server"], "port": n["port"], "udp": True}
     t = n["type"]
-    if (n.get("net") or "tcp").lower() in ("xhttp", "splithttp"):
+    net = (n.get("net") or "tcp").lower()
+    if net in ("xhttp", "splithttp"):
         return None
+    if net == "raw":
+        net = "tcp"
     if t == "vmess":
         p.update({"uuid": n["uuid"], "alterId": n.get("aid", 0), "cipher": n.get("scy") or "auto"})
         if n.get("tls"):
             p.update({"tls": True, "servername": n.get("sni") or n["server"], "skip-cert-verify": True})
-        p["network"] = (n.get("net") or "tcp").lower()
+        p["network"] = net
         if p["network"] == "ws":
             p["ws-opts"] = {"path": n.get("path") or "/", "headers": {"Host": n.get("host") or n["server"]}}
     elif t == "vless":
@@ -505,14 +508,14 @@ def to_clash(n, name):
             p["client-fingerprint"] = n.get("fp") or "chrome"
         elif p["tls"]:
             p["skip-cert-verify"] = True
-        p["network"] = (n.get("net") or "tcp").lower()
+        p["network"] = net
         if p["network"] == "ws":
             p["ws-opts"] = {"path": n.get("path") or "/", "headers": {"Host": n.get("host") or n["server"]}}
         elif p["network"] == "grpc":
             p["grpc-opts"] = {"grpc-service-name": n.get("path") or ""}
     elif t == "trojan":
         p.update({"password": n["password"], "sni": n.get("sni") or n["server"], "skip-cert-verify": True})
-        p["network"] = (n.get("net") or "tcp").lower()
+        p["network"] = net
         if p["network"] == "ws":
             p["ws-opts"] = {"path": n.get("path") or "/", "headers": {"Host": n.get("host") or n["server"]}}
     elif t == "ss":
