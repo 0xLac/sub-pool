@@ -1,14 +1,26 @@
 {
- "updated": "2026-12-21T10:08:56Z",
+ "updated": "2026-12-21T10:28:49Z",
  "nodes": 150,
- "median_ms": 26,
+ "median_ms": 41,
  "regions": {
+  "JP": 7,
   "SG": 2,
-  "US": 99,
-  "DE": 1,
-  "NL": 2,
-  "CA": 36,
+  "US": 89,
+  "KR": 1,
+  "GB": 4,
+  "DE": 7,
+  "NL": 3,
+  "FR": 1,
+  "CA": 20,
+  "AU": 1,
   "LK": 2,
-  "OTHER": 8
- }
+  "CO": 1,
+  "MX": 2,
+  "OTHER": 10
+ },
+ "types": {
+  "vless": 54,
+  "vmess": 96
+ },
+ "clash_nodes": 150
 }
