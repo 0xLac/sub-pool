@@ -486,6 +486,8 @@ def to_singbox(n, tag):
 def to_clash(n, name):
     p = {"name": name, "type": n["type"], "server": n["server"], "port": n["port"], "udp": True}
     t = n["type"]
+    if (n.get("net") or "tcp").lower() in ("xhttp", "splithttp"):
+        return None
     if t == "vmess":
         p.update({"uuid": n["uuid"], "alterId": n.get("aid", 0), "cipher": n.get("scy") or "auto"})
         if n.get("tls"):
@@ -716,6 +718,16 @@ def main() -> int:
         "allow-lan": False,
         "mode": "rule",
         "log-level": "info",
+        "dns": {
+            "enable": True,
+            "ipv6": False,
+            "enhanced-mode": "fake-ip",
+            "fake-ip-range": "198.18.0.1/16",
+            "fake-ip-filter": ["*.lan", "*.local", "+.msftconnecttest.com", "+.msftncsi.com"],
+            "default-nameserver": ["223.5.5.5", "119.29.29.29"],
+            "nameserver": ["https://223.5.5.5/dns-query", "https://1.12.12.12/dns-query"],
+            "proxy-server-nameserver": ["https://223.5.5.5/dns-query"],
+        },
         "proxies": clash_proxies,
         "proxy-groups": [
             {"name": "PROXY", "type": "select",
