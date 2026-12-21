@@ -271,6 +271,10 @@ LINK_PREFIXES = ("vmess://", "vless://", "hysteria2://", "hy2://", "anytls://",
                  "naive+https://", "snell://", "wireguard://", "wg://")
 
 
+TYPE_QUOTA = {"vless": 60, "hysteria2": 30, "vmess": 40, "anytls": 10,
+              "naive": 5, "snell": 5, "wireguard": 5}
+
+
 def proto_rank(n):
     """Lower is better: reality > vision > anytls > hysteria2 > others > vmess."""
     t = n["type"]
@@ -544,10 +548,21 @@ def main() -> int:
         lat = list(ex.map(ping, nodes))
 
     alive = [(d, n) for d, n in zip(lat, nodes) if d is not None]
-    # keep the best protocols first, then lowest latency; otherwise QUIC nodes
-    # (fixed placeholder delay) get cut off by fast TCP nodes on the runner
-    alive.sort(key=lambda x: (proto_rank(x[1]), x[0]))
-    alive = alive[:MAX_KEEP]
+    # per-protocol quotas so one protocol can't crowd the others out entirely
+    # (rank before latency inside each bucket)
+    by_type = {}
+    for d, n in alive:
+        by_type.setdefault(n["type"], []).append((d, n))
+    kept, spare = [], []
+    for t, items in by_type.items():
+        items.sort(key=lambda x: (proto_rank(x[1]), x[0]))
+        q = TYPE_QUOTA.get(t, 5)
+        kept.extend(items[:q])
+        spare.extend(items[q:])
+    if len(kept) < MAX_KEEP:
+        spare.sort(key=lambda x: (proto_rank(x[1]), x[0]))
+        kept.extend(spare[: MAX_KEEP - len(kept)])
+    alive = kept[:MAX_KEEP]
     print(f"[ping] {len(alive)} alive of {len(nodes)} tested")
 
     OUT.mkdir(exist_ok=True)
