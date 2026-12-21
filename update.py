@@ -282,6 +282,14 @@ def clean_name(name: str, i: int) -> str:
     return f"{i:03d}-{s}"
 
 
+def norm_flow(f):
+    """Xray accepts xtls-rprx-vision-udp443; sing-box / mihomo only take xtls-rprx-vision."""
+    f = (f or "").strip()
+    if f.endswith("-udp443"):
+        f = f[: -len("-udp443")]
+    return f if f == "xtls-rprx-vision" else ""
+
+
 def sb_transport(n):
     net = (n.get("net") or "tcp").lower()
     if net == "ws":
@@ -309,8 +317,9 @@ def to_singbox(n, tag):
             o["tls"] = {"enabled": True, "server_name": n.get("sni") or n["server"], "insecure": True}
     elif t == "vless":
         o.update({"type": "vless", "uuid": n["uuid"]})
-        if n.get("flow"):
-            o["flow"] = n["flow"]
+        fl = norm_flow(n.get("flow"))
+        if fl:
+            o["flow"] = fl
         tr = sb_transport(n)
         if tr:
             o["transport"] = tr
@@ -352,8 +361,9 @@ def to_clash(n, name):
             p["ws-opts"] = {"path": n.get("path") or "/", "headers": {"Host": n.get("host") or n["server"]}}
     elif t == "vless":
         p.update({"uuid": n["uuid"], "tls": (n.get("security") or "none") != "none", "servername": n.get("sni") or n["server"]})
-        if n.get("flow"):
-            p["flow"] = n["flow"]
+        fl = norm_flow(n.get("flow"))
+        if fl:
+            p["flow"] = fl
         if n.get("security") == "reality":
             p["reality-opts"] = {"public-key": n.get("pbk") or "", "short-id": n.get("sid") or ""}
             p["client-fingerprint"] = n.get("fp") or "chrome"
