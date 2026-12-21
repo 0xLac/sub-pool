@@ -704,7 +704,7 @@ def main() -> int:
             "rule_set": [
                 {"tag": "AWAvenue-Ads-Rule", "type": "remote", "format": "source",
                  "url": "https://raw.githubusercontent.com/TG-Twilight/AWAvenue-Ads-Rule/main/Filters/AWAvenue-Ads-Rule-Singbox.json",
-                 "download_detour": "direct", "update_interval": "1d"},
+                 "http_client": {"detour": "direct"}, "update_interval": "1d"},
             ],
             "final": "proxy",
         },
