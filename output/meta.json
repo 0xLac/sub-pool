@@ -1,10 +1,10 @@
 {
- "updated": "2026-12-21T10:03:08Z",
+ "updated": "2026-12-21T10:08:56Z",
  "nodes": 150,
- "median_ms": 24,
+ "median_ms": 26,
  "regions": {
-  "SG": 3,
-  "US": 98,
+  "SG": 2,
+  "US": 99,
   "DE": 1,
   "NL": 2,
   "CA": 36,
