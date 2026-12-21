@@ -640,7 +640,8 @@ def main() -> int:
             "rules": [],
         },
         "outbounds": sb_outs + [
-            {"type": "urltest", "tag": "all-auto", "outbounds": names,
+            {"type": "urltest", "tag": "all-auto",
+             "outbounds": [f"{rc(r)}-auto" for r in order],
              "url": url, "interval": "1m", "tolerance": 50},
             {"type": "selector", "tag": "all", "outbounds": names},
         ] + [
@@ -688,13 +689,22 @@ def main() -> int:
              "proxies": ["AUTO"] + [region_label(r) for r in order] + ["DIRECT"]},
             {"name": "AUTO", "type": "url-test", "url": url,
              "interval": 300, "tolerance": 50,
-             "proxies": [n for r in order for n in clash_region_names.get(r, [])]},
+             "proxies": [region_label(r) for r in order]},
         ] + [
             {"name": region_label(r), "type": "url-test", "url": url,
              "interval": 300, "tolerance": 50, "proxies": clash_region_names[r]}
             for r in order if clash_region_names.get(r)
         ],
-        "rules": ["MATCH,PROXY"],
+        "rule-providers": {
+            "AWAvenue-Ads-Rule": {
+                "type": "http",
+                "behavior": "domain",
+                "url": "https://raw.githubusercontent.com/TG-Twilight/AWAvenue-Ads-Rule/main/Filters/AWAvenue-Ads-Rule-Clash.yaml",
+                "path": "./ruleset/AWAvenue-Ads-Rule.yaml",
+                "interval": 86400,
+            }
+        },
+        "rules": ["RULE-SET,AWAvenue-Ads-Rule,REJECT", "MATCH,PROXY"],
     }
     (OUT / "clash.yaml").write_text(yaml.safe_dump(clash, allow_unicode=True, sort_keys=False))
 

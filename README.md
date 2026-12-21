@@ -21,8 +21,12 @@
 
 - 节点按「地区 + 延迟」排序，同地区的编号连续
 - Clash：`PROXY` 里可选 `AUTO` 或具体地区组（`日本 JP`、`美国 US`…），每个地区组是 url-test 自动择优
-- sing-box：每个地区两个组 —— `<code>`（selector，手动挑节点）和 `<code>-auto`（urltest，按延迟自动切换）；另有 `all`（全部节点）、`all-auto`（全局自动）、`proxy`（默认 `all-auto`）、`GLOBAL`
+- sing-box：每个地区两个组 —— `<code>`（selector，手动挑节点）和 `<code>-auto`（urltest，按延迟自动切换）；`all-auto`（只在各地区 `-auto` 组之间选最优）、`all`（全部节点，手动选）、`proxy`（默认 `all-auto`）、`GLOBAL`
 - 识别不出地区的归到 `other`
+
+## 广告过滤
+
+Clash 配置内置 [AWAvenue-Ads-Rule](https://github.com/TG-Twilight/AWAvenue-Ads-Rule) 规则集（rule-provider，behavior: domain，每天更新），规则第一条 `RULE-SET,AWAvenue-Ads-Rule,REJECT`，命中即拒绝。sing-box 配置不含广告规则。
 
 ## 协议与排序
 
