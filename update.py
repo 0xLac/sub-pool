@@ -544,7 +544,9 @@ def main() -> int:
         lat = list(ex.map(ping, nodes))
 
     alive = [(d, n) for d, n in zip(lat, nodes) if d is not None]
-    alive.sort(key=lambda x: x[0])
+    # keep the best protocols first, then lowest latency; otherwise QUIC nodes
+    # (fixed placeholder delay) get cut off by fast TCP nodes on the runner
+    alive.sort(key=lambda x: (proto_rank(x[1]), x[0]))
     alive = alive[:MAX_KEEP]
     print(f"[ping] {len(alive)} alive of {len(nodes)} tested")
 
