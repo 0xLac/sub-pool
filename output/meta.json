@@ -1,16 +1,16 @@
 {
- "updated": "2026-12-21T15:30:28Z",
+ "updated": "2026-12-21T16:21:18Z",
  "nodes": 350,
- "median_ms": 55,
+ "median_ms": 56,
  "regions": {
-  "HK": 6,
+  "HK": 5,
   "TW": 5,
   "JP": 6,
   "SG": 5,
-  "US": 19,
+  "US": 20,
   "KR": 4,
-  "GB": 9,
-  "DE": 12,
+  "GB": 8,
+  "DE": 15,
   "NL": 6,
   "FR": 5,
   "CA": 5,
@@ -21,7 +21,7 @@
   "CH": 5,
   "CR": 5,
   "DK": 1,
-  "EE": 5,
+  "EE": 4,
   "ES": 4,
   "FI": 5,
   "GR": 1,
@@ -40,12 +40,12 @@
   "UA": 1,
   "UY": 1,
   "VN": 1,
-  "OTHER": 189
+  "OTHER": 188
  },
  "types": {
-  "vless": 243,
-  "trojan": 103,
+  "vless": 246,
+  "trojan": 100,
   "anytls": 4
  },
- "clash_nodes": 332
+ "clash_nodes": 333
 }
