@@ -13,6 +13,7 @@ from __future__ import annotations
 import base64
 import json
 import random
+import re
 import socket
 import sys
 import time
@@ -180,6 +181,99 @@ def tcp_ping(node):
         return None
 
 
+# ---------------------------------------------------------------- regions
+FLAG_TO_CODE = {
+    "\U0001F1ED\U0001F1F0": "HK", "\U0001F1F9\U0001F1FC": "TW", "\U0001F1EF\U0001F1F5": "JP", "\U0001F1F8\U0001F1EC": "SG",
+    "\U0001F1FA\U0001F1F8": "US", "\U0001F1F0\U0001F1F7": "KR", "\U0001F1EC\U0001F1E7": "GB", "\U0001F1E9\U0001F1EA": "DE",
+    "\U0001F1F3\U0001F1F1": "NL", "\U0001F1EB\U0001F1F7": "FR", "\U0001F1F7\U0001F1FA": "RU", "\U0001F1E8\U0001F1E6": "CA",
+    "\U0001F1E6\U0001F1FA": "AU", "\U0001F1EE\U0001F1F3": "IN", "\U0001F1F9\U0001F1F7": "TR", "\U0001F1E6\U0001F1F7": "AR",
+    "\U0001F1F1\U0001F1F0": "LK", "\U0001F1EE\U0001F1F9": "IT", "\U0001F1EA\U0001F1F8": "ES", "\U0001F1E8\U0001F1ED": "CH",
+    "\U0001F1F8\U0001F1EA": "SE", "\U0001F1F5\U0001F1F1": "PL", "\U0001F1FA\U0001F1E6": "UA", "\U0001F1FB\U0001F1F3": "VN",
+    "\U0001F1F9\U0001F1ED": "TH", "\U0001F1F2\U0001F1FE": "MY", "\U0001F1F5\U0001F1ED": "PH", "\U0001F1EE\U0001F1E9": "ID",
+    "\U0001F1E7\U0001F1F7": "BR", "\U0001F1FF\U0001F1E6": "ZA", "\U0001F1E6\U0001F1EA": "AE", "\U0001F1EE\U0001F1F1": "IL",
+    "\U0001F1EE\U0001F1F7": "IR", "\U0001F1F0\U0001F1FF": "KZ", "\U0001F1F2\U0001F1E9": "MD", "\U0001F1F7\U0001F1F4": "RO",
+    "\U0001F1EB\U0001F1EE": "FI", "\U0001F1F3\U0001F1F4": "NO", "\U0001F1E9\U0001F1F0": "DK", "\U0001F1EE\U0001F1EA": "IE",
+    "\U0001F1F5\U0001F1F9": "PT", "\U0001F1E8\U0001F1FF": "CZ", "\U0001F1E6\U0001F1F9": "AT", "\U0001F1E7\U0001F1EC": "BG",
+    "\U0001F1F1\U0001F1F9": "LT", "\U0001F1F1\U0001F1FB": "LV", "\U0001F1EA\U0001F1EA": "EE", "\U0001F1ED\U0001F1FA": "HU",
+    "\U0001F1EC\U0001F1F7": "GR", "\U0001F1F2\U0001F1FD": "MX", "\U0001F1E8\U0001F1F1": "CL", "\U0001F1F3\U0001F1FF": "NZ",
+    "\U0001F1F2\U0001F1F3": "MN", "\U0001F1F0\U0001F1ED": "KH", "\U0001F1E7\U0001F1E9": "BD", "\U0001F1F5\U0001F1F0": "PK",
+    "\U0001F1F3\U0001F1EC": "NG", "\U0001F1EA\U0001F1EC": "EG", "\U0001F1F8\U0001F1E6": "SA", "\U0001F1F6\U0001F1E6": "QA",
+    "\U0001F1E6\U0001F1F2": "AM", "\U0001F1EC\U0001F1EA": "GE", "\U0001F1E6\U0001F1FF": "AZ", "\U0001F1E7\U0001F1FE": "BY",
+    "\U0001F1F8\U0001F1F0": "SK", "\U0001F1F8\U0001F1EE": "SI", "\U0001F1ED\U0001F1F7": "HR", "\U0001F1F7\U0001F1F8": "RS",
+    "\U0001F1E8\U0001F1FE": "CY", "\U0001F1EE\U0001F1F8": "IS", "\U0001F1F1\U0001F1FA": "LU", "\U0001F1F2\U0001F1F9": "MT",
+    "\U0001F1E8\U0001F1F7": "CR", "\U0001F1F5\U0001F1E6": "PA", "\U0001F1F5\U0001F1EA": "PE", "\U0001F1E8\U0001F1F4": "CO",
+    "\U0001F1FA\U0001F1FE": "UY", "\U0001F1F5\U0001F1FE": "PY", "\U0001F1FB\U0001F1EA": "VE", "\U0001F1F2\U0001F1F4": "MO",
+}
+
+# (code, chinese name, keyword patterns matched as whole tokens)
+REGION_RULES = [
+    ("HK", "\u9999\u6e2f", ["\u9999\u6e2f", "hongkong", "hong kong", "hkg", "hk"]),
+    ("TW", "\u53f0\u6e7e", ["\u53f0\u6e7e", "\u53f0\u5317", "taiwan", "taipei", "tw"]),
+    ("JP", "\u65e5\u672c", ["\u65e5\u672c", "\u4e1c\u4eac", "\u5927\u962a", "japan", "tokyo", "osaka", "jp"]),
+    ("SG", "\u65b0\u52a0\u5761", ["\u65b0\u52a0\u5761", "\u72ee\u57ce", "singapore", "sg"]),
+    ("US", "\u7f8e\u56fd", ["\u7f8e\u56fd", "\u6d1b\u6749\u77f6", "\u5723\u4f55\u585e", "\u897f\u96c5\u56fe", "united states", "usa", "america", "los angeles", "san jose", "seattle", "new york", "dallas", "us"]),
+    ("KR", "\u97e9\u56fd", ["\u97e9\u56fd", "\u9996\u5c14", "korea", "seoul", "kr"]),
+    ("GB", "\u82f1\u56fd", ["\u82f1\u56fd", "\u4f26\u6566", "united kingdom", "england", "london", "uk", "gb"]),
+    ("DE", "\u5fb7\u56fd", ["\u5fb7\u56fd", "\u6cd5\u5170\u514b\u798f", "germany", "frankfurt", "de"]),
+    ("NL", "\u8377\u5170", ["\u8377\u5170", "\u963f\u59c6\u65af\u7279\u4e39", "netherlands", "amsterdam", "nl"]),
+    ("FR", "\u6cd5\u56fd", ["\u6cd5\u56fd", "\u5df4\u9ece", "france", "paris", "fr"]),
+    ("RU", "\u4fc4\u7f57\u65af", ["\u4fc4\u7f57\u65af", "\u83ab\u65af\u79d1", "russia", "moscow", "ru"]),
+    ("CA", "\u52a0\u62ff\u5927", ["\u52a0\u62ff\u5927", "\u591a\u4f26\u591a", "\u6e29\u54e5\u534e", "canada", "toronto", "vancouver", "ca"]),
+    ("AU", "\u6fb3\u6d32", ["\u6fb3\u6d32", "\u6fb3\u5927\u5229\u4e9a", "\u6089\u5c3c", "australia", "sydney", "au"]),
+    ("IN", "\u5370\u5ea6", ["\u5370\u5ea6", "\u5b5f\u4e70", "india", "mumbai", "in"]),
+    ("TR", "\u571f\u8033\u5176", ["\u571f\u8033\u5176", "\u4f0a\u65af\u5766\u5e03\u5c14", "turkey", "turkiye", "istanbul", "tr"]),
+    ("AR", "\u963f\u6839\u5ef7", ["\u963f\u6839\u5ef7", "argentina", "ar"]),
+    ("LK", "\u65af\u91cc\u5170\u5361", ["\u65af\u91cc\u5170\u5361", "srilanka", "sri lanka", "lk"]),
+]
+
+REGION_ORDER = ["HK", "TW", "JP", "SG", "US", "KR", "GB", "DE", "NL", "FR", "CA", "AU", "RU", "TR", "IN", "AR", "LK"]
+
+EXTRA_CN = {
+    "CH": "\u745e\u58eb", "SE": "\u745e\u5178", "IT": "\u610f\u5927\u5229", "MO": "\u6fb3\u95e8", "TH": "\u6cf0\u56fd",
+    "FI": "\u82ac\u5170", "NO": "\u632a\u5a01", "DK": "\u4e39\u9ea6", "IE": "\u7231\u5c14\u5170", "PT": "\u8461\u8404\u7259",
+    "ES": "\u897f\u73ed\u7259", "CZ": "\u6377\u514b", "AT": "\u5965\u5730\u5229", "PL": "\u6ce2\u5170", "UA": "\u4e4c\u514b\u5170",
+    "RO": "\u7f57\u9a6c\u5c3c\u4e9a", "GR": "\u5e0c\u814a", "HU": "\u5308\u7259\u5229", "BG": "\u4fdd\u52a0\u5229\u4e9a",
+    "RS": "\u585e\u5c14\u7ef4\u4e9a", "HR": "\u514b\u7f57\u5730\u4e9a", "SK": "\u65af\u6d1b\u4f10\u514b", "SI": "\u65af\u6d1b\u6587\u5c3c\u4e9a",
+    "LT": "\u7acb\u9676\u5b9b", "LV": "\u62c9\u8131\u7ef4\u4e9a", "EE": "\u7231\u6c99\u5c3c\u4e9a", "MD": "\u6469\u5c14\u591a\u74e6",
+    "BY": "\u767d\u4fc4\u7f57\u65af", "KZ": "\u54c8\u8428\u514b", "AM": "\u4e9a\u7f8e\u5c3c\u4e9a", "GE": "\u683c\u9c81\u5409\u4e9a",
+    "AZ": "\u963f\u585e\u62dc\u7586", "CY": "\u585e\u6d66\u8def\u65af", "IS": "\u51b0\u5c9b", "LU": "\u5362\u68ee\u5821",
+    "MT": "\u9a6c\u8033\u4ed6", "AL": "\u963f\u5c14\u5df4\u5c3c\u4e9a", "CN": "\u4e2d\u56fd", "AE": "\u963f\u8054\u914b",
+    "IL": "\u4ee5\u8272\u5217", "IR": "\u4f0a\u6717", "SA": "\u6c99\u7279", "QA": "\u5361\u5854\u5c14",
+    "VN": "\u8d8a\u5357", "MY": "\u9a6c\u6765\u897f\u4e9a", "PH": "\u83f2\u5f8b\u5bbe",
+    "ID": "\u5370\u5c3c", "KH": "\u67ec\u57d4\u5be8", "MN": "\u8499\u53e4", "BD": "\u5b5f\u52a0\u62c9",
+    "PK": "\u5df4\u57fa\u65af\u5766", "BR": "\u5df4\u897f", "MX": "\u58a8\u897f\u54e5", "CL": "\u667a\u5229",
+    "NZ": "\u65b0\u897f\u5170", "ZA": "\u5357\u975e", "NG": "\u5c3c\u65e5\u5229\u4e9a", "EG": "\u57c3\u53ca",
+    "CR": "\u54e5\u65af\u8fbe\u9ece\u52a0", "PA": "\u5df4\u62ff\u9a6c", "PE": "\u79d8\u9c81", "CO": "\u54e5\u4f26\u6bd4\u4e9a",
+    "UY": "\u4e4c\u62c9\u572d", "PY": "\u5df4\u62c9\u572d", "VE": "\u59d4\u5185\u745e\u62c9",
+}
+
+
+def detect_region(name: str) -> str:
+    s = name or ""
+    for flag, code in FLAG_TO_CODE.items():
+        if flag in s:
+            return code
+    low = s.lower()
+    for code, _cn, words in REGION_RULES:
+        for w in words:
+            if len(w) <= 3 and w.isascii():
+                if re.search(r"(?<![a-z0-9])" + re.escape(w) + r"(?![a-z])", low):
+                    return code
+            elif w in low:
+                return code
+    return "OTHER"
+
+
+def region_label(code: str) -> str:
+    if code == "OTHER":
+        return "\u5176\u5b83 OTHER"
+    for c, cn, _w in REGION_RULES:
+        if c == code:
+            return f"{cn} {code}"
+    cn = EXTRA_CN.get(code)
+    return f"{cn} {code}" if cn else code
+
+
 # ---------------------------------------------------------------- exporters
 def clean_name(name: str, i: int) -> str:
     s = "".join(ch for ch in (name or "") if ch.isprintable() and ch not in "\r\n\t")
@@ -332,7 +426,19 @@ def main() -> int:
         return 1
 
     names, sb_outs, clash_proxies, out_links = [], [], [], []
-    for i, (d, n) in enumerate(alive, 1):
+
+    # bucket by region (latency order kept inside each bucket)
+    buckets = {}
+    for d, n in alive:
+        buckets.setdefault(detect_region(n.get("name")), []).append((d, n))
+    order = [r for r in REGION_ORDER if r in buckets]
+    order += sorted(k for k in buckets if k not in REGION_ORDER and k != "OTHER")
+    if "OTHER" in buckets:
+        order.append("OTHER")
+    grouped = [(r, d, n) for r in order for d, n in buckets[r]]
+
+    region_names = {}
+    for i, (r, d, n) in enumerate(grouped, 1):
         name = clean_name(n.get("name"), i)
         sb = to_singbox(n, name)
         cl = to_clash(n, name)
@@ -342,6 +448,11 @@ def main() -> int:
         sb_outs.append(sb)
         clash_proxies.append(cl)
         out_links.append(n["link"])
+        region_names.setdefault(r, []).append(name)
+
+    order = [r for r in order if region_names.get(r)]
+    url = "http://www.gstatic.com/generate_204"
+
 
     (OUT / "v2ray-base64.txt").write_text(
         base64.b64encode("\n".join(out_links).encode()).decode() + "\n")
@@ -350,7 +461,15 @@ def main() -> int:
         "log": {"level": "info", "timestamp": True},
         "inbounds": [{"type": "mixed", "tag": "mixed-in", "listen": "127.0.0.1", "listen_port": 2080}],
         "outbounds": sb_outs + [
-            {"type": "selector", "tag": "proxy", "outbounds": names + ["direct"], "default": names[0]},
+            {"type": "urltest", "tag": "auto", "outbounds": names,
+             "url": url, "interval": "5m", "tolerance": 50},
+        ] + [
+            {"type": "urltest", "tag": r, "outbounds": region_names[r],
+             "url": url, "interval": "5m", "tolerance": 50}
+            for r in order
+        ] + [
+            {"type": "selector", "tag": "proxy",
+             "outbounds": ["auto"] + order + ["direct"], "default": "auto"},
             {"type": "direct", "tag": "direct"},
         ],
         "route": {"final": "proxy", "auto_detect_interface": True},
@@ -364,16 +483,22 @@ def main() -> int:
         "log-level": "info",
         "proxies": clash_proxies,
         "proxy-groups": [
-            {"name": "PROXY", "type": "select", "proxies": ["AUTO"] + names[:30] + ["DIRECT"]},
-            {"name": "AUTO", "type": "url-test", "url": "http://www.gstatic.com/generate_204",
+            {"name": "PROXY", "type": "select",
+             "proxies": ["AUTO"] + [region_label(r) for r in order] + ["DIRECT"]},
+            {"name": "AUTO", "type": "url-test", "url": url,
              "interval": 300, "tolerance": 50, "proxies": names},
+        ] + [
+            {"name": region_label(r), "type": "url-test", "url": url,
+             "interval": 300, "tolerance": 50, "proxies": region_names[r]}
+            for r in order
         ],
         "rules": ["MATCH,PROXY"],
     }
     (OUT / "clash.yaml").write_text(yaml.safe_dump(clash, allow_unicode=True, sort_keys=False))
 
     meta = {"updated": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-            "nodes": len(names), "median_ms": alive[len(alive) // 2][0]}
+            "nodes": len(names), "median_ms": alive[len(alive) // 2][0],
+            "regions": {r: len(region_names[r]) for r in order}}
     (OUT / "meta.json").write_text(json.dumps(meta, indent=1) + "\n")
     print(f"[done] {json.dumps(meta)}")
     return 0
