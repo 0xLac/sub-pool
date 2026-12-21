@@ -626,17 +626,21 @@ def main() -> int:
 
     (OUT / "singbox.json").write_text(json.dumps({
         "log": {"level": "info", "timestamp": True},
+        "experimental": {
+            "clash_api": {"external_controller": "127.0.0.1:9090"}
+        },
         "inbounds": [{"type": "mixed", "tag": "mixed-in", "listen": "127.0.0.1", "listen_port": 2080}],
         "outbounds": sb_outs + [
             {"type": "urltest", "tag": "auto", "outbounds": names,
              "url": url, "interval": "5m", "tolerance": 50},
         ] + [
-            {"type": "urltest", "tag": r, "outbounds": region_names[r],
+            {"type": "urltest", "tag": region_label(r), "outbounds": region_names[r],
              "url": url, "interval": "5m", "tolerance": 50}
             for r in order
         ] + [
             {"type": "selector", "tag": "proxy",
-             "outbounds": ["auto"] + order + ["direct"], "default": "auto"},
+             "outbounds": ["auto"] + [region_label(r) for r in order] + names + ["direct"],
+             "default": "auto"},
             {"type": "direct", "tag": "direct"},
         ],
         "route": {"final": "proxy", "auto_detect_interface": True},
