@@ -531,6 +531,28 @@ def to_clash(n, name):
 
 
 # ---------------------------------------------------------------- main
+ADS_URL = "https://raw.githubusercontent.com/TG-Twilight/AWAvenue-Ads-Rule/main/Filters/AWAvenue-Ads-Rule-Singbox.json"
+
+
+def fetch_ads_rule():
+    """Download AWAvenue sing-box rule-set (source format) and flatten it into
+    one inline sing-box rule. Inline avoids remote rule-set + http_client issues."""
+    try:
+        d = json.loads(fetch(ADS_URL))
+    except Exception as e:
+        print(f"[warn] ads rule fetch failed: {e}", file=sys.stderr)
+        return None
+    out = {}
+    for r in d.get("rules", []):
+        for k in ("domain", "domain_suffix", "domain_keyword", "ip_cidr"):
+            v = r.get(k)
+            if v:
+                out.setdefault(k, []).extend(v)
+    for k in list(out):
+        out[k] = sorted(set(out[k]))
+    return out or None
+
+
 def main() -> int:
     urls = [l.strip() for l in SOURCES.read_text().splitlines() if l.strip() and not l.startswith("#")]
     links = []
@@ -640,6 +662,9 @@ def main() -> int:
 
     order = [r for r in order if region_names.get(r)]
     url = "https://www.gstatic.com/generate_204"
+    ads_rule = fetch_ads_rule()
+    if ads_rule:
+        print(f"[ads] inline reject rule: { {k: len(v) for k, v in ads_rule.items()} }")
 
     def rc(r):
         return "other" if r == "OTHER" else r.lower()
@@ -701,15 +726,10 @@ def main() -> int:
                 {"action": "sniff"},
                 {"type": "logical", "mode": "or",
                  "rules": [{"port": 53}, {"protocol": "dns"}], "action": "hijack-dns"},
-                {"rule_set": "AWAvenue-Ads-Rule", "action": "reject"},
+            ] + ([dict(ads_rule, action="reject")] if ads_rule else []) + [
                 {"ip_is_private": True, "action": "route", "outbound": "direct"},
                 {"clash_mode": "Global", "action": "route", "outbound": "GLOBAL"},
                 {"clash_mode": "Direct", "action": "route", "outbound": "direct"},
-            ],
-            "rule_set": [
-                {"tag": "AWAvenue-Ads-Rule", "type": "remote", "format": "source",
-                 "url": "https://raw.githubusercontent.com/TG-Twilight/AWAvenue-Ads-Rule/main/Filters/AWAvenue-Ads-Rule-Singbox.json",
-                 "http_client": {"detour": "direct"}, "update_interval": "1d"},
             ],
             "final": "proxy",
         },
