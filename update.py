@@ -26,8 +26,8 @@ ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "output"
 SOURCES = ROOT / "sources.txt"
 
-MAX_TEST = 2500      # max candidates to latency-test per run
-MAX_KEEP = 300       # max nodes kept in outputs
+MAX_TEST = 6000      # max candidates to latency-test per run
+MAX_KEEP = 0         # max nodes kept in outputs (0 = keep all alive nodes)
 CONCURRENCY = 128
 TIMEOUT = 1.5
 UA = "Mozilla/5.0 (compatible; sub-pool/1.0)"
@@ -281,8 +281,6 @@ def ping(node):
 KEEP_TYPES = {"vless", "trojan", "hysteria2", "anytls", "naive", "snell", "wireguard"}
 LINK_PREFIXES = ("vless://", "trojan://", "hysteria2://", "hy2://", "anytls://",
                  "naive+https://", "snell://", "wireguard://", "wg://")
-TYPE_QUOTA = {"vless": 120, "trojan": 60, "hysteria2": 60, "anytls": 20,
-              "naive": 10, "snell": 10, "wireguard": 10}
 
 
 def proto_rank(n):
@@ -566,21 +564,10 @@ def main() -> int:
     print(f"[ping] {len(alive)} alive of {len(nodes)} tested "
           f"(tcp {sum(1 for x in tcp_lat if x is not None)}/{len(tcp_nodes)}, "
           f"quic {sum(1 for x in quic_lat if x is not None)}/{len(quic_nodes)})")
-    # per-protocol quotas so one protocol can't crowd the others out entirely
-    # (rank before latency inside each bucket)
-    by_type = {}
-    for d, n in alive:
-        by_type.setdefault(n["type"], []).append((d, n))
-    kept, spare = [], []
-    for t, items in by_type.items():
-        items.sort(key=lambda x: (proto_rank(x[1]), x[0]))
-        q = TYPE_QUOTA.get(t, 5)
-        kept.extend(items[:q])
-        spare.extend(items[q:])
-    if len(kept) < MAX_KEEP:
-        spare.sort(key=lambda x: (proto_rank(x[1]), x[0]))
-        kept.extend(spare[: MAX_KEEP - len(kept)])
-    alive = kept[:MAX_KEEP]
+    # rank by protocol, then by latency; no cap when MAX_KEEP is 0
+    alive.sort(key=lambda x: (proto_rank(x[1]), x[0]))
+    if MAX_KEEP:
+        alive = alive[:MAX_KEEP]
 
     OUT.mkdir(exist_ok=True)
     if not alive:
@@ -712,7 +699,7 @@ def main() -> int:
     (OUT / "clash.yaml").write_text(yaml.safe_dump(clash, allow_unicode=True, sort_keys=False))
 
     meta = {"updated": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-            "nodes": len(names), "median_ms": alive[len(alive) // 2][0],
+            "nodes": len(names), "median_ms": sorted(d for d, _ in alive)[len(alive) // 2],
             "regions": {r: len(region_names[r]) for r in order},
             "types": type_count,
             "clash_nodes": len(clash_proxies)}
