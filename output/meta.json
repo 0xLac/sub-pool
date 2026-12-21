@@ -1,30 +1,29 @@
 {
- "updated": "2026-12-21T16:21:18Z",
+ "updated": "2026-12-21T23:01:59Z",
  "nodes": 350,
- "median_ms": 56,
+ "median_ms": 51,
  "regions": {
   "HK": 5,
-  "TW": 5,
+  "TW": 3,
   "JP": 6,
   "SG": 5,
-  "US": 20,
+  "US": 21,
   "KR": 4,
-  "GB": 8,
-  "DE": 15,
+  "GB": 9,
+  "DE": 13,
   "NL": 6,
   "FR": 5,
-  "CA": 5,
+  "CA": 7,
   "RU": 5,
   "TR": 5,
   "LK": 1,
-  "AE": 4,
+  "AE": 5,
   "CH": 5,
   "CR": 5,
   "DK": 1,
   "EE": 4,
-  "ES": 4,
+  "ES": 5,
   "FI": 5,
-  "GR": 1,
   "IL": 5,
   "IR": 5,
   "IT": 5,
@@ -40,12 +39,12 @@
   "UA": 1,
   "UY": 1,
   "VN": 1,
-  "OTHER": 188
+  "OTHER": 187
  },
  "types": {
-  "vless": 246,
-  "trojan": 100,
-  "anytls": 4
+  "vless": 252,
+  "anytls": 2,
+  "trojan": 96
  },
- "clash_nodes": 333
+ "clash_nodes": 332
 }
