@@ -97,6 +97,8 @@ def parse_link(link: str):
         q1 = lambda k, d="": (q.get(k) or [d])[0]
         host = (u.hostname or "").strip()
         port = u.port or 0
+        if link.startswith("naive+https://") and not port:
+            port = 443
         if not host or not port:
             return None
         frag = urllib.parse.unquote(u.fragment or "")
@@ -161,6 +163,57 @@ def parse_link(link: str):
                 "sni": q1("sni") or host,
                 "insecure": q1("insecure") in ("1", "true"),
             }
+
+        if link.startswith("anytls://"):
+            return {
+                "type": "anytls",
+                "name": frag,
+                "server": host,
+                "port": port,
+                "password": urllib.parse.unquote(u.username or ""),
+                "sni": q1("sni") or q1("peer") or host,
+                "insecure": q1("insecure") in ("1", "true"),
+            }
+
+        if link.startswith("naive+https://"):
+            return {
+                "type": "naive",
+                "name": frag,
+                "server": host,
+                "port": port or 443,
+                "username": urllib.parse.unquote(u.username or ""),
+                "password": urllib.parse.unquote(u.password or ""),
+                "sni": q1("sni") or host,
+                "insecure": q1("insecure") in ("1", "true"),
+            }
+
+        if link.startswith("snell://"):
+            return {
+                "type": "snell",
+                "name": frag,
+                "server": host,
+                "port": port,
+                "psk": urllib.parse.unquote(u.username or ""),
+                "version": _int(q1("version", "4"), 4) or 4,
+            }
+
+        if link.startswith(("wireguard://", "wg://")):
+            priv = urllib.parse.unquote(u.username or "")
+            pub = q1("publickey") or q1("public_key") or q1("peer_public_key")
+            addr = q1("address") or q1("ip") or q1("local_address")
+            addrs = [a.strip() for a in addr.split(",") if a.strip()]
+            if not priv or not pub or not addrs:
+                return None
+            return {
+                "type": "wireguard",
+                "name": frag,
+                "server": host,
+                "port": port,
+                "private_key": priv,
+                "peer_public_key": pub,
+                "address": addrs,
+                "mtu": _int(q1("mtu", "1400"), 1400) or 1400,
+            }
     except Exception:
         return None
     return None
@@ -179,6 +232,55 @@ def tcp_ping(node):
             return int((time.time() - t0) * 1000)
     except Exception:
         return None
+
+
+UDP_TYPES = {"hysteria2"}
+UDP_PLACEHOLDER_MS = 150
+
+
+def udp_ping(node):
+    """QUIC nodes (hysteria2) never accept TCP, so probe with a UDP poke instead."""
+    host, port = node["server"], node["port"]
+    fam = socket.AF_INET6 if ":" in host else socket.AF_INET
+    s = socket.socket(fam, socket.SOCK_DGRAM)
+    s.settimeout(TIMEOUT)
+    try:
+        s.connect((host, port))
+        s.send(b"\x00" * 32)
+        try:
+            s.recv(64)
+        except ConnectionRefusedError:
+            return None
+        except Exception:
+            pass  # timeout = no ICMP reject, treat as alive
+        return UDP_PLACEHOLDER_MS
+    except Exception:
+        return None
+    finally:
+        s.close()
+
+
+def ping(node):
+    if node["type"] in UDP_TYPES:
+        return udp_ping(node)
+    return tcp_ping(node)
+
+
+KEEP_TYPES = {"vmess", "vless", "hysteria2", "anytls", "naive", "snell", "wireguard"}
+LINK_PREFIXES = ("vmess://", "vless://", "hysteria2://", "hy2://", "anytls://",
+                 "naive+https://", "snell://", "wireguard://", "wg://")
+
+
+def proto_rank(n):
+    """Lower is better: reality > vision > anytls > hysteria2 > others > vmess."""
+    t = n["type"]
+    if t == "vless":
+        if (n.get("security") or "") == "reality":
+            return 0
+        if norm_flow(n.get("flow")) == "xtls-rprx-vision":
+            return 1
+        return 4
+    return {"anytls": 2, "hysteria2": 3, "vmess": 5}.get(t, 4)
 
 
 # ---------------------------------------------------------------- regions
@@ -344,6 +446,20 @@ def to_singbox(n, tag):
     elif t == "hysteria2":
         o.update({"type": "hysteria2", "password": n["password"]})
         o["tls"] = {"enabled": True, "server_name": n.get("sni") or n["server"], "insecure": True}
+    elif t == "anytls":
+        o.update({"type": "anytls", "password": n["password"]})
+        o["tls"] = {"enabled": True, "server_name": n.get("sni") or n["server"], "insecure": True}
+    elif t == "naive":
+        o.update({"type": "naive", "username": n["username"], "password": n["password"]})
+        o["tls"] = {"enabled": True, "server_name": n.get("sni") or n["server"], "insecure": True}
+    elif t == "snell":
+        o.update({"type": "snell", "psk": n["psk"], "version": n.get("version", 4)})
+    elif t == "wireguard":
+        if not n.get("address"):
+            return None
+        o.update({"type": "wireguard", "private_key": n["private_key"],
+                  "peer_public_key": n["peer_public_key"],
+                  "local_address": n["address"], "mtu": n.get("mtu", 1400)})
     else:
         return None
     return o
@@ -383,7 +499,10 @@ def to_clash(n, name):
         p.update({"cipher": n["method"], "password": n["password"]})
     elif t == "hysteria2":
         p.update({"password": n["password"], "sni": n.get("sni") or n["server"], "skip-cert-verify": True})
+    elif t == "anytls":
+        p.update({"password": n["password"], "sni": n.get("sni") or n["server"], "skip-cert-verify": True})
     else:
+        # mihomo has no naive / snell / wireguard URI support we can map safely
         return None
     return p
 
@@ -398,8 +517,7 @@ def main() -> int:
         except Exception as e:
             print(f"[warn] fetch failed: {url} ({e})", file=sys.stderr)
             continue
-        got = [l.strip() for l in body.splitlines() if l.strip().startswith(
-            ("vmess://", "vless://", "trojan://", "ss://", "hysteria2://", "hy2://"))]
+        got = [l.strip() for l in body.splitlines() if l.strip().startswith(LINK_PREFIXES)]
         print(f"[src] {url} -> {len(got)} links")
         links.extend(got)
 
@@ -407,7 +525,7 @@ def main() -> int:
     nodes, seen = [], set()
     for link in links:
         n = parse_link(link)
-        if not n:
+        if not n or n["type"] not in KEEP_TYPES:
             continue
         k = node_key(n)
         if k in seen:
@@ -423,7 +541,7 @@ def main() -> int:
         nodes = random.sample(nodes, MAX_TEST)
 
     with ThreadPoolExecutor(max_workers=CONCURRENCY) as ex:
-        lat = list(ex.map(tcp_ping, nodes))
+        lat = list(ex.map(ping, nodes))
 
     alive = [(d, n) for d, n in zip(lat, nodes) if d is not None]
     alive.sort(key=lambda x: x[0])
@@ -437,10 +555,12 @@ def main() -> int:
 
     names, sb_outs, clash_proxies, out_links = [], [], [], []
 
-    # bucket by region (latency order kept inside each bucket)
+    # bucket by region; inside a bucket prefer better protocols, then lower latency
     buckets = {}
     for d, n in alive:
         buckets.setdefault(detect_region(n.get("name")), []).append((d, n))
+    for r in buckets:
+        buckets[r].sort(key=lambda x: (proto_rank(x[1]), x[0]))
     order = [r for r in REGION_ORDER if r in buckets]
     order += sorted(k for k in buckets if k not in REGION_ORDER and k != "OTHER")
     if "OTHER" in buckets:
@@ -448,17 +568,22 @@ def main() -> int:
     grouped = [(r, d, n) for r in order for d, n in buckets[r]]
 
     region_names = {}
+    clash_region_names = {}
+    type_count = {}
     for i, (r, d, n) in enumerate(grouped, 1):
         name = clean_name(n.get("name"), i)
         sb = to_singbox(n, name)
-        cl = to_clash(n, name)
-        if not sb or not cl:
+        if not sb:
             continue
         names.append(name)
         sb_outs.append(sb)
-        clash_proxies.append(cl)
         out_links.append(n["link"])
         region_names.setdefault(r, []).append(name)
+        type_count[n["type"]] = type_count.get(n["type"], 0) + 1
+        cl = to_clash(n, name)
+        if cl:
+            clash_proxies.append(cl)
+            clash_region_names.setdefault(r, []).append(name)
 
     order = [r for r in order if region_names.get(r)]
     url = "http://www.gstatic.com/generate_204"
@@ -496,11 +621,12 @@ def main() -> int:
             {"name": "PROXY", "type": "select",
              "proxies": ["AUTO"] + [region_label(r) for r in order] + ["DIRECT"]},
             {"name": "AUTO", "type": "url-test", "url": url,
-             "interval": 300, "tolerance": 50, "proxies": names},
+             "interval": 300, "tolerance": 50,
+             "proxies": [n for r in order for n in clash_region_names.get(r, [])]},
         ] + [
             {"name": region_label(r), "type": "url-test", "url": url,
-             "interval": 300, "tolerance": 50, "proxies": region_names[r]}
-            for r in order
+             "interval": 300, "tolerance": 50, "proxies": clash_region_names[r]}
+            for r in order if clash_region_names.get(r)
         ],
         "rules": ["MATCH,PROXY"],
     }
@@ -508,7 +634,9 @@ def main() -> int:
 
     meta = {"updated": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
             "nodes": len(names), "median_ms": alive[len(alive) // 2][0],
-            "regions": {r: len(region_names[r]) for r in order}}
+            "regions": {r: len(region_names[r]) for r in order},
+            "types": type_count,
+            "clash_nodes": len(clash_proxies)}
     (OUT / "meta.json").write_text(json.dumps(meta, indent=1) + "\n")
     print(f"[done] {json.dumps(meta)}")
     return 0

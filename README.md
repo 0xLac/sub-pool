@@ -11,7 +11,7 @@
 ## 工作方式
 
 - `sources.txt`：订阅源列表，一行一个
-- `update.py`：抓取、解析（vmess / vless / trojan / ss / hysteria2）、去重、并发 TCP 测速、排序取前 150
+- `update.py`：抓取、解析（vless / hysteria2 / vmess / anytls / naive / snell / wireguard）、去重、并发测速、排序取前 150
 - `.github/workflows/update.yml`：每小时第 17 分钟跑一次，也支持手动触发
 - `output/meta.json`：本次更新时间、节点数、中位延迟、各地区节点数
 
@@ -24,6 +24,14 @@
 - sing-box：`proxy` selector 里可选 `auto` 或地区 tag（`JP`、`US`…），每组都是 urltest
 - 识别不出地区的归到 `OTHER`
 
+## 协议与排序
+
+保留的协议：vless（reality / vision）、hysteria2、vmess、anytls、naive、snell、wireguard。trojan、shadowsocks、tuic、shadowtls 不收录。
+
+地区组内排序优先级：vless+reality > vless+vision > anytls > hysteria2 > 其它 > vmess。
+
+注意：naive / snell / wireguard 只写进 sing-box 配置，Clash 配置里没有（mihomo 映射不可靠）。
+
 ## 说明
 
-节点全部来自公开渠道，可用性随时变化；测速只测 TCP 连通性，不代表实际可用带宽。
+节点全部来自公开渠道，可用性随时变化；测速只测连通性（TCP 节点用 TCP 握手，hysteria2 这类 QUIC 节点用 UDP 探测），不代表实际可用带宽。
