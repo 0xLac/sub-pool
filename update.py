@@ -27,7 +27,9 @@ OUT = ROOT / "output"
 SOURCES = ROOT / "sources.txt"
 
 MAX_TEST = 6000      # max candidates to latency-test per run
-MAX_KEEP = 0         # max nodes kept in outputs (0 = keep all alive nodes)
+MAX_KEEP = 400       # max nodes kept in outputs (0 = keep all alive nodes)
+LAT_MAX = 800        # drop nodes slower than this (ms) - quality over quantity
+MIN_PER_REGION = 5   # at least this many nodes per region
 CONCURRENCY = 128
 TIMEOUT = 1.5
 UA = "Mozilla/5.0 (compatible; sub-pool/1.0)"
@@ -281,6 +283,8 @@ def ping(node):
 KEEP_TYPES = {"vless", "trojan", "hysteria2", "anytls", "naive", "snell", "wireguard"}
 LINK_PREFIXES = ("vless://", "trojan://", "hysteria2://", "hy2://", "anytls://",
                  "naive+https://", "snell://", "wireguard://", "wg://")
+TYPE_QUOTA = {"vless": 150, "trojan": 80, "hysteria2": 60, "anytls": 30,
+              "naive": 10, "snell": 10, "wireguard": 10}
 
 
 def proto_rank(n):
@@ -564,10 +568,33 @@ def main() -> int:
     print(f"[ping] {len(alive)} alive of {len(nodes)} tested "
           f"(tcp {sum(1 for x in tcp_lat if x is not None)}/{len(tcp_nodes)}, "
           f"quic {sum(1 for x in quic_lat if x is not None)}/{len(quic_nodes)})")
-    # rank by protocol, then by latency; no cap when MAX_KEEP is 0
-    alive.sort(key=lambda x: (proto_rank(x[1]), x[0]))
-    if MAX_KEEP:
-        alive = alive[:MAX_KEEP]
+    # quality first: drop slow nodes, then reserve MIN_PER_REGION per region,
+    # then fill the rest by protocol quota up to MAX_KEEP
+    alive = [(d, n) for d, n in alive if d <= LAT_MAX]
+    floor, chosen = [], set()
+    by_region = {}
+    for d, n in alive:
+        by_region.setdefault(detect_region(n.get("name")), []).append((d, n))
+    for r, items in by_region.items():
+        items.sort(key=lambda x: x[0])
+        for d, n in items[:MIN_PER_REGION]:
+            floor.append((d, n))
+            chosen.add(id(n))
+    rest = [(d, n) for d, n in alive if id(n) not in chosen]
+    by_type = {}
+    for d, n in rest:
+        by_type.setdefault(n["type"], []).append((d, n))
+    kept, spare = [], []
+    for t, items in by_type.items():
+        items.sort(key=lambda x: (proto_rank(x[1]), x[0]))
+        q = TYPE_QUOTA.get(t, 5)
+        kept.extend(items[:q])
+        spare.extend(items[q:])
+    budget = max(0, MAX_KEEP - len(floor)) if MAX_KEEP else len(rest)
+    if len(kept) < budget:
+        spare.sort(key=lambda x: (proto_rank(x[1]), x[0]))
+        kept.extend(spare[: budget - len(kept)])
+    alive = floor + kept[:budget]
 
     OUT.mkdir(exist_ok=True)
     if not alive:
