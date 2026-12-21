@@ -27,7 +27,7 @@ OUT = ROOT / "output"
 SOURCES = ROOT / "sources.txt"
 
 MAX_TEST = 6000      # max candidates to latency-test per run
-MAX_KEEP = 400       # max nodes kept in outputs (0 = keep all alive nodes)
+MAX_KEEP = 350       # max nodes kept in outputs (0 = keep all alive nodes)
 LAT_MAX = 800        # drop nodes slower than this (ms) - quality over quantity
 MIN_PER_REGION = 5   # at least this many nodes per region
 CONCURRENCY = 128
@@ -666,7 +666,15 @@ def main() -> int:
             ],
             "rules": [],
         },
-        "outbounds": sb_outs + [
+        "outbounds": [
+            {"type": "selector", "tag": "proxy",
+             "outbounds": [rc(r) for r in order] + [f"{rc(r)}-auto" for r in order]
+                          + ["all-auto", "all", "direct"],
+             "default": "all-auto"},
+            {"type": "selector", "tag": "GLOBAL",
+             "outbounds": ["direct", "proxy"] + [rc(r) for r in order]
+                          + [f"{rc(r)}-auto" for r in order],
+             "default": "proxy"},
             {"type": "urltest", "tag": "all-auto",
              "outbounds": [f"{rc(r)}-auto" for r in order],
              "url": url, "interval": "1m", "tolerance": 50},
@@ -678,15 +686,7 @@ def main() -> int:
         ] + [
             {"type": "selector", "tag": rc(r), "outbounds": region_names[r]}
             for r in order
-        ] + [
-            {"type": "selector", "tag": "proxy",
-             "outbounds": [rc(r) for r in order] + [f"{rc(r)}-auto" for r in order]
-                          + ["all-auto", "all", "direct"],
-             "default": "all-auto"},
-            {"type": "selector", "tag": "GLOBAL",
-             "outbounds": ["direct", "proxy"] + [rc(r) for r in order]
-                          + [f"{rc(r)}-auto" for r in order],
-             "default": "proxy"},
+        ] + sb_outs + [
             {"type": "direct", "tag": "direct"},
         ],
         "route": {
@@ -696,9 +696,15 @@ def main() -> int:
                 {"action": "sniff"},
                 {"type": "logical", "mode": "or",
                  "rules": [{"port": 53}, {"protocol": "dns"}], "action": "hijack-dns"},
+                {"rule_set": "AWAvenue-Ads-Rule", "action": "reject"},
                 {"ip_is_private": True, "action": "route", "outbound": "direct"},
                 {"clash_mode": "Global", "action": "route", "outbound": "GLOBAL"},
                 {"clash_mode": "Direct", "action": "route", "outbound": "direct"},
+            ],
+            "rule_set": [
+                {"tag": "AWAvenue-Ads-Rule", "type": "remote", "format": "source",
+                 "url": "https://raw.githubusercontent.com/TG-Twilight/AWAvenue-Ads-Rule/main/Filters/AWAvenue-Ads-Rule-Singbox.json",
+                 "download_detour": "direct", "update_interval": "1d"},
             ],
             "final": "proxy",
         },
