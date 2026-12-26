@@ -35,23 +35,23 @@ proxies:
     short-id: 0e5990222686a55e
   client-fingerprint: chrome
   network: tcp
-- name: 002-香港2 ripaojiedian
-  type: vless
-  server: 191.223.39.187
-  port: 443
-  udp: true
-  uuid: fe5388d5-f4b3-4e61-a9fc-d30dcde1eff6
-  tls: true
-  servername: www.17173.com
-  flow: xtls-rprx-vision
-  skip-cert-verify: true
-  network: tcp
-- name: 003-香港 ripaojiedian
+- name: 002-🇭🇰 香港 ripaojiedian
   type: vless
   server: 191.223.39.79
   port: 443
   udp: true
   uuid: a406f62a-d043-4660-8ea2-4501462e8032
+  tls: true
+  servername: www.17173.com
+  flow: xtls-rprx-vision
+  skip-cert-verify: true
+  network: tcp
+- name: 003-香港2 ripaojiedian
+  type: vless
+  server: 191.223.39.187
+  port: 443
+  udp: true
+  uuid: fe5388d5-f4b3-4e61-a9fc-d30dcde1eff6
   tls: true
   servername: www.17173.com
   flow: xtls-rprx-vision
@@ -68,18 +68,7 @@ proxies:
   flow: xtls-rprx-vision
   skip-cert-verify: true
   network: tcp
-- name: 005-台湾2 ripaojiedian
-  type: vless
-  server: 104.192.82.94
-  port: 443
-  udp: true
-  uuid: 8313ab67-115b-4256-8fd4-211af22466e0
-  tls: true
-  servername: www.17173.com
-  flow: xtls-rprx-vision
-  skip-cert-verify: true
-  network: tcp
-- name: 006-台湾 ripaojiedian
+- name: 005-台湾 ripaojiedian
   type: vless
   server: 130.94.36.68
   port: 443
@@ -90,7 +79,7 @@ proxies:
   flow: xtls-rprx-vision
   skip-cert-verify: true
   network: tcp
-- name: 007-台湾1 ripaojiedian
+- name: 006-台湾1 ripaojiedian
   type: trojan
   server: zhilegelian444.bpca2026.top
   port: 443
@@ -99,46 +88,18 @@ proxies:
   sni: zhilegelian444.bpca2026.top
   skip-cert-verify: true
   network: tcp
-- name: 008-214195 - 🇯🇵 Japan freenettir
+- name: 007-日本4 ripaojiedian
   type: vless
-  server: 88.216.193.165
+  server: 107.148.1.49
   port: 443
   udp: true
-  uuid: a5d47cbf-5cc7-4054-a4af-9db90eb080f1
-  tls: true
-  servername: jp.bvps.cloud
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: aEkMbPshVpwIhQRtCkUsfkvEOcL0dm0Lyuf9MOIWVgc
-    short-id: cb8f5700dbc2f15f
-  client-fingerprint: chrome
-  network: tcp
-- name: 009-日本5 ripaojiedian
-  type: vless
-  server: 172.81.96.32
-  port: 443
-  udp: true
-  uuid: c053afcc-58b1-42d2-98cd-9709a96fddb6
+  uuid: 339189b1-fb91-471d-b868-04e26d5e6906
   tls: true
   servername: www.17173.com
   flow: xtls-rprx-vision
   skip-cert-verify: true
   network: tcp
-- name: 010-日本 ripaojiedian
-  type: vless
-  server: 45.63.127.213
-  port: 443
-  udp: true
-  uuid: 73b158d1-ee95-4970-ab37-aa2609612e9f
-  tls: true
-  servername: itunes.apple.com
-  skip-cert-verify: true
-  network: ws
-  ws-opts:
-    path: /wsflow=
-    headers:
-      Host: itunes.apple.com
-- name: 011-日本3 ripaojiedian
+- name: 008-日本3 ripaojiedian
   type: vless
   server: 139.162.91.182
   port: 443
@@ -152,12 +113,12 @@ proxies:
     path: /wsflow=
     headers:
       Host: itunes.apple.com
-- name: 012-日本1 ripaojiedian
+- name: 009-日本 ripaojiedian
   type: vless
-  server: 45.76.100.165
+  server: 45.63.127.213
   port: 443
   udp: true
-  uuid: 53427844-5ef5-4030-abbf-ec359c61e81d
+  uuid: 73b158d1-ee95-4970-ab37-aa2609612e9f
   tls: true
   servername: itunes.apple.com
   skip-cert-verify: true
@@ -166,7 +127,7 @@ proxies:
     path: /wsflow=
     headers:
       Host: itunes.apple.com
-- name: 013-日本2 ripaojiedian
+- name: 010-日本2 ripaojiedian
   type: vless
   server: 139.162.91.137
   port: 443
@@ -180,7 +141,21 @@ proxies:
     path: /wsflow=
     headers:
       Host: itunes.apple.com
-- name: 014-🇸🇬 www.v2nodes.com vless-SG-4...
+- name: 011-日本1 ripaojiedian
+  type: vless
+  server: 45.76.100.165
+  port: 443
+  udp: true
+  uuid: 53427844-5ef5-4030-abbf-ec359c61e81d
+  tls: true
+  servername: itunes.apple.com
+  skip-cert-verify: true
+  network: ws
+  ws-opts:
+    path: /wsflow=
+    headers:
+      Host: itunes.apple.com
+- name: 012-🇸🇬 www.v2nodes.com vless-SG-4...
   type: vless
   server: 104.21.70.21
   port: 8080
@@ -193,7 +168,7 @@ proxies:
     path: /xiron
     headers:
       Host: xstack.mahanfixe.workers.dev
-- name: 015-🇸🇬 www.v2nodes.com vless-SG-1... 4
+- name: 013-🇸🇬 www.v2nodes.com vless-SG-1... 4
   type: vless
   server: 104.18.37.154
   port: 443
@@ -207,7 +182,7 @@ proxies:
     path: /fp=chrome
     headers:
       Host: xx.jimobenpao.com
-- name: 016-🇸🇬 www.v2nodes.com vless-SG-1... 1
+- name: 014-🇸🇬 www.v2nodes.com vless-SG-1... 1
   type: vless
   server: 172.64.150.17
   port: 443
@@ -221,7 +196,20 @@ proxies:
     path: /fp=chrome
     headers:
       Host: xx.jimobenpao.com
-- name: 017-🇸🇬 Join+Telegram Farah_VPN 🇸🇬
+- name: 015-🇸🇬 www.v2nodes.com vless-SG-3...
+  type: vless
+  server: www.getlucky.com
+  port: 443
+  udp: true
+  uuid: 7b102311-43fd-4e8f-877e-8090623c101d
+  tls: false
+  servername: vp60.cc.cd
+  network: ws
+  ws-opts:
+    path: /Telegram🇨🇳 @WangCai2fp=chromesecurity=tls
+    headers:
+      Host: vp60.cc.cd
+- name: 016-🇸🇬 Join+Telegram Farah_VPN 🇸🇬
   type: vless
   server: www.garmin.com
   port: 443
@@ -235,20 +223,7 @@ proxies:
     path: /
     headers:
       Host: xx.jimobenpao.com
-- name: 018-🇸🇬 www.v2nodes.com vless-SG-3...
-  type: vless
-  server: www.getlucky.com
-  port: 443
-  udp: true
-  uuid: 7b102311-43fd-4e8f-877e-8090623c101d
-  tls: false
-  servername: vp60.cc.cd
-  network: ws
-  ws-opts:
-    path: /Telegram🇨🇳 @WangCai2fp=chromesecurity=tls
-    headers:
-      Host: vp60.cc.cd
-- name: 019-🇸🇬 Join+Telegram Farah_VPN 🇸🇬
+- name: 017-🇸🇬 Join+Telegram Farah_VPN 🇸🇬
   type: trojan
   server: www.wto.org
   port: 8443
@@ -261,7 +236,7 @@ proxies:
     path: /
     headers:
       Host: jiangjc.pages.dev
-- name: 020-🇸🇬04 ⚡Telegram t.me ex_proxies
+- name: 018-🇸🇬04 ⚡Telegram t.me ex_proxies
   type: trojan
   server: 43.156.36.253
   port: 443
@@ -270,91 +245,7 @@ proxies:
   sni: 43.156.36.253
   skip-cert-verify: true
   network: tcp
-- name: 021-GozargahAzad 🇺🇸
-  type: vless
-  server: 5.78.198.130
-  port: 443
-  udp: true
-  uuid: a914cfb9-52f3-4545-bcbe-96cb4b684a94
-  tls: true
-  servername: us.crunch-crunch.com
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: djTtGqd0XWqtt_WHukU7BTPQSn9o7gIpAosAxMy8tUo
-    short-id: ea1058117be12087
-  client-fingerprint: chrome
-  network: tcp
-- name: 022-214183 - 🇺🇸 United States freenettir
-  type: vless
-  server: 204.152.198.135
-  port: 57938
-  udp: true
-  uuid: d62f1228-251a-4fa9-a739-093244083cab
-  tls: true
-  servername: www.sony.ie
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: W_VahGtN28jS59zNCnex-Bfpz2eNVY5VveQwkHoUZgQ
-    short-id: acb05d85369b
-  client-fingerprint: chrome
-  network: tcp
-- name: 023-US 🇺🇸 jojo_config 500A7A
-  type: vless
-  server: 173.232.182.133
-  port: 52014
-  udp: true
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  tls: true
-  servername: cloudflare.com
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  client-fingerprint: chrome
-  network: tcp
-- name: 024-GozargahAzad 🇺🇸
-  type: vless
-  server: 195.211.98.43
-  port: 443
-  udp: true
-  uuid: 1b4b11d5-4c2d-4533-9a55-636757cdee94
-  tls: true
-  servername: www.cloudflare.com
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: xPnpkXu5qfwIArlHKvJsqKJnGdGbJK1tT2GzWMyLohA
-    short-id: 9c56fddf237e8eaf
-  client-fingerprint: chrome
-  network: tcp
-- name: 025-🇺🇸251203 ⚡️Telegram t.me SOSkeyNET
-  type: vless
-  server: 216.152.155.209
-  port: 52014
-  udp: true
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  tls: true
-  servername: cloudflare.com
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  client-fingerprint: chrome
-  network: tcp
-- name: 026-🇺🇸 t.me v2ray_configs_pools
-  type: vless
-  server: 142.214.215.218
-  port: 52014
-  udp: true
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  tls: true
-  servername: cloudflare.com
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  client-fingerprint: chrome
-  network: tcp
-- name: 027-US 🇺🇸 jojo_config 79E120
+- name: 019-US 🇺🇸 jojo_config 79E120
   type: vless
   server: 173.232.182.106
   port: 52014
@@ -368,23 +259,9 @@ proxies:
     short-id: d4b7e8c1a9f2b3e5
   client-fingerprint: chrome
   network: tcp
-- name: 028-🇺🇸 Join+Telegram Farah_VPN 🇺🇸
+- name: 020-🇺🇸 t.me v2ray_configs_pools
   type: vless
-  server: 67.220.73.204
-  port: 16016
-  udp: true
-  uuid: 814bd064-544d-4255-a070-5705c03f6da9
-  tls: true
-  servername: www.apple.com
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: k2hPp0tTW0Da-HK94wYpSCLbuK44LfGqC2MSJIM1Ti0
-    short-id: 48050fab
-  client-fingerprint: chrome
-  network: tcp
-- name: 029-🇺🇸US-🚀 VPNine1
-  type: vless
-  server: 67.220.95.93
+  server: 142.214.215.218
   port: 52014
   udp: true
   uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
@@ -396,7 +273,35 @@ proxies:
     short-id: d4b7e8c1a9f2b3e5
   client-fingerprint: chrome
   network: tcp
-- name: 030-T.me Vpn_Mafia 🇺🇸
+- name: 021-🇺🇸251203 ⚡️Telegram t.me SOSkeyNET
+  type: vless
+  server: 216.152.155.209
+  port: 52014
+  udp: true
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  tls: true
+  servername: cloudflare.com
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  client-fingerprint: chrome
+  network: tcp
+- name: 022-US 🇺🇸 jojo_config 500A7A
+  type: vless
+  server: 173.232.182.133
+  port: 52014
+  udp: true
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  tls: true
+  servername: cloudflare.com
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  client-fingerprint: chrome
+  network: tcp
+- name: 023-T.me Vpn_Mafia 🇺🇸
   type: vless
   server: 47.253.226.114
   port: 443
@@ -410,7 +315,35 @@ proxies:
     short-id: ''
   client-fingerprint: chrome
   network: tcp
-- name: 031-🇺🇸251228 ⚡️Telegram t.me SOSkeyNET
+- name: 024-🇺🇸 Join+Telegram Farah_VPN 🇺🇸
+  type: vless
+  server: 67.220.73.204
+  port: 16016
+  udp: true
+  uuid: 814bd064-544d-4255-a070-5705c03f6da9
+  tls: true
+  servername: www.apple.com
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: k2hPp0tTW0Da-HK94wYpSCLbuK44LfGqC2MSJIM1Ti0
+    short-id: 48050fab
+  client-fingerprint: chrome
+  network: tcp
+- name: 025-🇺🇸US-🚀 VPNine1
+  type: vless
+  server: 67.220.95.93
+  port: 52014
+  udp: true
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  tls: true
+  servername: cloudflare.com
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  client-fingerprint: chrome
+  network: tcp
+- name: 026-🇺🇸251228 ⚡️Telegram t.me SOSkeyNET
   type: vless
   server: 38.91.100.235
   port: 52014
@@ -424,7 +357,21 @@ proxies:
     short-id: d4b7e8c1a9f2b3e5
   client-fingerprint: chrome
   network: tcp
-- name: 032-214173 - 🇺🇸 United States freenettir
+- name: 027-214183 - 🇺🇸 United States freenettir
+  type: vless
+  server: 204.152.198.135
+  port: 57938
+  udp: true
+  uuid: d62f1228-251a-4fa9-a739-093244083cab
+  tls: true
+  servername: www.sony.ie
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: W_VahGtN28jS59zNCnex-Bfpz2eNVY5VveQwkHoUZgQ
+    short-id: acb05d85369b
+  client-fingerprint: chrome
+  network: tcp
+- name: 028-214173 - 🇺🇸 United States freenettir
   type: vless
   server: 169.197.141.150
   port: 52014
@@ -438,7 +385,7 @@ proxies:
     short-id: d4b7e8c1a9f2b3e5
   client-fingerprint: chrome
   network: tcp
-- name: 033-214179 - 🇺🇸 United States freenettir
+- name: 029-214179 - 🇺🇸 United States freenettir
   type: vless
   server: 169.197.140.157
   port: 52014
@@ -452,9 +399,51 @@ proxies:
     short-id: d4b7e8c1a9f2b3e5
   client-fingerprint: chrome
   network: tcp
-- name: 034-🇺🇸251120 ⚡️Telegram t.me SOSkeyNET
+- name: 030-GozargahAzad 🇺🇸
   type: vless
-  server: 188.114.99.0
+  server: 5.78.198.130
+  port: 443
+  udp: true
+  uuid: a914cfb9-52f3-4545-bcbe-96cb4b684a94
+  tls: true
+  servername: us.crunch-crunch.com
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: djTtGqd0XWqtt_WHukU7BTPQSn9o7gIpAosAxMy8tUo
+    short-id: ea1058117be12087
+  client-fingerprint: chrome
+  network: tcp
+- name: 031-214178 - 🇺🇸 United States freenettir
+  type: vless
+  server: 104.26.14.111
+  port: 2053
+  udp: true
+  uuid: 51a0af77-a60c-4d9b-81a4-f50e1b38d90b
+  tls: true
+  servername: j4mr-d9oj1at9i-8kuayba9kocwx7uzn.pages.dev
+  skip-cert-verify: true
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: j4mr-d9oj1at9i-8kuayba9kocwx7uzn.pages.dev
+- name: 032-214175 - 🇺🇸 United States freenettir
+  type: vless
+  server: 172.66.217.17
+  port: 443
+  udp: true
+  uuid: 51a0af77-a60c-4d9b-81a4-f50e1b38d90b
+  tls: true
+  servername: vf3uymn6bu20313tqlfvws58mnqrhxxi.pages.dev
+  skip-cert-verify: true
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: vf3uymn6bu20313tqlfvws58mnqrhxxi.pages.dev
+- name: 033-🇺🇸 25 exclavevpn
+  type: vless
+  server: 104.16.180.112
   port: 443
   udp: true
   uuid: 54a84681-99f5-4cff-b42a-832746b0877d
@@ -466,63 +455,35 @@ proxies:
     path: /
     headers:
       Host: xx.jimobenpao.com
-- name: 035-🇺🇸 CxrolVPN
+- name: 034-214213 - 🇺🇸 United States freenettir
   type: vless
-  server: 172.64.153.105
+  server: 104.17.189.171
   port: 443
   udp: true
-  uuid: 6fc36cfc-561f-4544-9a0e-7c732c478501
+  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
   tls: true
-  servername: us.vipserver14.workers.dev
-  skip-cert-verify: true
-  network: ws
-  ws-opts:
-    path: /?ed=2048
-    headers:
-      Host: us.vipserver14.workers.dev
-- name: 036-cnetvpn🇺🇸(125)
-  type: vless
-  server: 199.232.78.160
-  port: 443
-  udp: true
-  uuid: 8fdeb819-df0c-456d-9a1d-e3a9950ece4d
-  tls: true
-  servername: cdn.akamai.steamstatic.com
+  servername: xx.jimobenpao.com
   skip-cert-verify: true
   network: ws
   ws-opts:
     path: /
     headers:
-      Host: copy_az_channel_NUFiLTER_ss.global.ssl.fastly.net.
-- name: 037-🇺🇸139875 ⚡️Telegram t.me SOSkeyNET
+      Host: xx.jimobenpao.com
+- name: 035-🇺🇸 美国 CNServer 21
   type: vless
-  server: 198.202.211.1
+  server: 104.21.74.8
   port: 443
   udp: true
-  uuid: cf39fab0-bb85-42cb-9945-2ad69d78e575
+  uuid: cf63446e-f6b7-4d34-b7ed-d8648eeed0f7
   tls: true
-  servername: rubifen.adaspoloandco.com
+  servername: vps.181110.xyz
   skip-cert-verify: true
   network: ws
   ws-opts:
-    path: /GOrbEh
+    path: /cf63446e-vl
     headers:
-      Host: rubifen.adaspoloandco.com
-- name: 038-214198 - 🇺🇸 United States freenettir
-  type: vless
-  server: 172.66.157.141
-  port: 2083
-  udp: true
-  uuid: d21d1bf2-206a-41c6-a40c-49bdd1f6f3be
-  tls: true
-  servername: net-bridge-c9d0c4-gw.prod-relay-3c3937.workers.dev
-  skip-cert-verify: true
-  network: ws
-  ws-opts:
-    path: /c216a10ece89acba
-    headers:
-      Host: net-bridge-c9d0c4-gw.prod-relay-3c3937.workers.dev
-- name: 039-🇺🇸139733 ⚡️Telegram t.me SOSkeyNET
+      Host: vps.181110.xyz
+- name: 036-🇺🇸139733 ⚡️Telegram t.me SOSkeyNET
   type: trojan
   server: 66.33.22.242
   port: 30797
@@ -531,7 +492,7 @@ proxies:
   sni: is1-ssl.mzstatic.com
   skip-cert-verify: true
   network: tcp
-- name: 040-cnetvpn 🇺🇸
+- name: 037-cnetvpn 🇺🇸
   type: trojan
   server: 216.152.147.74
   port: 443
@@ -540,7 +501,7 @@ proxies:
   sni: api.connectingpeoplewithgreatjobs.com
   skip-cert-verify: true
   network: tcp
-- name: 041-美国5 ripaojiedian
+- name: 038-美国5 ripaojiedian
   type: trojan
   server: 38.106.19.247
   port: 22301
@@ -549,7 +510,7 @@ proxies:
   sni: qwec35.sadmartini.com
   skip-cert-verify: true
   network: tcp
-- name: 042-214197 - 🇰🇷 South Korea freenettir
+- name: 039-214197 - 🇰🇷 South Korea freenettir
   type: vless
   server: 158.247.233.85
   port: 52014
@@ -563,7 +524,7 @@ proxies:
     short-id: d4b7e8c1a9f2b3e5
   client-fingerprint: chrome
   network: tcp
-- name: 043-韩国 ripaojiedian
+- name: 040-韩国 ripaojiedian
   type: vless
   server: 89.19.49.175
   port: 443
@@ -574,20 +535,7 @@ proxies:
   flow: xtls-rprx-vision
   skip-cert-verify: true
   network: tcp
-- name: 044-🇰🇷KR-🚀 VPNine1
-  type: vless
-  server: 138.2.117.188
-  port: 443
-  udp: true
-  uuid: 313ea226-1bca-4f7b-b4a2-fbf0bbe470b3
-  tls: false
-  servername: 138.2.117.188
-  network: ws
-  ws-opts:
-    path: /
-    headers:
-      Host: 138.2.117.188
-- name: 045-214188 - 🇬🇧 United Kingdom freenetti
+- name: 041-214188 - 🇬🇧 United Kingdom freenetti
   type: vless
   server: 142.202.51.32
   port: 52014
@@ -601,7 +549,48 @@ proxies:
     short-id: d4b7e8c1a9f2b3e5
   client-fingerprint: chrome
   network: tcp
-- name: 046-🇬🇧 CxrolVPN
+- name: 042-🇬🇧 英国 GBR
+  type: vless
+  server: 38.114.120.97
+  port: 52014
+  udp: true
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  tls: true
+  servername: cloudflare.com
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  client-fingerprint: random
+  network: tcp
+- name: 043-🇬🇧139842 ⚡️Telegram t.me SOSkeyNET
+  type: vless
+  server: 139.59.191.88
+  port: 443
+  udp: true
+  uuid: a6c5f4c7-073f-416b-b5e3-4a86ec2d9f22
+  tls: true
+  servername: www.stanford.edu
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: JeaMU58AmMJ2JqJ-QGotRFua9DYxxveqw7I_XMWCu34
+    short-id: 2da3ecc3ad9a323b
+  client-fingerprint: chrome
+  network: tcp
+- name: 044-🇬🇧 CxrolVPN
+  type: vless
+  server: 172.64.159.64
+  port: 80
+  udp: true
+  uuid: 977bac99-33d4-408a-91f5-0ce737793a54
+  tls: false
+  servername: britain.vipserver14.workers.dev
+  network: ws
+  ws-opts:
+    path: /?ed=2048
+    headers:
+      Host: britain.vipserver14.workers.dev
+- name: 045-🇬🇧 CxrolVPN
   type: vless
   server: 172.64.159.64
   port: 80
@@ -614,7 +603,7 @@ proxies:
     path: /?ed=2048
     headers:
       Host: britain.vipserver14.workers.dev
-- name: 047-🇬🇧 𝐆𝐁 Fear_Config
+- name: 046-🇬🇧 𝐆𝐁 Fear_Config
   type: vless
   server: 104.18.38.33
   port: 443
@@ -628,7 +617,7 @@ proxies:
     path: /?---@Fear_Config---@Fear_Config---@Fear_Config---@Fear_Config---@Fear_Config---@Fear_Config---@Fear_Config---@Fear_Config---@Fear_Config---@Fear_Config---@Fear_Config---@Fear_Config---@Fear_Config---@Fear_Config---@Fear_Config---@Fear_Config---@Fear_Config---@Fear_Config---@Fear_Config---@Fear_Config---@Fear_Config---@Fear_Config---@Fear_Config---@Fear_Config---@Fear_Config---@Fear_Config---@Fear_Config---@Fear_Config---@Fear_Config---@Fear_Config---@Fear_Config---
     headers:
       Host: fs.qicai99.com
-- name: 048-🇬🇧 CxrolVPN
+- name: 047-🇬🇧 CxrolVPN
   type: vless
   server: 172.64.159.64
   port: 80
@@ -641,43 +630,20 @@ proxies:
     path: /?ed=2048
     headers:
       Host: britain.vipserver14.workers.dev
-- name: 049-🇬🇧 CxrolVPN
+- name: 048-monix_shop8 🇬🇧
   type: vless
-  server: 172.64.159.64
+  server: 57.129.132.223
   port: 80
   udp: true
-  uuid: 977bac99-33d4-408a-91f5-0ce737793a54
+  uuid: 9e20b04d-5a81-4e16-b421-01e502f0aac6
   tls: false
-  servername: britain.vipserver14.workers.dev
+  servername: google.com
   network: ws
   ws-opts:
-    path: /?ed=2048
+    path: /vless/
     headers:
-      Host: britain.vipserver14.workers.dev
-- name: 050-🇬🇧 Join+Telegram Farah_VPN 🇬🇧
-  type: vless
-  server: 57.129.131.200
-  port: 4443
-  udp: true
-  uuid: d300b913-0df9-47f9-a3eb-fec6bb879872
-  tls: false
-  servername: 57.129.131.200
-  network: tcp
-- name: 051-🇩🇪All² BigSmoke_Config
-  type: vless
-  server: 31.76.91.98
-  port: 443
-  udp: true
-  uuid: 7072eeba-94fd-4fb3-92f2-a4506dd84cd8
-  tls: true
-  servername: fuji.etherhub.cc
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: ejx56dFtS4LK_Th6HSLFFdm7v7zqRpv8KfjrWAw4Sjg
-    short-id: bd6f67b6b2152b45
-  client-fingerprint: chrome
-  network: tcp
-- name: 052-🇩🇪All⁵ BigSmoke_Config
+      Host: google.com
+- name: 049-🇩🇪All⁵ BigSmoke_Config
   type: vless
   server: 172.99.190.54
   port: 52014
@@ -691,21 +657,21 @@ proxies:
     short-id: d4b7e8c1a9f2b3e5
   client-fingerprint: chrome
   network: tcp
-- name: 053-214189 - 🇩🇪 Germany freenettir
+- name: 050-🇩🇪 𝐃𝐄¹ Fear_Config
   type: vless
-  server: 151.242.31.7
-  port: 52014
+  server: 162.159.198.1
+  port: 443
   udp: true
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  uuid: 99c5b713-dedf-4a10-8070-916ff3f49b0e
   tls: true
-  servername: cloudflare.com
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  client-fingerprint: chrome
-  network: tcp
-- name: 054-🇩🇪 𝐃𝐄³ Fear_Config
+  servername: fs.qicai99.com
+  skip-cert-verify: true
+  network: ws
+  ws-opts:
+    path: /?---@Fear_Config---@Fear_Config---@Fear_Config---@Fear_Config---@Fear_Config---@Fear_Config---@Fear_Config---@Fear_Config---@Fear_Config---@Fear_Config---@Fear_Config---@Fear_Config---@Fear_Config---@Fear_Config---@Fear_Config---@Fear_Config---@Fear_Config---@Fear_Config---@Fear_Config---@Fear_Config---@Fear_Config---@Fear_Config---@Fear_Config---@Fear_Config---@Fear_Config---@Fear_Config---@Fear_Config---@Fear_Config---@Fear_Config---@Fear_Config---@Fear_Config---
+    headers:
+      Host: fs.qicai99.com
+- name: 051-🇩🇪 𝐃𝐄³ Fear_Config
   type: vless
   server: 104.24.196.20
   port: 443
@@ -719,21 +685,7 @@ proxies:
     path: /?---@Fear_Config---@Fear_Config---@Fear_Config---@Fear_Config---@Fear_Config---@Fear_Config---@Fear_Config---@Fear_Config---@Fear_Config---@Fear_Config---@Fear_Config---@Fear_Config---@Fear_Config---@Fear_Config---@Fear_Config---@Fear_Config---@Fear_Config---@Fear_Config---@Fear_Config---@Fear_Config---@Fear_Config---@Fear_Config---@Fear_Config---@Fear_Config---@Fear_Config---@Fear_Config---@Fear_Config---@Fear_Config---@Fear_Config---@Fear_Config---@Fear_Config---
     headers:
       Host: fs.qicai99.com
-- name: 055-🇩🇪All⁴ BigSmoke_Config
-  type: vless
-  server: 172.64.154.211
-  port: 443
-  udp: true
-  uuid: 53bbdad4-2f4e-45db-8df4-fa491a6a7227
-  tls: true
-  servername: freeceshi6.frii.site
-  skip-cert-verify: true
-  network: ws
-  ws-opts:
-    path: /?Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET
-    headers:
-      Host: freeceshi6.frii.site
-- name: 056-🇩🇪 𝐃𝐄¹ Fear_Config
+- name: 052-🇩🇪 𝐃𝐄¹ Fear_Config
   type: vless
   server: 172.67.74.177
   port: 443
@@ -747,50 +699,21 @@ proxies:
     path: /?---@Fear_Config---@Fear_Config---@Fear_Config---@Fear_Config---@Fear_Config---@Fear_Config---@Fear_Config---@Fear_Config---@Fear_Config---@Fear_Config---@Fear_Config---@Fear_Config---@Fear_Config---@Fear_Config---@Fear_Config---@Fear_Config---@Fear_Config---@Fear_Config---@Fear_Config---@Fear_Config---@Fear_Config---@Fear_Config---@Fear_Config---@Fear_Config---@Fear_Config---@Fear_Config---@Fear_Config---@Fear_Config---@Fear_Config---@Fear_Config---@Fear_Config---
     headers:
       Host: fs.qicai99.com
-- name: 057-🇩🇪 𝐃𝐄⁴ Fear_Config
+- name: 053-🇩🇪All⁴ BigSmoke_Config
   type: vless
-  server: 104.21.60.73
+  server: 172.64.154.211
   port: 443
   udp: true
-  uuid: 99c5b713-dedf-4a10-8070-916ff3f49b0e
+  uuid: 53bbdad4-2f4e-45db-8df4-fa491a6a7227
   tls: true
-  servername: fs.qicai99.com
+  servername: freeceshi6.frii.site
   skip-cert-verify: true
   network: ws
   ws-opts:
-    path: /?---@Fear_Config---@Fear_Config---@Fear_Config---@Fear_Config---@Fear_Config---@Fear_Config---@Fear_Config---@Fear_Config---@Fear_Config---@Fear_Config---@Fear_Config---@Fear_Config---@Fear_Config---@Fear_Config---@Fear_Config---@Fear_Config---@Fear_Config---@Fear_Config---@Fear_Config---@Fear_Config---@Fear_Config---@Fear_Config---@Fear_Config---@Fear_Config---@Fear_Config---@Fear_Config---@Fear_Config---@Fear_Config---@Fear_Config---@Fear_Config---@Fear_Config---
+    path: /?Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET
     headers:
-      Host: fs.qicai99.com
-- name: 058-🇩🇪 Config_On کانال تلگرام
-  type: vless
-  server: www.speedtest.net
-  port: 80
-  udp: true
-  uuid: fc588d4d-f2d1-4e15-8f4a-c6e7e9293ffc
-  tls: false
-  servername: ok-config-10.4zkaban.xyz
-  network: ws
-  ws-opts:
-    path: /@Config_On , @Config_On , @Config_On , @Config_On , @Config_On , @Config_On
-      , @Config_On , @Config_On , @Config_On , @Config_On , @Config_On , @Config_On
-      , @Config_On , @Config_On , @Config_On , @Config_On , @Config_On , @Config_On
-      , @Config_On , @Config_On , @Config_On , @Config_On , @Config_On , @Config_On
-    headers:
-      Host: ok-config-10.4zkaban.xyz
-- name: 059-cnetvpn 🇩🇪
-  type: trojan
-  server: 188.114.97.6
-  port: 443
-  udp: true
-  password: mitivpn
-  sni: d-e.mitivpn.in.net
-  skip-cert-verify: true
-  network: ws
-  ws-opts:
-    path: /---@MiTiVPN---@MiTiVPN/---@MiTiVPN---@MiTiVPN/---@MiTiVPN---@MiTiVPN/--@MiTiVPN---@MiTiVPN/---@MiTiVPN---@MiTiVPN/---@MiTiVPN---@MiTiVPN
-    headers:
-      Host: d-e.mitivpn.in.net
-- name: 060-𝗠𝗲𝘁𝗶𝗩𝗜𝗣⚡🇩🇪⚡•2•
+      Host: freeceshi6.frii.site
+- name: 055-𝗠𝗲𝘁𝗶𝗩𝗜𝗣⚡🇩🇪⚡•2•
   type: trojan
   server: 167.82.64.46
   port: 443
@@ -803,7 +726,20 @@ proxies:
     path: /---@MetiVIP---@MetiVIP/---@MetiVIP---@MetiVIP/---@MetiVIP---@MetiVIP/des---@MetiVIP---@MetiVIP/---@MetiVIP---@@MetiVIP/---@@MetiVIP---@MetiVIP/---@MetiVIP---@MetiVIP/---@MetiVIP---@MetiVIP/---@MetiVIP---@MetiVIP/des---@MetiVIP---@MetiVIP/---@MetiVIP---@@MetiVIP/---@@MetiVIP---@MetiVIP
     headers:
       Host: mitivpn-mitivpn.ac.ir
-- name: 061-🇩🇪All⁷ BigSmoke_Config
+- name: 056-cnetvpn 🇩🇪
+  type: trojan
+  server: 188.114.97.6
+  port: 443
+  udp: true
+  password: mitivpn
+  sni: d-e.mitivpn.in.net
+  skip-cert-verify: true
+  network: ws
+  ws-opts:
+    path: /---@MiTiVPN---@MiTiVPN/---@MiTiVPN---@MiTiVPN/---@MiTiVPN---@MiTiVPN/--@MiTiVPN---@MiTiVPN/---@MiTiVPN---@MiTiVPN/---@MiTiVPN---@MiTiVPN
+    headers:
+      Host: d-e.mitivpn.in.net
+- name: 057-🇩🇪All⁷ BigSmoke_Config
   type: trojan
   server: blog.findlocaljobnetworkandbuildcommunityconnections.com
   port: 443
@@ -812,7 +748,7 @@ proxies:
   sni: blog.findlocaljobnetworkandbuildcommunityconnections.com
   skip-cert-verify: true
   network: tcp
-- name: 062-🇩🇪All⁷ BigSmoke_Config
+- name: 058-🇩🇪All⁷ BigSmoke_Config
   type: trojan
   server: 66.163.127.225
   port: 443
@@ -821,20 +757,7 @@ proxies:
   sni: cdn.indyourperfectremotetechjobfromthecomfortofhome.com
   skip-cert-verify: true
   network: tcp
-- name: 063-🇩🇪 IRAN_V2PING
-  type: trojan
-  server: trj.thugiping.com
-  port: 443
-  udp: true
-  password: ffa7b2ef-fffe-4643-b67c-f9fb9fa65766
-  sni: grmtrj.thugiping.com
-  skip-cert-verify: true
-  network: ws
-  ws-opts:
-    path: /
-    headers:
-      Host: trj.thugiping.com
-- name: 064-🇩🇪 IRAN_V2PING
+- name: 059-🇩🇪 IRAN_V2PING
   type: trojan
   server: trj.thugiping.com
   port: 443
@@ -847,7 +770,20 @@ proxies:
     path: /
     headers:
       Host: trj.thugiping.com
-- name: 065-🇩🇪 IRAN_V2PING
+- name: 060-🇩🇪 IRAN_V2PING
+  type: trojan
+  server: trj.thugiping.com
+  port: 443
+  udp: true
+  password: ffa7b2ef-fffe-4643-b67c-f9fb9fa65766
+  sni: grmtrj.thugiping.com
+  skip-cert-verify: true
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: trj.thugiping.com
+- name: 061-🇩🇪 IRAN_V2PING
   type: trojan
   server: trj.thugiping.com
   port: 443
@@ -860,35 +796,7 @@ proxies:
     path: /
     headers:
       Host: trj.thugiping.com
-- name: 066-🇳🇱 𝐍𝐋² Fear_Config
-  type: vless
-  server: 51.158.206.97
-  port: 23576
-  udp: true
-  uuid: 48ff2b70-e180-582f-8866-d9a2edeed5f5
-  tls: true
-  servername: fuck.rkn
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: 1y5h2FGWKXTJ9xLPCqPo6Mw7RxoZzh6fGkEQKNxpZ3s
-    short-id: '01'
-  client-fingerprint: chrome
-  network: tcp
-- name: 067-🇳🇱 𝐍𝐋³ Fear_Config
-  type: vless
-  server: 51.158.206.86
-  port: 23576
-  udp: true
-  uuid: 48ff2b70-e180-582f-8866-d9a2edeed5f5
-  tls: true
-  servername: fuck.rkn
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: 1y5h2FGWKXTJ9xLPCqPo6Mw7RxoZzh6fGkEQKNxpZ3s
-    short-id: '01'
-  client-fingerprint: chrome
-  network: tcp
-- name: 068-🇳🇱 𝐍𝐋 Fear_Config
+- name: 062-🇳🇱 𝐍𝐋 Fear_Config
   type: vless
   server: 51.158.206.8
   port: 23576
@@ -902,7 +810,35 @@ proxies:
     short-id: '01'
   client-fingerprint: chrome
   network: tcp
-- name: 069-🇳🇱139817 ⚡️Telegram t.me SOSkeyNET
+- name: 063-🇳🇱 𝐍𝐋³ Fear_Config
+  type: vless
+  server: 51.158.206.86
+  port: 23576
+  udp: true
+  uuid: 48ff2b70-e180-582f-8866-d9a2edeed5f5
+  tls: true
+  servername: fuck.rkn
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: 1y5h2FGWKXTJ9xLPCqPo6Mw7RxoZzh6fGkEQKNxpZ3s
+    short-id: '01'
+  client-fingerprint: chrome
+  network: tcp
+- name: 064-GozargahAzad 🇳🇱
+  type: vless
+  server: 5.231.240.131
+  port: 2087
+  udp: true
+  uuid: 11b8205b-0c7a-4d53-afcb-f2f06b8b9fdf
+  tls: true
+  servername: storage.yandex.ru
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: 3RUgfhmxVJRfeVCXTaS2wsCR1mkAQoMUP_2_rXktYX4
+    short-id: 9f3c71a2b8d4e5f6
+  client-fingerprint: chrome
+  network: tcp
+- name: 065-🇳🇱139817 ⚡️Telegram t.me SOSkeyNET
   type: vless
   server: 51.158.206.25
   port: 23576
@@ -916,7 +852,7 @@ proxies:
     short-id: '01'
   client-fingerprint: chrome
   network: tcp
-- name: 072-🇳🇱 CxrolVPN
+- name: 066-🇳🇱 CxrolVPN
   type: vless
   server: 104.16.63.239
   port: 80
@@ -929,7 +865,7 @@ proxies:
     path: /?ed=2048
     headers:
       Host: netherlands.vipserver14.workers.dev
-- name: 073-🇳🇱 CxrolVPN
+- name: 067-🇳🇱 CxrolVPN
   type: vless
   server: 104.16.63.239
   port: 80
@@ -942,21 +878,49 @@ proxies:
     path: /?ed=2048
     headers:
       Host: netherlands.vipserver14.workers.dev
-- name: 075-monix_shop8 🇫🇷
+- name: 071-🇫🇷251095 ⚡️Telegram t.me SOSkeyNET
   type: vless
-  server: 163.245.42.56
-  port: 443
+  server: 23.162.152.26
+  port: 8443
   udp: true
-  uuid: b9bfa54d-bc44-4592-a6d6-89a9665d286f
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
   tls: true
-  servername: mother-earth.fyi
+  servername: adfstat.yandex.ru
   flow: xtls-rprx-vision
   reality-opts:
-    public-key: SbVKOEMjK0sIlbwg4akyBg5mL5KZwwB-ed4eEE7YnRc
-    short-id: ''
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
   client-fingerprint: chrome
   network: tcp
-- name: 076-🇫🇷 Join+Telegram Farah_VPN 🇫🇷
+- name: 072-214180 - 🇫🇷 France freenettir
+  type: vless
+  server: 172.99.189.167
+  port: 8443
+  udp: true
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  tls: true
+  servername: adfstat.yandex.ru
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  client-fingerprint: chrome
+  network: tcp
+- name: 073-🇫🇷251088 ⚡️Telegram t.me SOSkeyNET
+  type: vless
+  server: 38.109.228.36
+  port: 52014
+  udp: true
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  tls: true
+  servername: cloudflare.com
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  client-fingerprint: chrome
+  network: tcp
+- name: 074-🇫🇷 Join+Telegram Farah_VPN 🇫🇷
   type: vless
   server: 188.114.97.6
   port: 443
@@ -970,34 +934,7 @@ proxies:
     path: /
     headers:
       Host: lucasjow.us.ci
-- name: 077-🇫🇷251183 ⚡️Telegram t.me SOSkeyNET
-  type: vless
-  server: 13.38.159.159
-  port: 22222
-  udp: true
-  uuid: e4514801-0d5a-42ba-869f-39bd605aef9e
-  tls: false
-  servername: 13.38.159.159
-  network: tcp
-- name: 078-🇫🇷251181 ⚡️Telegram t.me SOSkeyNET
-  type: vless
-  server: 13.38.159.159
-  port: 22224
-  udp: true
-  uuid: e4514801-0d5a-42ba-869f-39bd605aef9e
-  tls: false
-  servername: 13.38.159.159
-  network: tcp
-- name: 079-🇫🇷251182 ⚡️Telegram t.me SOSkeyNET
-  type: vless
-  server: 13.38.159.159
-  port: 22223
-  udp: true
-  uuid: e4514801-0d5a-42ba-869f-39bd605aef9e
-  tls: false
-  servername: 13.38.159.159
-  network: tcp
-- name: 080-🇫🇷 Join+Telegram Farah_VPN 🇫🇷
+- name: 075-🇫🇷 Join+Telegram Farah_VPN 🇫🇷
   type: trojan
   server: 159.69.25.32
   port: 2053
@@ -1010,20 +947,62 @@ proxies:
     path: /tr/xgIpW572ghv1vWk0aW9?ed=2560
     headers:
       Host: wEb-50b051-Fd1a77.KInGneT7dMN.Biz.id
-- name: 081-🇨🇦139770 ⚡️Telegram t.me SOSkeyNET
-  type: trojan
-  server: 104.16.72.101
+- name: 076-🇨🇦 Join+Telegram Farah_VPN 🇨🇦
+  type: vless
+  server: 104.26.13.31
+  port: 8080
+  udp: true
+  uuid: 3e06b1db-2efb-446e-ba2d-68850dfd2f9d
+  tls: false
+  servername: ip.sb
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: bdfba-cool-tree-b580.v8fz4kbv.workers.dev
+- name: 077-🇨🇦139769 ⚡️Telegram t.me SOSkeyNET
+  type: vless
+  server: 108.162.194.135
   port: 443
   udp: true
-  password: 6c862415-30d2-4813-8e49-42e99a0bd415
-  sni: space.byu.id.yxls.eu.cc
+  uuid: 659a9075-d5ab-4fd2-bf34-b37043fae832
+  tls: true
+  servername: nbhhh.mrcool.kdns.fr
   skip-cert-verify: true
   network: ws
   ws-opts:
-    path: /us-gllc@soskeynets
+    path: /@soskeynets
     headers:
-      Host: space.byu.id.yxls.eu.cc
-- name: 083-WallWeb Acqua 🇨🇦-IP
+      Host: nbhhh.mrcool.kdns.fr
+- name: 078-🇨🇦139766 ⚡️Telegram t.me SOSkeyNET
+  type: vless
+  server: 162.159.13.71
+  port: 443
+  udp: true
+  uuid: 659a9075-d5ab-4fd2-bf34-b37043fae832
+  tls: true
+  servername: nbhhh.mrcool.kdns.fr
+  skip-cert-verify: true
+  network: ws
+  ws-opts:
+    path: /@soskeynets
+    headers:
+      Host: nbhhh.mrcool.kdns.fr
+- name: 079-🇨🇦139901 ⚡️Telegram t.me SOSkeyNET
+  type: vless
+  server: 172.67.143.24
+  port: 443
+  udp: true
+  uuid: 69818a96-0c2b-42fb-b978-27ff5faab87c
+  tls: true
+  servername: wislore2.kdns.fr
+  skip-cert-verify: true
+  network: ws
+  ws-opts:
+    path: /vless
+    headers:
+      Host: wislore2.kdns.fr
+- name: 080-WallWeb Acqua 🇨🇦-IP
   type: vless
   server: 172.67.143.104
   port: 443
@@ -1037,48 +1016,33 @@ proxies:
     path: /vless
     headers:
       Host: wallweb-a214.acq.lat
-- name: 084-🇨🇦 Join+Telegram Farah_VPN 🇨🇦
-  type: vless
-  server: 104.18.109.147
-  port: 2052
-  udp: true
-  uuid: c29d39bd-92a4-45db-bb61-56013998617c
-  tls: false
-  servername: www.speedtest.net.www.1google.com.bing.com.visa.com.tls.xv98.ip-ddns.com
-  network: ws
-  ws-opts:
-    path: /Telegram-XV2ry2?ed=2048
-    headers:
-      Host: www.speedtest.net.www.1google.com.bing.com.visa.com.tls.xv98.ip-ddns.com
-- name: 085-🇨🇦139814 ⚡️Telegram t.me SOSkeyNET
-  type: vless
-  server: 104.19.250.20
+- name: 081-🇨🇦139770 ⚡️Telegram t.me SOSkeyNET
+  type: trojan
+  server: 104.16.72.101
   port: 443
   udp: true
-  uuid: 24d49ddd-67c1-4821-b5b9-f12107366978
-  tls: true
-  servername: bahari.kiamobilepart.com
+  password: 6c862415-30d2-4813-8e49-42e99a0bd415
+  sni: space.byu.id.yxls.eu.cc
   skip-cert-verify: true
   network: ws
   ws-opts:
-    path: /api
+    path: /us-gllc@soskeynets
     headers:
-      Host: bahari.kiamobilepart.com
-- name: 086-214181 - 🇷🇺 Russia freenettir
+      Host: space.byu.id.yxls.eu.cc
+- name: 082-🇦🇺 澳大利亚 AUS
   type: vless
-  server: 157.22.192.234
-  port: 443
+  server: 203.57.51.177
+  port: 8443
   udp: true
-  uuid: d96d4e3a-a2ff-4f63-979e-632b79d16fcb
-  tls: true
-  servername: www.lamoda.ru
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: 0QKHNeUlTml7kO4c7nGYQTs8za2_lG1S4m3aRcR0yWg
-    short-id: 14b06766e0c1d3b2
-  client-fingerprint: chrome
-  network: tcp
-- name: 087-🇷🇺139882 ⚡️Telegram t.me SOSkeyNET
+  uuid: cc6d1712-d08a-4462-b468-772f3aa772d9
+  tls: false
+  servername: 203.57.51.177
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: 203.57.51.177
+- name: 083-🇷🇺139882 ⚡️Telegram t.me SOSkeyNET
   type: vless
   server: 45.81.33.217
   port: 443
@@ -1092,22 +1056,21 @@ proxies:
     short-id: 8b15da3a
   client-fingerprint: chrome
   network: tcp
-- name: 088-214205 - 🇷🇺 Russia freenettir
+- name: 084-214181 - 🇷🇺 Russia freenettir
   type: vless
-  server: us.ua.1kub1.click
-  port: 2096
+  server: 157.22.192.234
+  port: 443
   udp: true
-  uuid: 27c46e5e-7c81-4f6e-bd45-2b10e17fc26e
+  uuid: d96d4e3a-a2ff-4f63-979e-632b79d16fcb
   tls: true
-  servername: id.vk.com
+  servername: www.lamoda.ru
+  flow: xtls-rprx-vision
   reality-opts:
-    public-key: SbVKOEMjK0sIlbwg4akyBg5mL5KZwwB-ed4eEE7YnRc
-    short-id: ''
+    public-key: 0QKHNeUlTml7kO4c7nGYQTs8za2_lG1S4m3aRcR0yWg
+    short-id: 14b06766e0c1d3b2
   client-fingerprint: chrome
-  network: grpc
-  grpc-opts:
-    grpc-service-name: vless-grpc-reality
-- name: 089-🇷🇺139881 ⚡️Telegram t.me SOSkeyNET
+  network: tcp
+- name: 085-🇷🇺139881 ⚡️Telegram t.me SOSkeyNET
   type: vless
   server: 95.129.236.252
   port: 443
@@ -1121,7 +1084,21 @@ proxies:
     path: /api/v2/camera/events/8f4c2d
     headers:
       Host: 95.129.236.252
-- name: 090-🇷🇺RU-🚀 VPNine1
+- name: 086-🇷🇺RU-🚀 VPNine1
+  type: vless
+  server: 217.16.29.65
+  port: 10443
+  udp: true
+  uuid: 953b1e3b-89c6-4c44-9cd7-1d44c2f5dbfc
+  tls: true
+  servername: web.max.vapery.ru
+  skip-cert-verify: true
+  network: ws
+  ws-opts:
+    path: /mediansk
+    headers:
+      Host: web.max.vapery.ru
+- name: 087-🇷🇺RU-🚀 VPNine1
   type: vless
   server: 201.24.113.15
   port: 7443
@@ -1135,7 +1112,7 @@ proxies:
     path: /api
     headers:
       Host: rockdash113.argonaft2.online
-- name: 091-monix_shop8 🇹🇷
+- name: 088-monix_shop8 🇹🇷
   type: vless
   server: 177.202.71.199
   port: 2053
@@ -1150,7 +1127,7 @@ proxies:
   network: grpc
   grpc-opts:
     grpc-service-name: grpc
-- name: 092-GozargahAzad 🇹🇷
+- name: 089-GozargahAzad 🇹🇷
   type: vless
   server: 77.92.157.140
   port: 443
@@ -1164,7 +1141,7 @@ proxies:
     short-id: 69b5e8164bb0a4
   client-fingerprint: chrome
   network: tcp
-- name: 093-cnetvpn 🇹🇷
+- name: 090-cnetvpn 🇹🇷
   type: trojan
   server: 167.88.61.20
   port: 443
@@ -1173,7 +1150,7 @@ proxies:
   sni: api.browseseniorrolesandenhanceyourcareertoday.com
   skip-cert-verify: true
   network: tcp
-- name: 094-ترکیه🇹🇷 ATOVPN_گیگی3500⚡
+- name: 091-ترکیه🇹🇷 ATOVPN_گیگی3500⚡
   type: vless
   server: 188.132.174.14
   port: 24
@@ -1182,7 +1159,7 @@ proxies:
   tls: false
   servername: play.google.com
   network: tcp
-- name: 095-🇹🇷 𝗧𝗨𝗥𝗞𝗘𝗬 𝗙𝗔𝗦𝗧 🚀
+- name: 092-🇹🇷 𝗧𝗨𝗥𝗞𝗘𝗬 𝗙𝗔𝗦𝗧 🚀
   type: vless
   server: laptop.samesung.tr
   port: 16400
@@ -1191,21 +1168,7 @@ proxies:
   tls: false
   servername: www.dynu.com
   network: tcp
-- name: 096-WallWeb Shipzo 🇮🇳
-  type: vless
-  server: wallweb-f078.shipzo.tech
-  port: 443
-  udp: true
-  uuid: 781d1198-acd2-4aa9-a823-6452b469a330
-  tls: true
-  servername: wallweb-f078.shipzo.tech
-  skip-cert-verify: true
-  network: ws
-  ws-opts:
-    path: /vless
-    headers:
-      Host: wallweb-f078.shipzo.tech
-- name: 097-WallWeb Shipzo 🇮🇳
+- name: 093-WallWeb Shipzo 🇮🇳
   type: vless
   server: wallweb-fae2.shipzo.tech
   port: 443
@@ -1219,7 +1182,21 @@ proxies:
     path: /vless
     headers:
       Host: wallweb-fae2.shipzo.tech
-- name: 098-🇦🇷 Join+Telegram Farah_VPN 🇦🇷
+- name: 094-WallWeb Shipzo 🇮🇳
+  type: vless
+  server: wallweb-f078.shipzo.tech
+  port: 443
+  udp: true
+  uuid: 781d1198-acd2-4aa9-a823-6452b469a330
+  tls: true
+  servername: wallweb-f078.shipzo.tech
+  skip-cert-verify: true
+  network: ws
+  ws-opts:
+    path: /vless
+    headers:
+      Host: wallweb-f078.shipzo.tech
+- name: 095-🇦🇷 Join+Telegram Farah_VPN 🇦🇷
   type: vless
   server: 89.40.166.7
   port: 52014
@@ -1233,7 +1210,7 @@ proxies:
     short-id: d4b7e8c1a9f2b3e5
   client-fingerprint: chrome
   network: tcp
-- name: 099-Tel MARAMBASHI 🇦🇷
+- name: 096-Tel MARAMBASHI 🇦🇷
   type: vless
   server: 104.26.14.111
   port: 8443
@@ -1247,7 +1224,7 @@ proxies:
     path: /?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed=2560
     headers:
       Host: lfk45ky1.zibayeman.com
-- name: 100-🇦🇪251093 ⚡️Telegram t.me SOSkeyNET
+- name: 097-🇦🇪251093 ⚡️Telegram t.me SOSkeyNET
   type: vless
   server: 185.253.116.84
   port: 443
@@ -1261,7 +1238,20 @@ proxies:
     short-id: 22c4396bd4bc
   client-fingerprint: chrome
   network: tcp
-- name: 101-🇦🇪 Join+Telegram Farah_VPN 🇦🇪
+- name: 098-🇦🇪 www.v2nodes.com vless-AE-1... 1
+  type: vless
+  server: 84.235.244.108
+  port: 22573
+  udp: true
+  uuid: 39947382-3212-41c9-bc3a-589574ac8b23
+  tls: false
+  servername: uae.unixzone.us
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: uae.unixzone.us
+- name: 099-🇦🇪 Join+Telegram Farah_VPN 🇦🇪
   type: vless
   server: 95.174.68.188
   port: 14430
@@ -1274,21 +1264,7 @@ proxies:
     path: /vless
     headers:
       Host: 95.174.68.188
-- name: 105-🇧🇷 巴西 BRA
-  type: vless
-  server: 151.244.213.7
-  port: 52014
-  udp: true
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  tls: true
-  servername: cloudflare.com
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  client-fingerprint: random
-  network: tcp
-- name: 106-🇧🇷 巴西 BRA
+- name: 103-🇧🇷 巴西 BRA
   type: vless
   server: 151.244.213.52
   port: 52014
@@ -1302,7 +1278,35 @@ proxies:
     short-id: d4b7e8c1a9f2b3e5
   client-fingerprint: random
   network: tcp
-- name: 107-🇧🇷 巴西 BRA 5
+- name: 104-🇧🇷 巴西 BRA
+  type: vless
+  server: 151.244.213.7
+  port: 52014
+  udp: true
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  tls: true
+  servername: cloudflare.com
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  client-fingerprint: random
+  network: tcp
+- name: 105-🇧🇷 巴西 BRA
+  type: vless
+  server: 151.244.213.43
+  port: 52014
+  udp: true
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  tls: true
+  servername: cloudflare.com
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  client-fingerprint: random
+  network: tcp
+- name: 106-🇧🇷 巴西 BRA 1
   type: vless
   server: 151.244.213.25
   port: 52014
@@ -1313,18 +1317,7 @@ proxies:
   flow: xtls-rprx-vision
   skip-cert-verify: true
   network: tcp
-- name: 108-🇧🇷 巴西 BRA 6
-  type: vless
-  server: 151.244.213.43
-  port: 52014
-  udp: true
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  tls: true
-  servername: cloudflare.com
-  flow: xtls-rprx-vision
-  skip-cert-verify: true
-  network: tcp
-- name: 109-GozargahAzad 🇨🇭
+- name: 107-GozargahAzad 🇨🇭
   type: vless
   server: 149.50.214.5
   port: 52014
@@ -1338,7 +1331,7 @@ proxies:
     short-id: d4b7e8c1a9f2b3e5
   client-fingerprint: chrome
   network: tcp
-- name: 110-⚡️ Nap_v2ray 🇨🇭
+- name: 108-⚡️ Nap_v2ray 🇨🇭
   type: vless
   server: 62.109.17.78
   port: 2058
@@ -1352,46 +1345,18 @@ proxies:
     short-id: 937255313d6ce673
   client-fingerprint: chrome
   network: tcp
-- name: 111-🇨🇭 瑞士 CHE
+- name: 109-🇨🇭 瑞士 CHE 1
   type: vless
-  server: db66aft.ch1.h1clayd.click
-  port: 443
+  server: 178.94.213.16
+  port: 52014
   udp: true
-  uuid: e3a5bf36-5607-4fc7-bd56-a11d335e204b
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
   tls: true
-  servername: db66aft.ch1.h1clayd.click
-  reality-opts:
-    public-key: a2q7VwSkDG3F08gwMePswHnrmklQmTRx37KPIg4H2FY
-    short-id: 8e80a263986b5eac
-  client-fingerprint: firefox
+  servername: cloudflare.com
+  flow: xtls-rprx-vision
+  skip-cert-verify: true
   network: tcp
-- name: 113-Tarkshodeh 🇨🇷
-  type: trojan
-  server: 167.82.76.7
-  port: 443
-  udp: true
-  password: MITIVpN
-  sni: ssl.fastly.com
-  skip-cert-verify: true
-  network: ws
-  ws-opts:
-    path: /---@Tarkshodeh---@Tarkshodeh/---@Tarkshodeh---@Tarkshodeh/---@Tarkshodeh---@Tarkshodeh/NLSus---@Tarkshodeh---@Tarkshodeh/---@Tarkshodeh---@Tarkshodeh/---@Tarkshodeh---@Tarkshodeh
-    headers:
-      Host: mitivpn---ss--s---mitivpn-33e.global.ssl.fastly.net
-- name: 114-Tarkshodeh 🇨🇷
-  type: trojan
-  server: 199.232.78.101
-  port: 443
-  udp: true
-  password: MITIVpN
-  sni: ssl.fastly.com
-  skip-cert-verify: true
-  network: ws
-  ws-opts:
-    path: /---@Tarkshodeh---@Tarkshodeh/---@Tarkshodeh---@Tarkshodeh/---@Tarkshodeh---@Tarkshodeh/NLSus---@Tarkshodeh---@Tarkshodeh/---@Tarkshodeh---@Tarkshodeh/---@Tarkshodeh---@Tarkshodeh
-    headers:
-      Host: mitivpn---ss--s---mitivpn-11e.global.ssl.fastly.net
-- name: 115-Tarkshodeh 🇨🇷
+- name: 111-Tarkshodeh 🇨🇷
   type: vless
   server: 199.232.78.159
   port: 443
@@ -1405,9 +1370,9 @@ proxies:
     path: /
     headers:
       Host: lsjaoijji.global.ssl.fastly.neT
-- name: 116-Tarkshodeh 🇨🇷
+- name: 112-Tarkshodeh 🇨🇷
   type: trojan
-  server: 151.101.56.7
+  server: 167.82.76.7
   port: 443
   udp: true
   password: MITIVpN
@@ -1417,8 +1382,21 @@ proxies:
   ws-opts:
     path: /---@Tarkshodeh---@Tarkshodeh/---@Tarkshodeh---@Tarkshodeh/---@Tarkshodeh---@Tarkshodeh/NLSus---@Tarkshodeh---@Tarkshodeh/---@Tarkshodeh---@Tarkshodeh/---@Tarkshodeh---@Tarkshodeh
     headers:
-      Host: mitivpn---ss--s---mitivpn-22e.global.ssl.fastly.net
-- name: 117-Tarkshodeh 🇨🇷
+      Host: mitivpn---ss--s---mitivpn-33e.global.ssl.fastly.net
+- name: 113-Tarkshodeh 🇨🇷
+  type: trojan
+  server: 199.232.78.101
+  port: 443
+  udp: true
+  password: MITIVpN
+  sni: ssl.fastly.com
+  skip-cert-verify: true
+  network: ws
+  ws-opts:
+    path: /---@Tarkshodeh---@Tarkshodeh/---@Tarkshodeh---@Tarkshodeh/---@Tarkshodeh---@Tarkshodeh/NLSus---@Tarkshodeh---@Tarkshodeh/---@Tarkshodeh---@Tarkshodeh/---@Tarkshodeh---@Tarkshodeh
+    headers:
+      Host: mitivpn---ss--s---mitivpn-11e.global.ssl.fastly.net
+- name: 114-Tarkshodeh 🇨🇷
   type: trojan
   server: 151.101.56.90
   port: 443
@@ -1431,7 +1409,20 @@ proxies:
     path: /---@Tarkshodeh---@Tarkshodeh/---@Tarkshodeh---@Tarkshodeh/---@Tarkshodeh---@Tarkshodeh/NLSus---@Tarkshodeh---@Tarkshodeh/---@Tarkshodeh---@Tarkshodeh/---@Tarkshodeh---@Tarkshodeh
     headers:
       Host: mitivpn---ss--s---mitivpn-66e.global.ssl.fastly.net
-- name: 118-🇨🇿 www.v2nodes.com vless-CZ-1...
+- name: 115-Tarkshodeh 🇨🇷
+  type: trojan
+  server: 151.101.56.7
+  port: 443
+  udp: true
+  password: MITIVpN
+  sni: ssl.fastly.com
+  skip-cert-verify: true
+  network: ws
+  ws-opts:
+    path: /---@Tarkshodeh---@Tarkshodeh/---@Tarkshodeh---@Tarkshodeh/---@Tarkshodeh---@Tarkshodeh/NLSus---@Tarkshodeh---@Tarkshodeh/---@Tarkshodeh---@Tarkshodeh/---@Tarkshodeh---@Tarkshodeh
+    headers:
+      Host: mitivpn---ss--s---mitivpn-22e.global.ssl.fastly.net
+- name: 116-🇨🇿 www.v2nodes.com vless-CZ-1...
   type: vless
   server: 189.74.118.19
   port: 443
@@ -1443,7 +1434,7 @@ proxies:
   network: grpc
   grpc-opts:
     grpc-service-name: r7Kp4mN9tQ2v
-- name: 119-🇩🇰 𝐃𝐊 Fear_Config
+- name: 117-🇩🇰 𝐃𝐊 Fear_Config
   type: vless
   server: 135.136.33.134
   port: 8443
@@ -1457,7 +1448,7 @@ proxies:
     short-id: f8d0271b4b5f9efc
   client-fingerprint: chrome
   network: tcp
-- name: 120-🇪🇪139885 ⚡️Telegram t.me SOSkeyNET
+- name: 118-🇪🇪139885 ⚡️Telegram t.me SOSkeyNET
   type: vless
   server: 46.22.216.31
   port: 443
@@ -1471,7 +1462,7 @@ proxies:
     short-id: ''
   client-fingerprint: chrome
   network: tcp
-- name: 125-214209 - 🇫🇮 Finland freenettir
+- name: 123-214209 - 🇫🇮 Finland freenettir
   type: vless
   server: 138.124.184.223
   port: 443
@@ -1485,20 +1476,21 @@ proxies:
     short-id: 1f78c2e45a11250b
   client-fingerprint: chrome
   network: tcp
-- name: 126-🇫🇮02 ⚡Telegram t.me ex_proxies
+- name: 124-Cnetvpn 🇫🇮
   type: vless
-  server: 66.151.34.234
+  server: 188.241.54.208
   port: 443
   udp: true
-  uuid: c5499b59-f1f5-4245-83b7-dcc057ca4971
+  uuid: fbaa413d-2ffb-4e36-8444-e1b1ab829fe1
   tls: true
-  servername: 5post-gate.x5.ru
+  servername: www.samsung.com
+  flow: xtls-rprx-vision
   reality-opts:
-    public-key: 4eQItUpygXb5-K6w56pQXpYshFZs8TPSsSZhT_AA3VY
-    short-id: '92'
+    public-key: qlVZ2ehdXHCxIADkf5swgXT2ZHrpSP7HM6SKTBMQXRU
+    short-id: 456bf62e2b728b97
   client-fingerprint: chrome
   network: tcp
-- name: 127-TELEGRAM--MARAMBASHI--MARAMBASHI--MA
+- name: 125-TELEGRAM--MARAMBASHI--MARAMBASHI--MA
   type: vless
   server: 172.67.156.147
   port: 443
@@ -1507,7 +1499,7 @@ proxies:
   tls: false
   servername: 172.67.156.147
   network: tcp
-- name: 128-𝗝𝗼𝗶𝗻 ➺ CoonfigCloud • 🇫🇮
+- name: 126-𝗝𝗼𝗶𝗻 ➺ CoonfigCloud • 🇫🇮
   type: vless
   server: 199.232.239.239
   port: 443
@@ -1521,7 +1513,7 @@ proxies:
     path: /?ed=2056?/TELEGRAM--BYA--CHANEL---@CoonfigCloud---@CoonfigCloud---@CoonfigCloud---@CoonfigCloud---@CoonfigCloud---@CoonfigCloud---@CoonfigCloud---@CoonfigCloud---@CoonfigCloud---@CoonfigCloud
     headers:
       Host: mr_anonoijji.global.ssl.fastly.net
-- name: 129-cnetvpn 🇫🇮
+- name: 127-cnetvpn 🇫🇮
   type: trojan
   server: 66.163.112.142
   port: 443
@@ -1530,9 +1522,9 @@ proxies:
   sni: cdn.unlockyourfuturefindyourperfectcareer.com
   skip-cert-verify: true
   network: tcp
-- name: 130-Tarkshodeh 🇮🇱
+- name: 128-Tarkshodeh 🇮🇱
   type: vless
-  server: 104.21.60.109
+  server: 104.21.236.63
   port: 443
   udp: true
   uuid: 44eae030-290b-4083-8102-6f8bab05701b
@@ -1544,7 +1536,7 @@ proxies:
     path: /
     headers:
       Host: cfvvv-ev1.pages.dev
-- name: 131-Tarkshodeh 🇮🇱
+- name: 129-Tarkshodeh 🇮🇱
   type: vless
   server: 104.21.63.28
   port: 443
@@ -1558,7 +1550,7 @@ proxies:
     path: /
     headers:
       Host: cfvvv-ev1.pages.dev
-- name: 132-Tarkshodeh 🇮🇱
+- name: 130-Tarkshodeh 🇮🇱
   type: vless
   server: 188.114.97.6
   port: 443
@@ -1572,9 +1564,9 @@ proxies:
     path: /
     headers:
       Host: cfvvv-ev1.pages.dev
-- name: 133-Tarkshodeh 🇮🇱
+- name: 131-Tarkshodeh 🇮🇱
   type: vless
-  server: 104.16.10.100
+  server: 104.21.60.109
   port: 443
   udp: true
   uuid: 44eae030-290b-4083-8102-6f8bab05701b
@@ -1586,9 +1578,9 @@ proxies:
     path: /
     headers:
       Host: cfvvv-ev1.pages.dev
-- name: 134-Tarkshodeh 🇮🇱
+- name: 132-Tarkshodeh 🇮🇱
   type: vless
-  server: 104.16.10.121
+  server: 104.24.0.184
   port: 443
   udp: true
   uuid: 44eae030-290b-4083-8102-6f8bab05701b
@@ -1600,7 +1592,7 @@ proxies:
     path: /
     headers:
       Host: cfvvv-ev1.pages.dev
-- name: 135-🇮🇷IR-🚀 VPNine1
+- name: 133-🇮🇷IR-🚀 VPNine1
   type: vless
   server: fi.trackless.sbs
   port: 19892
@@ -1614,7 +1606,7 @@ proxies:
     short-id: 2e430401089e47ed
   client-fingerprint: chrome
   network: tcp
-- name: 136-TanhaNet 🇮🇷
+- name: 134-TanhaNet 🇮🇷
   type: vless
   server: 188.114.99.160
   port: 8443
@@ -1628,7 +1620,7 @@ proxies:
     path: /uploader.php
     headers:
       Host: maple.adaspoloandco.com
-- name: 138-🇮🇷251160 ⚡️Telegram t.me SOSkeyNET
+- name: 136-🇮🇷251160 ⚡️Telegram t.me SOSkeyNET
   type: vless
   server: inexall.cloudvipgamefall.ir
   port: 8080
@@ -1638,7 +1630,7 @@ proxies:
   servername: newnexip1.nexvpnfun.com
   skip-cert-verify: true
   network: tcp
-- name: 140-🇰🇿249902 ⚡️Telegram t.me v2ray_confi
+- name: 138-🇰🇿249902 ⚡️Telegram t.me v2ray_confi
   type: vless
   server: 176.12.79.55
   port: 443
@@ -1652,7 +1644,7 @@ proxies:
     short-id: a42edba9fd083572
   client-fingerprint: chrome
   network: tcp
-- name: 141-🇰🇿 25 exclavevpn
+- name: 139-🇰🇿 25 exclavevpn
   type: vless
   server: 5.180.52.135
   port: 443
@@ -1663,21 +1655,7 @@ proxies:
   flow: xtls-rprx-vision
   skip-cert-verify: true
   network: tcp
-- name: 142-🇱🇹251096 ⚡️Telegram t.me SOSkeyNET
-  type: vless
-  server: 84.32.215.27
-  port: 443
-  udp: true
-  uuid: a5d47cbf-5cc7-4054-a4af-9db90eb080f1
-  tls: true
-  servername: lt.bvps.cloud
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: U7HBZ8z_lEujP46JoRz5YmA_iKLd4Gx3TP3nG5LV7VQ
-    short-id: 8cb4b6e9719e
-  client-fingerprint: chrome
-  network: tcp
-- name: 143-🇱🇻LV-🚀 VPNine1
+- name: 140-🇱🇻LV-🚀 VPNine1
   type: vless
   server: 195.123.213.218
   port: 443
@@ -1691,21 +1669,17 @@ proxies:
     short-id: 3893b2c91ed5b2e3
   client-fingerprint: chrome
   network: tcp
-- name: 144-monix_shop8 🇱🇻
+- name: 141-🇱🇻 拉脱维亚 LVA 1
   type: vless
-  server: 72.56.53.26
-  port: 443
+  server: 144.31.174.188
+  port: 17443
   udp: true
-  uuid: 1b7f90cf-1fb9-4457-892a-a4c4eef01a9b
+  uuid: cbc642b4-1b87-4eab-aa3b-79ac296483ff
   tls: true
-  servername: status74.killershop.shop
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: JC22U77q6jkMdLSaJHu21s8dhQ-eVqhEYU2zVWmUgR8
-    short-id: 1b2a3f
-  client-fingerprint: chrome
+  servername: www.samsung.com
+  skip-cert-verify: true
   network: tcp
-- name: 145-🇲🇾 Join+Telegram Farah_VPN 🇲🇾
+- name: 142-🇲🇾 Join+Telegram Farah_VPN 🇲🇾
   type: trojan
   server: 47.250.84.25
   port: 443
@@ -1714,7 +1688,7 @@ proxies:
   sni: 47.250.84.25
   skip-cert-verify: true
   network: tcp
-- name: 146-Tarkshodeh 🇳🇬
+- name: 143-Tarkshodeh 🇳🇬
   type: trojan
   server: 199.232.78.160
   port: 443
@@ -1727,7 +1701,7 @@ proxies:
     path: /---@Tarkshodeh---@Tarkshodeh/---@Tarkshodeh---@Tarkshodeh/---@Tarkshodeh---@Tarkshodeh/D-e2@Tarkshodeh---@Tarkshodeh/---@Tarkshodeh---@Tarkshodeh/---@Tarkshodeh---@Tarkshodeh
     headers:
       Host: mitivpn---ss--s---mitivpn-44e.global.ssl.fastly.net
-- name: 147-Tarkshodeh 🇳🇬
+- name: 144-Tarkshodeh 🇳🇬
   type: trojan
   server: 167.82.76.7
   port: 443
@@ -1740,7 +1714,7 @@ proxies:
     path: /---@Tarkshodeh---@Tarkshodeh/---@Tarkshodeh---@Tarkshodeh/---@Tarkshodeh---@Tarkshodeh/D-e2@Tarkshodeh---@Tarkshodeh/---@Tarkshodeh---@Tarkshodeh/---@Tarkshodeh---@Tarkshodeh
     headers:
       Host: mitivpn---ss--s---mitivpn-33e.global.ssl.fastly.net
-- name: 148-Tarkshodeh 🇳🇬
+- name: 145-Tarkshodeh 🇳🇬
   type: trojan
   server: 199.232.78.101
   port: 443
@@ -1753,20 +1727,7 @@ proxies:
     path: /---@Tarkshodeh---@Tarkshodeh/---@Tarkshodeh---@Tarkshodeh/---@Tarkshodeh---@Tarkshodeh/D-e2@Tarkshodeh---@Tarkshodeh/---@Tarkshodeh---@Tarkshodeh/---@Tarkshodeh---@Tarkshodeh
     headers:
       Host: mitivpn---ss--s---mitivpn-11e.global.ssl.fastly.net
-- name: 149-Tarkshodeh 🇳🇬
-  type: trojan
-  server: 151.101.56.56
-  port: 443
-  udp: true
-  password: MiTIVPN
-  sni: ssl.fastly.com
-  skip-cert-verify: true
-  network: ws
-  ws-opts:
-    path: /---@Tarkshodeh---@Tarkshodeh/---@Tarkshodeh---@Tarkshodeh/---@Tarkshodeh---@Tarkshodeh/D-e2@Tarkshodeh---@Tarkshodeh/---@Tarkshodeh---@Tarkshodeh/---@Tarkshodeh---@Tarkshodeh
-    headers:
-      Host: mitivpn---ss--s---mitivpn-66e.global.ssl.fastly.net
-- name: 150-Tarkshodeh 🇳🇬
+- name: 146-Tarkshodeh 🇳🇬
   type: trojan
   server: 151.101.56.7
   port: 443
@@ -1779,7 +1740,20 @@ proxies:
     path: /---@Tarkshodeh---@Tarkshodeh/---@Tarkshodeh---@Tarkshodeh/---@Tarkshodeh---@Tarkshodeh/D-e2@Tarkshodeh---@Tarkshodeh/---@Tarkshodeh---@Tarkshodeh/---@Tarkshodeh---@Tarkshodeh
     headers:
       Host: mitivpn---ss--s---mitivpn-22e.global.ssl.fastly.net
-- name: 151-🇵🇱251081 ⚡️Telegram t.me SOSkeyNET
+- name: 147-Tarkshodeh 🇳🇬
+  type: trojan
+  server: 151.101.56.56
+  port: 443
+  udp: true
+  password: MiTIVPN
+  sni: ssl.fastly.com
+  skip-cert-verify: true
+  network: ws
+  ws-opts:
+    path: /---@Tarkshodeh---@Tarkshodeh/---@Tarkshodeh---@Tarkshodeh/---@Tarkshodeh---@Tarkshodeh/D-e2@Tarkshodeh---@Tarkshodeh/---@Tarkshodeh---@Tarkshodeh/---@Tarkshodeh---@Tarkshodeh
+    headers:
+      Host: mitivpn---ss--s---mitivpn-66e.global.ssl.fastly.net
+- name: 148-🇵🇱251081 ⚡️Telegram t.me SOSkeyNET
   type: vless
   server: 45.194.66.117
   port: 9443
@@ -1793,19 +1767,7 @@ proxies:
     short-id: 4de271fe8843f745
   client-fingerprint: chrome
   network: tcp
-- name: 152-🇵🇱 www.v2nodes.com vless-PL-1...
-  type: vless
-  server: daa92e0e9a3f276b529e6a07.excloud.fun
-  port: 25012
-  udp: true
-  uuid: 3736a333-65ab-4d59-a7c8-6f2023b4c930
-  tls: true
-  servername: daa92e0e9a3f276b529e6a07.excloud.fun
-  skip-cert-verify: true
-  network: grpc
-  grpc-opts:
-    grpc-service-name: grpc
-- name: 153-🇵🇱PL-🚀 VPNine1
+- name: 149-🇵🇱PL-🚀 VPNine1
   type: vless
   server: 135.126.85.18
   port: 443
@@ -1817,7 +1779,19 @@ proxies:
   network: grpc
   grpc-opts:
     grpc-service-name: ''
-- name: 154-🇵🇱 波兰 POL 1
+- name: 150-🇵🇱 www.v2nodes.com vless-PL-1...
+  type: vless
+  server: daa92e0e9a3f276b529e6a07.excloud.fun
+  port: 25012
+  udp: true
+  uuid: 3736a333-65ab-4d59-a7c8-6f2023b4c930
+  tls: true
+  servername: daa92e0e9a3f276b529e6a07.excloud.fun
+  skip-cert-verify: true
+  network: grpc
+  grpc-opts:
+    grpc-service-name: grpc
+- name: 151-🇵🇱 波兰 POL 3
   type: vless
   server: 5852aax.pl7.fernpath.top
   port: 443
@@ -1827,7 +1801,7 @@ proxies:
   servername: 5852aax.pl7.fernpath.top
   skip-cert-verify: true
   network: tcp
-- name: 155-🇸🇪 t.me V2rayngVPN
+- name: 152-🇸🇪 t.me V2rayngVPN
   type: vless
   server: aws29-7363.ir-learn.com
   port: 443
@@ -1841,7 +1815,7 @@ proxies:
     path: /Cpanel/Api/Logs/key=a9sfbeve1qauyw5o24ckz57l5yfy7g37fgtyhmr416m7jpuk7154e8759o01elo4
     headers:
       Host: aws29-7363.ir-learn.com
-- name: 156-Tel MARAMBASHI 🇺🇦
+- name: 153-Tel MARAMBASHI 🇺🇦
   type: vless
   server: 154.47.19.44
   port: 52014
@@ -1855,7 +1829,16 @@ proxies:
     short-id: d4b7e8c1a9f2b3e5
   client-fingerprint: chrome
   network: tcp
-- name: 157-Tel MARAMBASHI 🇺🇦
+- name: 154-TELEGRAM--MARAMBASHI--MARAMBASHI--MA
+  type: vless
+  server: 104.21.70.21
+  port: 443
+  udp: true
+  uuid: 4e4f1f70-5e56-4a76-bb9d-db087f4690c4
+  tls: false
+  servername: 104.21.70.21
+  network: tcp
+- name: 155-Tel MARAMBASHI 🇺🇦
   type: vless
   server: www.wto.org
   port: 443
@@ -1869,16 +1852,7 @@ proxies:
     path: /
     headers:
       Host: xx.jimobenpao.com/?TELEGRAM---MARAMBASHI---MARAMBASHI---MARAMBASHI---MARAMBASHI
-- name: 158-TELEGRAM--MARAMBASHI--MARAMBASHI--MA
-  type: vless
-  server: 104.21.70.21
-  port: 443
-  udp: true
-  uuid: 4e4f1f70-5e56-4a76-bb9d-db087f4690c4
-  tls: false
-  servername: 104.21.70.21
-  network: tcp
-- name: 159-🇻🇳 www.v2nodes.com vless-VN-1...
+- name: 156-🇻🇳 www.v2nodes.com vless-VN-1...
   type: vless
   server: 150.95.109.109
   port: 2086
@@ -1887,412 +1861,7 @@ proxies:
   tls: false
   servername: 150.95.109.109
   network: tcp
-- name: 160-NETMelliAnti
-  type: vless
-  server: 5.78.28.48
-  port: 80
-  udp: true
-  uuid: 2be98d5e-6eed-445d-aef4-9c776fdd03af
-  tls: true
-  servername: 5.78.159.97
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: u42o3SnK9nE0nEUNd1JREM03dsT7N_c-m2rECXFCCHg
-    short-id: ed87fb8386bbbbe5
-  client-fingerprint: chrome
-  network: tcp
-- name: 161-hopev2ray🤍
-  type: vless
-  server: 15.204.97.197
-  port: 23576
-  udp: true
-  uuid: 48ff2b70-e180-582f-8866-d9a2edeed5f5
-  tls: true
-  servername: fuck.rkn
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: 1y5h2FGWKXTJ9xLPCqPo6Mw7RxoZzh6fGkEQKNxpZ3s
-    short-id: '01'
-  client-fingerprint: chrome
-  network: tcp
-- name: 162-NOFILTERING2
-  type: vless
-  server: 15.204.97.216
-  port: 23576
-  udp: true
-  uuid: 48ff2b70-e180-582f-8866-d9a2edeed5f5
-  tls: true
-  servername: fuck.rkn
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: 1y5h2FGWKXTJ9xLPCqPo6Mw7RxoZzh6fGkEQKNxpZ3s
-    short-id: ''
-  client-fingerprint: chrome
-  network: tcp
-- name: 163-vpnbaz
-  type: vless
-  server: 15.204.97.219
-  port: 23576
-  udp: true
-  uuid: 48ff2b70-e180-582f-8866-d9a2edeed5f5
-  tls: true
-  servername: fuck.rkn
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: 1y5h2FGWKXTJ9xLPCqPo6Mw7RxoZzh6fGkEQKNxpZ3s
-    short-id: '01'
-  client-fingerprint: chrome
-  network: tcp
-- name: 164-🇺🇲 𝐔𝐒 Fear_Config
-  type: vless
-  server: 15.204.97.198
-  port: 23576
-  udp: true
-  uuid: 48ff2b70-e180-582f-8866-d9a2edeed5f5
-  tls: true
-  servername: fuck.rkn
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: 1y5h2FGWKXTJ9xLPCqPo6Mw7RxoZzh6fGkEQKNxpZ3s
-    short-id: '01'
-  client-fingerprint: chrome
-  network: tcp
-- name: 165-hopev2ray🩶
-  type: vless
-  server: 15.204.97.206
-  port: 23576
-  udp: true
-  uuid: 48ff2b70-e180-582f-8866-d9a2edeed5f5
-  tls: true
-  servername: fuck.rkn
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: 1y5h2FGWKXTJ9xLPCqPo6Mw7RxoZzh6fGkEQKNxpZ3s
-    short-id: '01'
-  client-fingerprint: chrome
-  network: tcp
-- name: 166-v2rayng3
-  type: vless
-  server: 64.49.38.6
-  port: 993
-  udp: true
-  uuid: e6d41d6f-d58a-7650-bba4-d7f0dde3ba4d
-  tls: true
-  servername: download.nvidia.com
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: JeVpfwIwteGa8xfysPJUzrbHgmOPyLGomRqyH8Pi7W0
-    short-id: ''
-  client-fingerprint: chrome
-  network: tcp
-- name: 167-NexGozar 14
-  type: vless
-  server: 47.251.25.74
-  port: 443
-  udp: true
-  uuid: 18805ff3-b420-45de-af18-93be14024ae8
-  tls: true
-  servername: www.amazon.com
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: H56cOJhw0xw76lDEpt7IuJJmVGemK6_CK34KtHwDMX8
-    short-id: ''
-  client-fingerprint: chrome
-  network: tcp
-- name: 168-ᴛᴇʟᴇɢʀᴀᴍ ɪᴅ ꜰxxɴᴇᴛ🐜
-  type: vless
-  server: 140.174.60.5
-  port: 443
-  udp: true
-  uuid: 1fc77a9a-def5-4dd1-8700-d588f630190a
-  tls: true
-  servername: www.cloudflare.com
-  reality-opts:
-    public-key: yDDYTYtkbUzQX8ednwVfTzTr82b4ZyAumHxXO9rHRRI
-    short-id: 203a26ad1f416a64
-  client-fingerprint: chrome
-  network: tcp
-- name: 169-VPsave
-  type: vless
-  server: 216.167.97.183
-  port: 40410
-  udp: true
-  uuid: 0ef50eb6-5115-4809-8092-ae42e254aa83
-  tls: true
-  servername: explore.amd.com
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: wjtEpjV0phpqGgcRiq6B4ReVdJfCxaVW-SHCQVBi4mw
-    short-id: d24288ca
-  client-fingerprint: chrome
-  network: tcp
-- name: 170-All Operators MaSTeRSeRVeR1
-  type: vless
-  server: 45.43.206.160
-  port: 52014
-  udp: true
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  tls: true
-  servername: cloudflare.com
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  client-fingerprint: chrome
-  network: tcp
-- name: 171-VPsave
-  type: vless
-  server: 45.43.192.25
-  port: 52014
-  udp: true
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  tls: true
-  servername: cloudflare.com
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  client-fingerprint: chrome
-  network: tcp
-- name: 172-NexGozar 11
-  type: vless
-  server: 45.43.206.43
-  port: 52014
-  udp: true
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  tls: true
-  servername: cloudflare.com
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  client-fingerprint: chrome
-  network: tcp
-- name: 174-V2ray_confiig
-  type: vless
-  server: 38.145.220.193
-  port: 443
-  udp: true
-  uuid: 07a4351f-f5c8-4739-b70a-f76c08c9c9a0
-  tls: true
-  servername: www.cloudflare.com
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: vVI2d7f6Kor_qq5G9dj9Mgl3uzN0aN9EVndPbP3y5GY
-    short-id: 446efed1ff571486
-  client-fingerprint: chrome
-  network: tcp
-- name: 175-NexGozar 12
-  type: vless
-  server: 148.135.86.162
-  port: 10000
-  udp: true
-  uuid: 327b1113-049e-4256-8d72-8815643dbb65
-  tls: true
-  servername: addons.mozilla.org
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: DCbnS4mIPc1W2-wI0MGHhykwzf2nVuZvBadErSE6MxU
-    short-id: a1b2c3d4
-  client-fingerprint: chrome
-  network: tcp
-- name: 176-NexGozar 7
-  type: vless
-  server: 185.204.92.7
-  port: 52014
-  udp: true
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  tls: true
-  servername: cloudflare.com
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  client-fingerprint: chrome
-  network: tcp
-- name: 177-NexGozar 10
-  type: vless
-  server: 173.232.182.43
-  port: 52014
-  udp: true
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  tls: true
-  servername: cloudflare.com
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  client-fingerprint: chrome
-  network: tcp
-- name: 178-meliproxyy
-  type: vless
-  server: 107.158.254.10
-  port: 52014
-  udp: true
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  tls: true
-  servername: cloudflare.com
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  client-fingerprint: chrome
-  network: tcp
-- name: 179-configraygan
-  type: vless
-  server: 76.9.109.52
-  port: 52014
-  udp: true
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  tls: true
-  servername: cloudflare.com
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  client-fingerprint: chrome
-  network: tcp
-- name: 180-All Operators MaSTeRSeRVeR1
-  type: vless
-  server: hostelers-vocatives.freevideochats.org
-  port: 443
-  udp: true
-  uuid: 69b27752-88f5-4e9c-ba95-6ecd722ca96d
-  tls: true
-  servername: eslfast.com
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: 6dc3iKXilOQpA_JFrKlk5-CsFjSmOm_5p0kSQcO9qi4
-    short-id: ''
-  client-fingerprint: chrome
-  network: tcp
-- name: 181-All Operators MaSTeRSeRVeR1
-  type: vless
-  server: hostelers-vocatives.freevideochats.org
-  port: 443
-  udp: true
-  uuid: 823b3158-842a-4b69-b938-7320396b04b1
-  tls: true
-  servername: gofuture.games
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: 6dc3iKXilOQpA_JFrKlk5-CsFjSmOm_5p0kSQcO9qi4
-    short-id: ''
-  client-fingerprint: chrome
-  network: tcp
-- name: 182-All Operators MaSTeRSeRVeR1
-  type: vless
-  server: 87.120.252.67
-  port: 443
-  udp: true
-  uuid: a5446e31-6370-42cc-b6d4-44698f57acf5
-  tls: true
-  servername: game.worldoftanks.com
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: 6dc3iKXilOQpA_JFrKlk5-CsFjSmOm_5p0kSQcO9qi4
-    short-id: ''
-  client-fingerprint: chrome
-  network: tcp
-- name: 183-VPsave
-  type: vless
-  server: 173.232.182.115
-  port: 52014
-  udp: true
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  tls: true
-  servername: cloudflare.com
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  client-fingerprint: chrome
-  network: tcp
-- name: 184-NexGozar 1
-  type: vless
-  server: 121.127.34.133
-  port: 443
-  udp: true
-  uuid: 4b0f681b-16c7-449e-a9f3-e2fda6690633
-  tls: true
-  servername: addons.mozilla.org
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: QLR3FNBXTQ2Qx3jI29Vukzt1oyVWaEMZ6FI-Ch9711s
-    short-id: 1008dc7c
-  client-fingerprint: chrome
-  network: tcp
-- name: 185-⚜️𝗝𝗼𝗶𝗻 ➠ Telegram tik7net_vpn
-  type: vless
-  server: 173.232.182.16
-  port: 52014
-  udp: true
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  tls: true
-  servername: cloudflare.com
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  client-fingerprint: chrome
-  network: tcp
-- name: 186-meliproxyy
-  type: vless
-  server: 216.152.155.89
-  port: 52014
-  udp: true
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  tls: true
-  servername: cloudflare.com
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  client-fingerprint: chrome
-  network: tcp
-- name: 187-All Operators MaSTeRSeRVeR1
-  type: vless
-  server: hostelers-vocatives.freevideochats.org
-  port: 443
-  udp: true
-  uuid: e848971a-69ee-488a-9a73-689859d9a72c
-  tls: true
-  servername: promo.worldoftanks.com
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: 6dc3iKXilOQpA_JFrKlk5-CsFjSmOm_5p0kSQcO9qi4
-    short-id: ''
-  client-fingerprint: chrome
-  network: tcp
-- name: 188-V2ray_confiig
-  type: vless
-  server: 104.247.222.25
-  port: 52014
-  udp: true
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  tls: true
-  servername: cloudflare.com
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  client-fingerprint: chrome
-  network: tcp
-- name: 189-210409
-  type: vless
-  server: 68.67.199.61
-  port: 52014
-  udp: true
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  tls: true
-  servername: cloudflare.com
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  client-fingerprint: chrome
-  network: tcp
-- name: 190-All Operators MaSTeRSeRVeR1
+- name: 157-All Operators MaSTeRSeRVeR1
   type: vless
   server: 87.120.252.67
   port: 443
@@ -2306,23 +1875,37 @@ proxies:
     short-id: ''
   client-fingerprint: chrome
   network: tcp
-- name: 191-⚜️𝗝𝗼𝗶𝗻 ➠ Telegram tik7net_vpn
+- name: 158-All Operators MaSTeRSeRVeR1
   type: vless
   server: hostelers-vocatives.freevideochats.org
   port: 443
   udp: true
-  uuid: 6075a465-3bbf-4b05-9cbc-e5af884bc4ea
+  uuid: 823b3158-842a-4b69-b938-7320396b04b1
   tls: true
-  servername: play.google.com
+  servername: gofuture.games
   flow: xtls-rprx-vision
   reality-opts:
     public-key: 6dc3iKXilOQpA_JFrKlk5-CsFjSmOm_5p0kSQcO9qi4
     short-id: ''
   client-fingerprint: chrome
   network: tcp
-- name: 192-VPsave
+- name: 159-All Operators MaSTeRSeRVeR1
   type: vless
-  server: 38.86.135.143
+  server: 87.120.252.67
+  port: 443
+  udp: true
+  uuid: a5446e31-6370-42cc-b6d4-44698f57acf5
+  tls: true
+  servername: game.worldoftanks.com
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: 6dc3iKXilOQpA_JFrKlk5-CsFjSmOm_5p0kSQcO9qi4
+    short-id: ''
+  client-fingerprint: chrome
+  network: tcp
+- name: 160-VPsave
+  type: vless
+  server: 173.232.182.115
   port: 52014
   udp: true
   uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
@@ -2334,7 +1917,91 @@ proxies:
     short-id: d4b7e8c1a9f2b3e5
   client-fingerprint: chrome
   network: tcp
-- name: 193-19613 - Telegram configraygan
+- name: 161-All Operators MaSTeRSeRVeR1
+  type: vless
+  server: hostelers-vocatives.freevideochats.org
+  port: 443
+  udp: true
+  uuid: 69b27752-88f5-4e9c-ba95-6ecd722ca96d
+  tls: true
+  servername: eslfast.com
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: 6dc3iKXilOQpA_JFrKlk5-CsFjSmOm_5p0kSQcO9qi4
+    short-id: ''
+  client-fingerprint: chrome
+  network: tcp
+- name: 162-⚜️𝗝𝗼𝗶𝗻 ➠ Telegram tik7net_vpn
+  type: vless
+  server: 173.232.182.16
+  port: 52014
+  udp: true
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  tls: true
+  servername: cloudflare.com
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  client-fingerprint: chrome
+  network: tcp
+- name: 163-NexGozar 10
+  type: vless
+  server: 173.232.182.43
+  port: 52014
+  udp: true
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  tls: true
+  servername: cloudflare.com
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  client-fingerprint: chrome
+  network: tcp
+- name: 164-All Operators MaSTeRSeRVeR1
+  type: vless
+  server: hostelers-vocatives.freevideochats.org
+  port: 443
+  udp: true
+  uuid: e848971a-69ee-488a-9a73-689859d9a72c
+  tls: true
+  servername: promo.worldoftanks.com
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: 6dc3iKXilOQpA_JFrKlk5-CsFjSmOm_5p0kSQcO9qi4
+    short-id: ''
+  client-fingerprint: chrome
+  network: tcp
+- name: 165-meliproxyy
+  type: vless
+  server: 216.152.155.89
+  port: 52014
+  udp: true
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  tls: true
+  servername: cloudflare.com
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  client-fingerprint: chrome
+  network: tcp
+- name: 166-configraygan
+  type: vless
+  server: 76.9.109.52
+  port: 52014
+  udp: true
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  tls: true
+  servername: cloudflare.com
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  client-fingerprint: chrome
+  network: tcp
+- name: 167-19613 - Telegram configraygan
   type: vless
   server: 38.86.135.90
   port: 52014
@@ -2348,21 +2015,7 @@ proxies:
     short-id: d4b7e8c1a9f2b3e5
   client-fingerprint: chrome
   network: tcp
-- name: 194-🔵 chillguy_vpn
-  type: vless
-  server: 142.202.48.31
-  port: 52014
-  udp: true
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  tls: true
-  servername: cloudflare.com
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  client-fingerprint: chrome
-  network: tcp
-- name: 195-Nexus_Panell چنل تلگرام
+- name: 168-Nexus_Panell چنل تلگرام
   type: vless
   server: 5.161.29.23
   port: 443
@@ -2376,106 +2029,7 @@ proxies:
     short-id: f79125b987dc2e81
   client-fingerprint: chrome
   network: tcp
-- name: 196-⚡05 ⚡Telegram t.me ex_proxies
-  type: vless
-  server: 169.197.141.67
-  port: 52014
-  udp: true
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  tls: true
-  servername: cloudflare.com
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  client-fingerprint: chrome
-  network: tcp
-- name: 197-VPsave
-  type: vless
-  server: 38.91.100.67
-  port: 52014
-  udp: true
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  tls: true
-  servername: cloudflare.com
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  client-fingerprint: chrome
-  network: tcp
-- name: 198-NexGozar 12
-  type: vless
-  server: 38.91.101.42
-  port: 52014
-  udp: true
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  tls: true
-  servername: cloudflare.com
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  client-fingerprint: chrome
-  network: tcp
-- name: 199-vmesskhodam
-  type: vless
-  server: 38.86.135.39
-  port: 52014
-  udp: true
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  tls: true
-  servername: cloudflare.com
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  client-fingerprint: chrome
-  network: tcp
-- name: 200-confiig_hub
-  type: vless
-  server: shadow.mikikoo.com
-  port: 2087
-  udp: true
-  uuid: 15150c26-7e7f-42a7-8e7a-d0b9ab359214
-  tls: true
-  servername: amp-api-edge.apps.apple.com
-  reality-opts:
-    public-key: 4vqnyvBYwbYWLCTK0a849E1eEQ3z03W0cSU2E5_Au2U
-    short-id: a89fcda873316426
-  client-fingerprint: chrome
-  network: grpc
-  grpc-opts:
-    grpc-service-name: yourServiceName
-- name: 201-NexGozar 11
-  type: vless
-  server: 38.91.100.240
-  port: 52014
-  udp: true
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  tls: true
-  servername: cloudflare.com
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  client-fingerprint: chrome
-  network: tcp
-- name: 202-NexGozar 9
-  type: vless
-  server: 95.173.217.120
-  port: 52014
-  udp: true
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  tls: true
-  servername: cloudflare.com
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  client-fingerprint: chrome
-  network: tcp
-- name: 203-leviconfigs🪐-10
+- name: 169-leviconfigs🪐-10
   type: vless
   server: 88.216.73.74
   port: 33843
@@ -2490,7 +2044,147 @@ proxies:
   network: grpc
   grpc-opts:
     grpc-service-name: grpc
-- name: 204-NexGozar 10
+- name: 170-vmesskhodam
+  type: vless
+  server: 38.86.135.39
+  port: 52014
+  udp: true
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  tls: true
+  servername: cloudflare.com
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  client-fingerprint: chrome
+  network: tcp
+- name: 171-210409
+  type: vless
+  server: 68.67.199.61
+  port: 52014
+  udp: true
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  tls: true
+  servername: cloudflare.com
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  client-fingerprint: chrome
+  network: tcp
+- name: 172-VPsave
+  type: vless
+  server: 45.144.112.55
+  port: 443
+  udp: true
+  uuid: d65cc14c-f53f-4fe2-b262-97856601319c
+  tls: true
+  servername: yahoo.com
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: e2RLf57Li_-MDZGE9ss1BWPgP54mqRb5PfXhW2jcVVg
+    short-id: c39cc7310a
+  client-fingerprint: chrome
+  network: tcp
+- name: 173-vpnbaz
+  type: vless
+  server: 159.89.87.21
+  port: 28190
+  udp: true
+  uuid: 14c80e0e-f7ce-4991-94fc-99a1db4a9b1e
+  tls: true
+  servername: aws.amazon.com
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: ZJRnFU-1s1JOnO8E9uZ7b00l1fPEh63fGRbdBANFRno
+    short-id: ''
+  client-fingerprint: chrome
+  network: tcp
+- name: 174-VPsave
+  type: vless
+  server: 38.86.135.143
+  port: 52014
+  udp: true
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  tls: true
+  servername: cloudflare.com
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  client-fingerprint: chrome
+  network: tcp
+- name: 175-leviconfigs🪐-9
+  type: vless
+  server: 5.181.171.2
+  port: 443
+  udp: true
+  uuid: a87bf8a2-17a4-3054-b51e-876b5f1d0f24
+  tls: true
+  servername: speed.cloudflare.com
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: YNGotlyAx3ELUmi4lxOUjiEDmibqf1pPUTE9o3YYT2Y
+    short-id: ''
+  client-fingerprint: chrome
+  network: tcp
+- name: 176-V2ray_confiig
+  type: vless
+  server: 38.145.220.193
+  port: 443
+  udp: true
+  uuid: 07a4351f-f5c8-4739-b70a-f76c08c9c9a0
+  tls: true
+  servername: www.cloudflare.com
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: vVI2d7f6Kor_qq5G9dj9Mgl3uzN0aN9EVndPbP3y5GY
+    short-id: 446efed1ff571486
+  client-fingerprint: chrome
+  network: tcp
+- name: 177-🔵 chillguy_vpn
+  type: vless
+  server: 142.202.48.31
+  port: 52014
+  udp: true
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  tls: true
+  servername: cloudflare.com
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  client-fingerprint: chrome
+  network: tcp
+- name: 178-NexGozar 14
+  type: vless
+  server: 47.251.25.74
+  port: 443
+  udp: true
+  uuid: 18805ff3-b420-45de-af18-93be14024ae8
+  tls: true
+  servername: www.amazon.com
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: H56cOJhw0xw76lDEpt7IuJJmVGemK6_CK34KtHwDMX8
+    short-id: ''
+  client-fingerprint: chrome
+  network: tcp
+- name: 179-NexGozar 11
+  type: vless
+  server: 38.91.100.240
+  port: 52014
+  udp: true
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  tls: true
+  servername: cloudflare.com
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  client-fingerprint: chrome
+  network: tcp
+- name: 180-NexGozar 10
   type: vless
   server: 82.148.233.99
   port: 443
@@ -2505,104 +2199,7 @@ proxies:
   network: grpc
   grpc-opts:
     grpc-service-name: grpc
-- name: 205-⚜️𝗝𝗼𝗶𝗻 ➠ Telegram tik7net_vpn
-  type: vless
-  server: 199.195.254.136
-  port: 27393
-  udp: true
-  uuid: a3d18bab-1760-4002-8d81-41cb3b9fa77a
-  tls: true
-  servername: www.apple.com
-  reality-opts:
-    public-key: QNCSQOamj8nmYHLUNfsQ9ZhwexU5eGUW3TiNGzCxl3w
-    short-id: a827c5c49e9bcf48
-  client-fingerprint: chrome
-  network: tcp
-- name: 206-leviconfigs🪐-9
-  type: vless
-  server: 5.181.171.2
-  port: 443
-  udp: true
-  uuid: a87bf8a2-17a4-3054-b51e-876b5f1d0f24
-  tls: true
-  servername: speed.cloudflare.com
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: YNGotlyAx3ELUmi4lxOUjiEDmibqf1pPUTE9o3YYT2Y
-    short-id: ''
-  client-fingerprint: chrome
-  network: tcp
-- name: 207-210411
-  type: vless
-  server: 185.215.132.7
-  port: 52014
-  udp: true
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  tls: true
-  servername: cloudflare.com
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  client-fingerprint: chrome
-  network: tcp
-- name: 208-VPsave
-  type: vless
-  server: 45.144.112.55
-  port: 443
-  udp: true
-  uuid: d65cc14c-f53f-4fe2-b262-97856601319c
-  tls: true
-  servername: yahoo.com
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: e2RLf57Li_-MDZGE9ss1BWPgP54mqRb5PfXhW2jcVVg
-    short-id: c39cc7310a
-  client-fingerprint: chrome
-  network: tcp
-- name: 209-vpnbaz
-  type: vless
-  server: 159.89.87.21
-  port: 28190
-  udp: true
-  uuid: 14c80e0e-f7ce-4991-94fc-99a1db4a9b1e
-  tls: true
-  servername: aws.amazon.com
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: ZJRnFU-1s1JOnO8E9uZ7b00l1fPEh63fGRbdBANFRno
-    short-id: ''
-  client-fingerprint: chrome
-  network: tcp
-- name: 210-vmesskhodam
-  type: vless
-  server: 38.91.106.78
-  port: 52014
-  udp: true
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  tls: true
-  servername: cloudflare.com
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  client-fingerprint: chrome
-  network: tcp
-- name: 211-Nexus_Panell چنل تلگرام
-  type: vless
-  server: 38.91.107.29
-  port: 52014
-  udp: true
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  tls: true
-  servername: cloudflare.com
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  client-fingerprint: chrome
-  network: tcp
-- name: 212-Nexus_Panell چنل تلگرام
+- name: 181-Nexus_Panell چنل تلگرام
   type: vless
   server: 169.197.141.238
   port: 52014
@@ -2616,7 +2213,132 @@ proxies:
     short-id: d4b7e8c1a9f2b3e5
   client-fingerprint: chrome
   network: tcp
-- name: 213-V2rayNPVTConfig
+- name: 182-VPsave
+  type: vless
+  server: 38.91.100.67
+  port: 52014
+  udp: true
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  tls: true
+  servername: cloudflare.com
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  client-fingerprint: chrome
+  network: tcp
+- name: 183-meliproxyy
+  type: vless
+  server: 107.158.254.10
+  port: 52014
+  udp: true
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  tls: true
+  servername: cloudflare.com
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  client-fingerprint: chrome
+  network: tcp
+- name: 184-⚡05 ⚡Telegram t.me ex_proxies
+  type: vless
+  server: 169.197.141.67
+  port: 52014
+  udp: true
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  tls: true
+  servername: cloudflare.com
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  client-fingerprint: chrome
+  network: tcp
+- name: 185-210411
+  type: vless
+  server: 185.215.132.7
+  port: 52014
+  udp: true
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  tls: true
+  servername: cloudflare.com
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  client-fingerprint: chrome
+  network: tcp
+- name: 186-vmesskhodam
+  type: vless
+  server: 38.91.106.78
+  port: 52014
+  udp: true
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  tls: true
+  servername: cloudflare.com
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  client-fingerprint: chrome
+  network: tcp
+- name: 187-⚜️𝗝𝗼𝗶𝗻 ➠ Telegram tik7net_vpn
+  type: vless
+  server: 199.195.254.136
+  port: 27393
+  udp: true
+  uuid: a3d18bab-1760-4002-8d81-41cb3b9fa77a
+  tls: true
+  servername: www.apple.com
+  reality-opts:
+    public-key: QNCSQOamj8nmYHLUNfsQ9ZhwexU5eGUW3TiNGzCxl3w
+    short-id: a827c5c49e9bcf48
+  client-fingerprint: chrome
+  network: tcp
+- name: 188-NexGozar 12
+  type: vless
+  server: 38.91.101.42
+  port: 52014
+  udp: true
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  tls: true
+  servername: cloudflare.com
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  client-fingerprint: chrome
+  network: tcp
+- name: 189-Nexus_Panell چنل تلگرام
+  type: vless
+  server: 38.91.107.29
+  port: 52014
+  udp: true
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  tls: true
+  servername: cloudflare.com
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  client-fingerprint: chrome
+  network: tcp
+- name: 190-NexGozar 11
+  type: vless
+  server: 45.43.206.43
+  port: 52014
+  udp: true
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  tls: true
+  servername: cloudflare.com
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  client-fingerprint: chrome
+  network: tcp
+- name: 191-V2rayNPVTConfig
   type: vless
   server: 38.91.107.244
   port: 52014
@@ -2630,9 +2352,9 @@ proxies:
     short-id: d4b7e8c1a9f2b3e5
   client-fingerprint: chrome
   network: tcp
-- name: 214-NexGozar 7
+- name: 192-All Operators MaSTeRSeRVeR1
   type: vless
-  server: 149.40.57.135
+  server: 45.43.206.160
   port: 52014
   udp: true
   uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
@@ -2644,49 +2366,63 @@ proxies:
     short-id: d4b7e8c1a9f2b3e5
   client-fingerprint: chrome
   network: tcp
-- name: 215-leviconfigs🪐-15
+- name: 193-NexGozar 7
   type: vless
-  server: 31.76.91.138
-  port: 2087
+  server: 185.204.92.7
+  port: 52014
   udp: true
-  uuid: 309b0ce3-09a8-4883-bfe4-bd56e215be44
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
   tls: true
-  servername: ads.x5.ru
-  reality-opts:
-    public-key: JfuItzJ81sJehx1PbxyliWSJvuBMKoa9ahNgPO3R7R4
-    short-id: c226283c4de5b1ad
-  client-fingerprint: chrome
-  network: grpc
-  grpc-opts:
-    grpc-service-name: grpc
-- name: 216-🔵 chillguy_vpn
-  type: vless
-  server: 82.41.50.104
-  port: 20057
-  udp: true
-  uuid: c597ad5d-e376-4681-9d5e-8210cdd0f59e
-  tls: true
-  servername: aws.amazon.com
-  reality-opts:
-    public-key: iirhrR9kcHOJ8sr0G51Aqk7xgVYJwl2aQMOnxqJI2F4
-    short-id: 46e3b75cd192562a
-  client-fingerprint: chrome
-  network: tcp
-- name: 217-185272
-  type: vless
-  server: 103.137.215.121
-  port: 443
-  udp: true
-  uuid: 7d68db13-75fc-4b2f-a2c6-e4923dc3d308
-  tls: true
-  servername: www.apple.com
+  servername: cloudflare.com
   flow: xtls-rprx-vision
   reality-opts:
-    public-key: Nc7wIydanjj4LtDZvMI6UKR5Tbt1Tl2RmCTPFVbR3EA
-    short-id: 9de0781494911ff3
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
   client-fingerprint: chrome
   network: tcp
-- name: 218-NexGozar 9
+- name: 194-NETMelliAnti
+  type: vless
+  server: 5.78.28.48
+  port: 80
+  udp: true
+  uuid: 2be98d5e-6eed-445d-aef4-9c776fdd03af
+  tls: true
+  servername: 5.78.159.97
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: u42o3SnK9nE0nEUNd1JREM03dsT7N_c-m2rECXFCCHg
+    short-id: ed87fb8386bbbbe5
+  client-fingerprint: chrome
+  network: tcp
+- name: 195-NexGozar 12
+  type: vless
+  server: 148.135.86.162
+  port: 10000
+  udp: true
+  uuid: 327b1113-049e-4256-8d72-8815643dbb65
+  tls: true
+  servername: addons.mozilla.org
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: DCbnS4mIPc1W2-wI0MGHhykwzf2nVuZvBadErSE6MxU
+    short-id: a1b2c3d4
+  client-fingerprint: chrome
+  network: tcp
+- name: 196-hopev2ray🤍
+  type: vless
+  server: 15.204.97.197
+  port: 23576
+  udp: true
+  uuid: 48ff2b70-e180-582f-8866-d9a2edeed5f5
+  tls: true
+  servername: fuck.rkn
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: 1y5h2FGWKXTJ9xLPCqPo6Mw7RxoZzh6fGkEQKNxpZ3s
+    short-id: '01'
+  client-fingerprint: chrome
+  network: tcp
+- name: 197-NexGozar 9
   type: vless
   server: xray1-direct-mci1-fs-ce.freesocks.work
   port: 443
@@ -2700,7 +2436,189 @@ proxies:
     short-id: ''
   client-fingerprint: chrome
   network: tcp
-- name: 219-⚡06 ⚡Telegram t.me ex_proxies
+- name: 199-hopev2ray🩶
+  type: vless
+  server: 15.204.97.206
+  port: 23576
+  udp: true
+  uuid: 48ff2b70-e180-582f-8866-d9a2edeed5f5
+  tls: true
+  servername: fuck.rkn
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: 1y5h2FGWKXTJ9xLPCqPo6Mw7RxoZzh6fGkEQKNxpZ3s
+    short-id: '01'
+  client-fingerprint: chrome
+  network: tcp
+- name: 200-ᴛᴇʟᴇɢʀᴀᴍ ɪᴅ ꜰxxɴᴇᴛ🐜
+  type: vless
+  server: 140.174.60.5
+  port: 443
+  udp: true
+  uuid: 1fc77a9a-def5-4dd1-8700-d588f630190a
+  tls: true
+  servername: www.cloudflare.com
+  reality-opts:
+    public-key: yDDYTYtkbUzQX8ednwVfTzTr82b4ZyAumHxXO9rHRRI
+    short-id: 203a26ad1f416a64
+  client-fingerprint: chrome
+  network: tcp
+- name: 201-V2ray_confiig
+  type: vless
+  server: 104.247.222.25
+  port: 52014
+  udp: true
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  tls: true
+  servername: cloudflare.com
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  client-fingerprint: chrome
+  network: tcp
+- name: 202-VPsave
+  type: vless
+  server: 216.167.97.183
+  port: 40410
+  udp: true
+  uuid: 0ef50eb6-5115-4809-8092-ae42e254aa83
+  tls: true
+  servername: explore.amd.com
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: wjtEpjV0phpqGgcRiq6B4ReVdJfCxaVW-SHCQVBi4mw
+    short-id: d24288ca
+  client-fingerprint: chrome
+  network: tcp
+- name: 203-confiig_hub
+  type: vless
+  server: shadow.mikikoo.com
+  port: 2087
+  udp: true
+  uuid: 15150c26-7e7f-42a7-8e7a-d0b9ab359214
+  tls: true
+  servername: amp-api-edge.apps.apple.com
+  reality-opts:
+    public-key: 4vqnyvBYwbYWLCTK0a849E1eEQ3z03W0cSU2E5_Au2U
+    short-id: a89fcda873316426
+  client-fingerprint: chrome
+  network: grpc
+  grpc-opts:
+    grpc-service-name: yourServiceName
+- name: 204-NexGozar 7
+  type: vless
+  server: 149.40.57.135
+  port: 52014
+  udp: true
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  tls: true
+  servername: cloudflare.com
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  client-fingerprint: chrome
+  network: tcp
+- name: 205-v2rayng3
+  type: vless
+  server: 64.49.38.6
+  port: 993
+  udp: true
+  uuid: e6d41d6f-d58a-7650-bba4-d7f0dde3ba4d
+  tls: true
+  servername: download.nvidia.com
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: JeVpfwIwteGa8xfysPJUzrbHgmOPyLGomRqyH8Pi7W0
+    short-id: ''
+  client-fingerprint: chrome
+  network: tcp
+- name: 206-NexGozar 9
+  type: vless
+  server: 95.173.217.120
+  port: 52014
+  udp: true
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  tls: true
+  servername: cloudflare.com
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  client-fingerprint: chrome
+  network: tcp
+- name: 207-VPsave
+  type: vless
+  server: 45.43.192.25
+  port: 52014
+  udp: true
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  tls: true
+  servername: cloudflare.com
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  client-fingerprint: chrome
+  network: tcp
+- name: 208-vpnbaz
+  type: vless
+  server: 15.204.97.219
+  port: 23576
+  udp: true
+  uuid: 48ff2b70-e180-582f-8866-d9a2edeed5f5
+  tls: true
+  servername: fuck.rkn
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: 1y5h2FGWKXTJ9xLPCqPo6Mw7RxoZzh6fGkEQKNxpZ3s
+    short-id: '01'
+  client-fingerprint: chrome
+  network: tcp
+- name: 209-🇺🇲 𝐔𝐒 Fear_Config
+  type: vless
+  server: 15.204.97.198
+  port: 23576
+  udp: true
+  uuid: 48ff2b70-e180-582f-8866-d9a2edeed5f5
+  tls: true
+  servername: fuck.rkn
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: 1y5h2FGWKXTJ9xLPCqPo6Mw7RxoZzh6fGkEQKNxpZ3s
+    short-id: '01'
+  client-fingerprint: chrome
+  network: tcp
+- name: 210-NOFILTERING2
+  type: vless
+  server: 15.204.97.216
+  port: 23576
+  udp: true
+  uuid: 48ff2b70-e180-582f-8866-d9a2edeed5f5
+  tls: true
+  servername: fuck.rkn
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: 1y5h2FGWKXTJ9xLPCqPo6Mw7RxoZzh6fGkEQKNxpZ3s
+    short-id: ''
+  client-fingerprint: chrome
+  network: tcp
+- name: 211-⚜️𝗝𝗼𝗶𝗻 ➠ Telegram tik7net_vpn
+  type: vless
+  server: hostelers-vocatives.freevideochats.org
+  port: 443
+  udp: true
+  uuid: 6075a465-3bbf-4b05-9cbc-e5af884bc4ea
+  tls: true
+  servername: play.google.com
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: 6dc3iKXilOQpA_JFrKlk5-CsFjSmOm_5p0kSQcO9qi4
+    short-id: ''
+  client-fingerprint: chrome
+  network: tcp
+- name: 212-⚡06 ⚡Telegram t.me ex_proxies
   type: vless
   server: usa3.mobileemdad.top
   port: 443
@@ -2714,21 +2632,7 @@ proxies:
     short-id: cbe2503ffd040d
   client-fingerprint: chrome
   network: tcp
-- name: 220-NexGozar 10
-  type: vless
-  server: 203.227.191.97
-  port: 443
-  udp: true
-  uuid: a816c16c-e49c-4504-b57c-8b984ba79c65
-  tls: true
-  servername: www.apple.com
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: Q_N-kqitydYrE6X3Z4luYHH2YFpE1aIK8sd9hcOP03w
-    short-id: 48a23b8e56c6a285
-  client-fingerprint: chrome
-  network: tcp
-- name: 221-Tarkshodeh 🇿🇼
+- name: 213-Tarkshodeh 🇿🇼
   type: vless
   server: 31.76.39.253
   port: 443
@@ -2742,9 +2646,23 @@ proxies:
     short-id: ff3f36afdec470
   client-fingerprint: chrome
   network: tcp
-- name: 222-proxy_online_net
+- name: 214-NexGozar 6
   type: vless
-  server: 38.114.120.177
+  server: 178.107.58.7
+  port: 443
+  udp: true
+  uuid: 507138da-7e9c-45e5-b72c-2afacab290a5
+  tls: true
+  servername: gb01.importmsk.org
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: tApd-0KLGjOb1mUQcYJfMkvlI1av0mhva-yHkLji1BQ
+    short-id: ''
+  client-fingerprint: chrome
+  network: tcp
+- name: 215-VPsave
+  type: vless
+  server: 38.114.120.152
   port: 52014
   udp: true
   uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
@@ -2756,21 +2674,148 @@ proxies:
     short-id: d4b7e8c1a9f2b3e5
   client-fingerprint: chrome
   network: tcp
-- name: 223-fastkanfig
+- name: 216-25655 - Telegram V2All
   type: vless
-  server: 187.55.160.130
-  port: 443
+  server: 142.202.51.112
+  port: 52014
   udp: true
-  uuid: d86e6fda-e519-46ab-98eb-9ff9a9da5984
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
   tls: true
-  servername: fpkj306lyr.cdn.cachefleet.com
+  servername: cloudflare.com
   flow: xtls-rprx-vision
   reality-opts:
-    public-key: pY-63RNNytmb3ZcFaa4BF_nut2eJulhO6N8qD5ND0iI
-    short-id: 084338296e4a90a7
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
   client-fingerprint: chrome
   network: tcp
-- name: 224-Tarkshodeh 🇸🇻
+- name: 217-hex_proxy ⁵
+  type: vless
+  server: 38.114.120.37
+  port: 52014
+  udp: true
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  tls: true
+  servername: cloudflare.com
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  client-fingerprint: chrome
+  network: tcp
+- name: 218-fastkanfig
+  type: vless
+  server: 103.118.210.62
+  port: 25812
+  udp: true
+  uuid: 1e8ba274-ed2a-4374-bab9-e0f4372af9a7
+  tls: true
+  servername: nl.jetstoreapp.ru
+  reality-opts:
+    public-key: YgSLUN90ily6rmi8gSpA1OsjBbLQwr37ENxuQEtvlk4
+    short-id: c14e067061c051e4
+  client-fingerprint: chrome
+  network: grpc
+  grpc-opts:
+    grpc-service-name: ef908d70dd07
+- name: 219-Channel Daily_Configs
+  type: vless
+  server: 144.31.172.121
+  port: 11443
+  udp: true
+  uuid: 79704a6d-2e0d-401e-b059-023b408c2acf
+  tls: true
+  servername: 144.31.172.121
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: ifZk88fwSuaM-5NYcS2wXeJ3Ieojkj-T0zcuFT7PBkU
+    short-id: cafbe8d6d681140d
+  client-fingerprint: chrome
+  network: tcp
+- name: 220-V2ray_confiig
+  type: vless
+  server: 195.123.221.36
+  port: 443
+  udp: true
+  uuid: 81cd8b38-b317-486b-a69c-2f826a37554e
+  tls: true
+  servername: gateway.icloud.com
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: VipZwLaadvfQx9wOY2H7YdTInaxy51QW56Bmfe2KQ24
+    short-id: 946d06b6b1377d54
+  client-fingerprint: chrome
+  network: tcp
+- name: 221-v2rayng3
+  type: vless
+  server: 89.105.197.203
+  port: 443
+  udp: true
+  uuid: 631ee34f-4faf-4ad7-b49d-e6f50403cf0e
+  tls: true
+  servername: anyfile2file.com
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: mza5Hn1aolSz65qu-UwvBP3oesxMe25r11o4nxvikF0
+    short-id: 64c1fe36c7846400
+  client-fingerprint: chrome
+  network: tcp
+- name: 223-Tarkahodeh 🏴
+  type: vless
+  server: 194.150.166.228
+  port: 9443
+  udp: true
+  uuid: ff6d2dda-7b90-404e-9951-34b3124bfdfa
+  tls: true
+  servername: storage.yandexcloud.net
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: M6Ck7wUfOLhQl4582CBnaXwscPEP6SCpdEkUDzoj4Fc
+    short-id: ad20d2ba
+  client-fingerprint: chrome
+  network: tcp
+- name: 224-19582 - Telegram configraygan
+  type: vless
+  server: 149.7.16.32
+  port: 52014
+  udp: true
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  tls: true
+  servername: cloudflare.com
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  client-fingerprint: chrome
+  network: tcp
+- name: 225-NexGozar 3
+  type: vless
+  server: 178.93.91.16
+  port: 52014
+  udp: true
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  tls: true
+  servername: cloudflare.com
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  client-fingerprint: chrome
+  network: tcp
+- name: 226-Channel Daily_Configs
+  type: vless
+  server: 79.127.169.139
+  port: 52014
+  udp: true
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  tls: true
+  servername: cloudflare.com
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  client-fingerprint: chrome
+  network: tcp
+- name: 227-Tarkshodeh 🇸🇻
   type: vless
   server: 195.189.97.12
   port: 443
@@ -2785,37 +2830,23 @@ proxies:
   network: grpc
   grpc-opts:
     grpc-service-name: BookCatalog
-- name: 225-Tarkshodeh 🇸🇻
+- name: 228-daredevill_404
   type: vless
-  server: 84.32.186.112
+  server: 185.171.202.105
   port: 443
   udp: true
-  uuid: 01a21e01-6098-4c3b-a6fd-1a04d64d0c7f
+  uuid: 4bdeee92-97e8-414d-bef6-ec1d5e2ab73b
   tls: true
-  servername: api37.betust.net
+  servername: fra.loozerp.wiki
   flow: xtls-rprx-vision
   reality-opts:
-    public-key: naFxXMoZGp3dHSEMiupvt7FsYtnxONkSN90c2JLWl38
-    short-id: 974acf45
+    public-key: bZpzmeWiEJyJQy0W2hHc34Nr6BuFXj1UDd80Cbwh1Fk
+    short-id: ff776ff77be48b88
   client-fingerprint: chrome
   network: tcp
-- name: 226-Napsternetvirani
+- name: 229-proxy_online_net
   type: vless
-  server: 51.158.206.98
-  port: 23576
-  udp: true
-  uuid: 48ff2b70-e180-582f-8866-d9a2edeed5f5
-  tls: true
-  servername: fuck.rkn
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: 1y5h2FGWKXTJ9xLPCqPo6Mw7RxoZzh6fGkEQKNxpZ3s
-    short-id: '01'
-  client-fingerprint: chrome
-  network: tcp
-- name: 227-25655 - Telegram V2All
-  type: vless
-  server: 142.202.51.112
+  server: 38.114.120.177
   port: 52014
   udp: true
   uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
@@ -2827,105 +2858,36 @@ proxies:
     short-id: d4b7e8c1a9f2b3e5
   client-fingerprint: chrome
   network: tcp
-- name: 228-19582 - Telegram configraygan
+- name: 230-hex_proxy ²
   type: vless
-  server: 149.7.16.32
-  port: 52014
-  udp: true
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  tls: true
-  servername: cloudflare.com
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  client-fingerprint: chrome
-  network: tcp
-- name: 229-hex_proxy ³
-  type: vless
-  server: 144.31.173.195
-  port: 8443
+  server: 141.0.187.32
+  port: 443
   udp: true
   uuid: 8f3e293d-4462-46c5-b5f4-c263ca889d93
   tls: true
-  servername: ligastavok.ru
+  servername: git.wetkiss.ru
   flow: xtls-rprx-vision
   reality-opts:
-    public-key: kDEc42JBZxig3BrLD3V1ofs3oJZk15-ANWN-rM0JW10
-    short-id: f28145401b4f633a
+    public-key: NIcKKR3vzjGF-VfOr7WATFr_PhiV3StVl3gaxy8LExA
+    short-id: d27809ab7c93561d
   client-fingerprint: chrome
   network: tcp
-- name: 230-fastkanfig
+- name: 231-proxy_online_net
   type: vless
-  server: 85.10.147.85
+  server: 195.206.235.240
   port: 443
   udp: true
-  uuid: 159f66ab-622a-4760-9b41-3e4b6be8736f
+  uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
   tls: true
-  servername: vk.ru
-  flow: xtls-rprx-vision
+  servername: 15b171g.nl7.h1clayd.click
   reality-opts:
-    public-key: 0fJjHaM598JLiE4O9esOI71L2kbend4mid_FxgVEfmA
-    short-id: 7c41e6ab7c162a95
+    public-key: zbz--PMjcIC4Ggr3j-ibDf0fzXRTj0lM_HzjPJyMkVE
+    short-id: 50a749f0eccb628c
   client-fingerprint: chrome
-  network: tcp
-- name: 231-⚜️𝗝𝗼𝗶𝗻 ➠ Telegram tik7net_vpn
-  type: vless
-  server: 216.57.105.110
-  port: 443
-  udp: true
-  uuid: 4d8c4a3b-eb7a-47ee-b0a6-18597bca5c11
-  tls: true
-  servername: nl2.nfnpx.online
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: dWUKzsWndrLpQtQo70Nm55KblSYTC2GEYWFYGPFn60I
-    short-id: 76fcb5564b425e62
-  client-fingerprint: chrome
-  network: tcp
-- name: 232-fastkanfig
-  type: vless
-  server: 152.70.58.201
-  port: 443
-  udp: true
-  uuid: 8892e34a-339b-4526-b88d-cf68c516231c
-  tls: true
-  servername: www.nvidia.com
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: Hg_ivwbClYmR-SEHdoGgq4yEk6ltbjS5c4yiQRa4_28
-    short-id: 52c723e0fad49689
-  client-fingerprint: chrome
-  network: tcp
-- name: 233-Channel Daily_Configs
-  type: vless
-  server: 150.251.142.38
-  port: 8443
-  udp: true
-  uuid: ca4edf7b-ae98-46c3-8e80-43aa87e10481
-  tls: true
-  servername: ligastavok.ru
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: kDEc42JBZxig3BrLD3V1ofs3oJZk15-ANWN-rM0JW10
-    short-id: f28145401b4f633a
-  client-fingerprint: chrome
-  network: tcp
-- name: 234-fastkanfig
-  type: vless
-  server: 187.55.160.194
-  port: 443
-  udp: true
-  uuid: d86e6fda-e519-46ab-98eb-9ff9a9da5984
-  tls: true
-  servername: vxztvdgem3.cdn.cachefleet.com
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: L4Yq2eN8ligV4Kmfr5VuSXyrhQREYQ7MeVJ0dHzOr2s
-    short-id: 90115e113971bac0
-  client-fingerprint: chrome
-  network: tcp
-- name: 235-Telegram 👉🏼 planB_net • 01
+  network: grpc
+  grpc-opts:
+    grpc-service-name: 5b79e8a94241
+- name: 232-Telegram 👉🏼 planB_net • 01
   type: vless
   server: 89.125.94.171
   port: 11443
@@ -2939,36 +2901,23 @@ proxies:
     short-id: 21bb339df984afbd
   client-fingerprint: chrome
   network: tcp
-- name: 236-fastkanfig
+- name: 233-CUSTOMVPNSERVER
   type: vless
-  server: 167.17.33.127
-  port: 28206
+  server: 51.158.206.93
+  port: 23576
   udp: true
-  uuid: 5fd8c900-a346-4582-847a-df94dd5ed495
+  uuid: 48ff2b70-e180-582f-8866-d9a2edeed5f5
   tls: true
-  servername: www.cloudflare.com
-  reality-opts:
-    public-key: hcAveolDRjYkLmBcy8Z98JP6j5QkT3hDbE_P_UCQUB4
-    short-id: e4dc6b92cfba9bb9
-  client-fingerprint: chrome
-  network: tcp
-- name: 237-Telegram mtmvpn
-  type: vless
-  server: 83.243.86.10
-  port: 443
-  udp: true
-  uuid: 630f82e2-b4bf-4733-94ed-be320b6880fc
-  tls: true
-  servername: fr.cdn-tech-images.com
+  servername: fuck.rkn
   flow: xtls-rprx-vision
   reality-opts:
-    public-key: -tePObR3oZwGAUOb5kqTYkNWl6rtUKl0RFuzuu06wgw
-    short-id: '50'
+    public-key: 1y5h2FGWKXTJ9xLPCqPo6Mw7RxoZzh6fGkEQKNxpZ3s
+    short-id: '01'
   client-fingerprint: chrome
   network: tcp
-- name: 238-VConfing
+- name: 234-VPsave
   type: vless
-  server: 172.99.190.209
+  server: 149.7.16.72
   port: 52014
   udp: true
   uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
@@ -2980,35 +2929,64 @@ proxies:
     short-id: d4b7e8c1a9f2b3e5
   client-fingerprint: chrome
   network: tcp
-- name: 239-hex_proxy ¹
+- name: 235-fastkanfig
   type: vless
-  server: 144.31.172.196
+  server: 82.24.145.31
   port: 443
   udp: true
-  uuid: 8f3e293d-4462-46c5-b5f4-c263ca889d93
+  uuid: adeaaf7a-bb8c-48d6-b1cc-0645a3a619b6
   tls: true
-  servername: grafana.wetkiss.ru
+  servername: 64fcdag.nl28.hopnode.icu
+  reality-opts:
+    public-key: Dkot74uZTbKvQ0_NcPHgdb8pq9j_RxigEMZUxeelDFY
+    short-id: b562c58e1a4c8839
+  client-fingerprint: chrome
+  network: grpc
+  grpc-opts:
+    grpc-service-name: 320cf91358c1
+- name: 236-Channel Daily_Configs
+  type: vless
+  server: 150.251.142.38
+  port: 8443
+  udp: true
+  uuid: ca4edf7b-ae98-46c3-8e80-43aa87e10481
+  tls: true
+  servername: ligastavok.ru
   flow: xtls-rprx-vision
   reality-opts:
-    public-key: tmzm3LLGT2PtgDh-mUrJxVSaUKWOHsFLR66U1I8DDEM
-    short-id: 1cc933544e5a3344
+    public-key: kDEc42JBZxig3BrLD3V1ofs3oJZk15-ANWN-rM0JW10
+    short-id: f28145401b4f633a
   client-fingerprint: chrome
   network: tcp
-- name: 240-v2ray_configs_pools
+- name: 237-proxy_online_net
   type: vless
-  server: 80.74.24.31
+  server: 89.105.212.7
   port: 443
   udp: true
-  uuid: ea3aea03-9b34-4e4f-b65a-c6845db78b46
+  uuid: f05abbe5-07a0-423b-b80f-a68bafda56e0
   tls: true
-  servername: stats.vk-portal.net
+  servername: metrics.wetkiss.ru
   flow: xtls-rprx-vision
   reality-opts:
-    public-key: 6eN2NciEaZis5J4muRRqpfLQ1OglI3A8lNSTmAGo6Do
-    short-id: 3c6fc84d
+    public-key: NIcKKR3vzjGF-VfOr7WATFr_PhiV3StVl3gaxy8LExA
+    short-id: d27809ab7c93561d
   client-fingerprint: chrome
   network: tcp
-- name: 241-i10VPN⁹
+- name: 238-Tarkshodeh 🇸🇻
+  type: vless
+  server: 84.32.186.112
+  port: 443
+  udp: true
+  uuid: 01a21e01-6098-4c3b-a6fd-1a04d64d0c7f
+  tls: true
+  servername: api37.betust.net
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: naFxXMoZGp3dHSEMiupvt7FsYtnxONkSN90c2JLWl38
+    short-id: 974acf45
+  client-fingerprint: chrome
+  network: tcp
+- name: 239-i10VPN⁹
   type: vless
   server: 178.254.168.56
   port: 443
@@ -3022,9 +3000,9 @@ proxies:
     short-id: 1c3e8241a8743df9
   client-fingerprint: chrome
   network: tcp
-- name: 242-meliproxyy
+- name: 241-v2rayng3
   type: vless
-  server: 51.158.206.34
+  server: 51.158.206.96
   port: 23576
   udp: true
   uuid: 48ff2b70-e180-582f-8866-d9a2edeed5f5
@@ -3033,26 +3011,39 @@ proxies:
   flow: xtls-rprx-vision
   reality-opts:
     public-key: 1y5h2FGWKXTJ9xLPCqPo6Mw7RxoZzh6fGkEQKNxpZ3s
-    short-id: ''
+    short-id: '01'
   client-fingerprint: chrome
   network: tcp
-- name: 243-bored_vpn
+- name: 242-fastkanfig
   type: vless
-  server: 162.208.127.102
-  port: 443
+  server: 167.17.33.127
+  port: 28206
   udp: true
-  uuid: 4b0f681b-16c7-449e-a9f3-e2fda6690633
+  uuid: 5fd8c900-a346-4582-847a-df94dd5ed495
   tls: true
-  servername: addons.mozilla.org
+  servername: www.cloudflare.com
+  reality-opts:
+    public-key: hcAveolDRjYkLmBcy8Z98JP6j5QkT3hDbE_P_UCQUB4
+    short-id: e4dc6b92cfba9bb9
+  client-fingerprint: chrome
+  network: tcp
+- name: 243-hex_proxy ⁵
+  type: vless
+  server: 172.99.189.129
+  port: 8443
+  udp: true
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  tls: true
+  servername: adfstat.yandex.ru
   flow: xtls-rprx-vision
   reality-opts:
-    public-key: 7yQK1JaLgbVQN0SK9RsE_nlawfYE3L3NPjGqJMTZBRQ
-    short-id: f8f4b284
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
   client-fingerprint: chrome
   network: tcp
-- name: 244-V2raySaman
+- name: 244-proxy_online_net
   type: vless
-  server: 82.152.192.117
+  server: 172.99.190.56
   port: 52014
   udp: true
   uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
@@ -3078,173 +3069,383 @@ proxies:
     short-id: d4b7e8c1a9f2b3e5
   client-fingerprint: chrome
   network: tcp
-- name: 246-19521 - Telegram configraygan
+- name: 246-proxy_online_net
   type: vless
-  server: 82.152.192.93
-  port: 52014
+  server: 45.95.98.129
+  port: 443
   udp: true
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  uuid: 7914b0c4-dbef-437c-8034-13f45ea204ea
   tls: true
-  servername: cloudflare.com
+  servername: fr.aether-runet.top
   flow: xtls-rprx-vision
   reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
+    public-key: mbd06LKGZlQInmxNq_AOgRT_EuOMQyjX5ArfxoWpFWY
+    short-id: d14c88e86e91bf45
   client-fingerprint: chrome
   network: tcp
 - name: 247-fastkanfig
   type: vless
-  server: 95.155.131.16
-  port: 52014
-  udp: true
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  tls: true
-  servername: cloudflare.com
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  client-fingerprint: chrome
-  network: tcp
-- name: 248-NexGozar 10
-  type: vless
-  server: 84.75.64.154
+  server: 109.66.98.241
   port: 443
   udp: true
-  uuid: 2d6b68d0-8376-4338-8225-db1c8226a6eb
+  uuid: 891f0db1-7a8c-40b5-9c47-39f540e12c64
   tls: true
-  servername: 8d3887t.nl25.h1clayd.shop
+  servername: b555a3t.de17.dunmore.icu
   reality-opts:
-    public-key: U7ImjCYEBT1tWOuNwz06qezlLVXsXDkcwVUKfIwV6BM
-    short-id: 3c32e1d148f1b29c
+    public-key: IVZ-JmJkXnYqO7wRyaQC-fia2pP0Y9gwVbcuuEc7tnA
+    short-id: d27691e9594ce748
   client-fingerprint: chrome
   network: tcp
-- name: 249-V2rayNPVTConfig
+- name: 248-Channel Daily_Configs
   type: vless
-  server: 135.126.12.36
-  port: 47043
-  udp: true
-  uuid: 36bafd09-0bff-4c58-9c2b-24e5945ce464
-  tls: true
-  servername: nl.murk.win
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: 3F_i19HCXfUHqe9hkrsc9V7OCZqJl1AE7YOwo5IFLCs
-    short-id: a0414fbdb1290796
-  client-fingerprint: chrome
-  network: tcp
-- name: 251-VPsave
-  type: vless
-  server: 149.7.16.72
-  port: 52014
-  udp: true
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  tls: true
-  servername: cloudflare.com
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  client-fingerprint: chrome
-  network: tcp
-- name: 252-🔵 chillguy_vpn
-  type: vless
-  server: 188.191.111.17
-  port: 52014
-  udp: true
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  tls: true
-  servername: cloudflare.com
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  client-fingerprint: chrome
-  network: tcp
-- name: 253-B2Hub
-  type: vless
-  server: 64.204.147.115
-  port: 52014
-  udp: true
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  tls: true
-  servername: cloudflare.com
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  client-fingerprint: chrome
-  network: tcp
-- name: 254-Channel Daily_Configs
-  type: vless
-  server: 79.127.169.139
-  port: 52014
-  udp: true
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  tls: true
-  servername: cloudflare.com
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  client-fingerprint: chrome
-  network: tcp
-- name: 255-VPsave
-  type: vless
-  server: 82.152.192.65
-  port: 52014
-  udp: true
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  tls: true
-  servername: cloudflare.com
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  client-fingerprint: chrome
-  network: tcp
-- name: 256-fastkanfig
-  type: vless
-  server: 95.155.131.52
-  port: 52014
-  udp: true
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  tls: true
-  servername: cloudflare.com
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  client-fingerprint: chrome
-  network: tcp
-- name: 257-fastkanfig
-  type: vless
-  server: 84.75.64.22
+  server: 195.206.235.200
   port: 443
   udp: true
-  uuid: 6ef0be70-f97a-449e-8172-3e7b81b65747
+  uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
   tls: true
-  servername: 8505cct.nl22.marrowby.pics
+  servername: 15b171g.nl7.h1clayd.click
   reality-opts:
-    public-key: 9wcy7tBgb3KG8aP6MXlBo7yPAAl-d7ZWn4-_Ipb6rBQ
-    short-id: 390f716bd9801c59
+    public-key: zbz--PMjcIC4Ggr3j-ibDf0fzXRTj0lM_HzjPJyMkVE
+    short-id: 50a749f0eccb628c
   client-fingerprint: chrome
-  network: tcp
-- name: 258-hopev2ray🧡
+  network: grpc
+  grpc-opts:
+    grpc-service-name: 5b79e8a94241
+- name: 249-fastkanfig
   type: vless
-  server: 212.46.33.90
+  server: 79.182.39.135
   port: 443
   udp: true
-  uuid: 71091100-c6ed-41fa-84ac-acf7ff9eeb7f
+  uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
   tls: true
-  servername: slowkd.sadiepinki.com
+  servername: 15b171g.nl7.h1clayd.click
+  reality-opts:
+    public-key: zbz--PMjcIC4Ggr3j-ibDf0fzXRTj0lM_HzjPJyMkVE
+    short-id: 50a749f0eccb628c
+  client-fingerprint: chrome
+  network: grpc
+  grpc-opts:
+    grpc-service-name: 5b79e8a94241
+- name: 250-⚜️𝗝𝗼𝗶𝗻 ➠ Telegram tik7net_vpn
+  type: vless
+  server: 216.57.105.110
+  port: 443
+  udp: true
+  uuid: 4d8c4a3b-eb7a-47ee-b0a6-18597bca5c11
+  tls: true
+  servername: nl2.nfnpx.online
   flow: xtls-rprx-vision
   reality-opts:
-    public-key: z37XIezsPyfMgmdXyFd9qT4C4maDAs1OcRt-wfyrXVo
-    short-id: 9c2378562188c3cb
+    public-key: dWUKzsWndrLpQtQo70Nm55KblSYTC2GEYWFYGPFn60I
+    short-id: 76fcb5564b425e62
+  client-fingerprint: chrome
+  network: tcp
+- name: 251-fastkanfig
+  type: vless
+  server: 217.217.212.61
+  port: 52014
+  udp: true
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  tls: true
+  servername: cloudflare.com
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  client-fingerprint: chrome
+  network: tcp
+- name: 252-fastkanfig
+  type: vless
+  server: 82.41.162.189
+  port: 443
+  udp: true
+  uuid: 891f0db1-7a8c-40b5-9c47-39f540e12c64
+  tls: true
+  servername: b555a3t.de17.dunmore.icu
+  reality-opts:
+    public-key: IVZ-JmJkXnYqO7wRyaQC-fia2pP0Y9gwVbcuuEc7tnA
+    short-id: d27691e9594ce748
+  client-fingerprint: chrome
+  network: tcp
+- name: 253-hex_proxy ¹
+  type: vless
+  server: 144.31.172.196
+  port: 443
+  udp: true
+  uuid: 8f3e293d-4462-46c5-b5f4-c263ca889d93
+  tls: true
+  servername: grafana.wetkiss.ru
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: tmzm3LLGT2PtgDh-mUrJxVSaUKWOHsFLR66U1I8DDEM
+    short-id: 1cc933544e5a3344
+  client-fingerprint: chrome
+  network: tcp
+- name: 254-V2ray_confiig
+  type: vless
+  server: 164.37.224.51
+  port: 443
+  udp: true
+  uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
+  tls: true
+  servername: 5d0319t.nl7.h1clayd.click
+  reality-opts:
+    public-key: l-GzBDuNuhnjxoRlZqKvT7jAt_sbVAxhGFsAttO5kXs
+    short-id: 361d0dd59c70516f
+  client-fingerprint: chrome
+  network: tcp
+- name: 256-V2ray_confiig
+  type: vless
+  server: 79.182.70.232
+  port: 443
+  udp: true
+  uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
+  tls: true
+  servername: 5d0319t.nl7.h1clayd.click
+  reality-opts:
+    public-key: l-GzBDuNuhnjxoRlZqKvT7jAt_sbVAxhGFsAttO5kXs
+    short-id: 361d0dd59c70516f
+  client-fingerprint: chrome
+  network: tcp
+- name: 257-Napsternetvirani
+  type: vless
+  server: 51.158.206.98
+  port: 23576
+  udp: true
+  uuid: 48ff2b70-e180-582f-8866-d9a2edeed5f5
+  tls: true
+  servername: fuck.rkn
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: 1y5h2FGWKXTJ9xLPCqPo6Mw7RxoZzh6fGkEQKNxpZ3s
+    short-id: '01'
+  client-fingerprint: chrome
+  network: tcp
+- name: 258-bored_vpn
+  type: vless
+  server: 162.208.127.102
+  port: 443
+  udp: true
+  uuid: 4b0f681b-16c7-449e-a9f3-e2fda6690633
+  tls: true
+  servername: addons.mozilla.org
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: 7yQK1JaLgbVQN0SK9RsE_nlawfYE3L3NPjGqJMTZBRQ
+    short-id: f8f4b284
   client-fingerprint: chrome
   network: tcp
 - name: 259-fastkanfig
+  type: vless
+  server: 217.217.212.43
+  port: 52014
+  udp: true
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  tls: true
+  servername: cloudflare.com
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  client-fingerprint: chrome
+  network: tcp
+- name: 260-V2raySaman
+  type: vless
+  server: 82.152.192.117
+  port: 52014
+  udp: true
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  tls: true
+  servername: cloudflare.com
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  client-fingerprint: chrome
+  network: tcp
+- name: 261-fastkanfig
+  type: vless
+  server: 82.23.165.43
+  port: 52014
+  udp: true
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  tls: true
+  servername: cloudflare.com
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  client-fingerprint: chrome
+  network: tcp
+- name: 262-NexGozar 14
+  type: vless
+  server: 87.86.210.16
+  port: 52014
+  udp: true
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  tls: true
+  servername: cloudflare.com
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  client-fingerprint: chrome
+  network: tcp
+- name: 263-hex_proxy ³
+  type: vless
+  server: 144.31.173.195
+  port: 8443
+  udp: true
+  uuid: 8f3e293d-4462-46c5-b5f4-c263ca889d93
+  tls: true
+  servername: ligastavok.ru
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: kDEc42JBZxig3BrLD3V1ofs3oJZk15-ANWN-rM0JW10
+    short-id: f28145401b4f633a
+  client-fingerprint: chrome
+  network: tcp
+- name: 264-NexGozar 3
+  type: vless
+  server: 83.243.86.215
+  port: 8443
+  udp: true
+  uuid: c53ea5e9-ed8b-4990-805d-7f1d6451426c
+  tls: true
+  servername: durov.sky-vault.top
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: fSVfR9NB-6J6smrZlavi0GWd8JfDh0aXuEkKbtuFzUI
+    short-id: 3cbc3d737fb9c4af
+  client-fingerprint: chrome
+  network: tcp
+- name: 265-🚹93 v2ray_configs_pools
+  type: vless
+  server: 13.141.37.243
+  port: 443
+  udp: true
+  uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
+  tls: true
+  servername: 717252g.nl8.h1clayd.click
+  reality-opts:
+    public-key: PD8Jdlg3xB9QY--jwQjp8PFPzCS8-Oryw6-HWBcHMFU
+    short-id: d3bd772514c87d28
+  client-fingerprint: chrome
+  network: grpc
+  grpc-opts:
+    grpc-service-name: 204adda7e3da
+- name: 266-NOFILTERING2
+  type: vless
+  server: 194.15.36.61
+  port: 443
+  udp: true
+  uuid: e5827b6d-aa77-4ab8-a670-24193cfd1ec5
+  tls: true
+  servername: playza-app.com
+  reality-opts:
+    public-key: K41mxSIT1WcM8QEiZQxs7n_qOroaPucFMHamzWICKVQ
+    short-id: ''
+  client-fingerprint: chrome
+  network: tcp
+- name: 267-VPsave
+  type: vless
+  server: 5.231.240.131
+  port: 8443
+  udp: true
+  uuid: 11b8205b-0c7a-4d53-afcb-f2f06b8b9fdf
+  tls: true
+  servername: storage.yandex.ru
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: 3RUgfhmxVJRfeVCXTaS2wsCR1mkAQoMUP_2_rXktYX4
+    short-id: 9f3c71a2b8d4e5f6
+  client-fingerprint: chrome
+  network: tcp
+- name: 268-fastkanfig
+  type: vless
+  server: 85.10.147.85
+  port: 443
+  udp: true
+  uuid: 159f66ab-622a-4760-9b41-3e4b6be8736f
+  tls: true
+  servername: vk.ru
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: 0fJjHaM598JLiE4O9esOI71L2kbend4mid_FxgVEfmA
+    short-id: 7c41e6ab7c162a95
+  client-fingerprint: chrome
+  network: tcp
+- name: 269-NexGozar 5
+  type: vless
+  server: 84.75.64.78
+  port: 443
+  udp: true
+  uuid: 2fdf0aa3-2133-471b-a20e-c1abcf3fee74
+  tls: true
+  servername: 3635cct.nl20.h1clayd.shop
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: 3NaCOBUb50z09hFJyI2X3RyW-FNEiC2PDxP8BssY-2c
+    short-id: ba451acdec853fb8
+  client-fingerprint: chrome
+  network: tcp
+- name: 270-OutlineReleasedKey
+  type: vless
+  server: 158.173.199.7
+  port: 52014
+  udp: true
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  tls: true
+  servername: cloudflare.com
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  client-fingerprint: chrome
+  network: tcp
+- name: 271-vpnsal
+  type: vless
+  server: 178.92.58.52
+  port: 52014
+  udp: true
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  tls: true
+  servername: cloudflare.com
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  client-fingerprint: chrome
+  network: tcp
+- name: 272-fastkanfig
+  type: vless
+  server: 82.23.165.52
+  port: 52014
+  udp: true
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  tls: true
+  servername: cloudflare.com
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  client-fingerprint: chrome
+  network: tcp
+- name: 273-fastkanfig
+  type: vless
+  server: 50.7.169.11
+  port: 443
+  udp: true
+  uuid: 7315136a-00cf-46b9-af32-516b3e1cd1d2
+  tls: true
+  servername: liderboard.syserv.ink
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: w8kuWYOwOsMCIHUMTe260xsUUI529pbqXFTJF8kajng
+    short-id: f57383834055e1dd
+  client-fingerprint: chrome
+  network: tcp
+- name: 274-fastkanfig
   type: vless
   server: 153.52.141.251
   port: 443
@@ -3258,130 +3459,7 @@ proxies:
     short-id: 1bf9037908116e5e
   client-fingerprint: chrome
   network: tcp
-- name: 260-fastkanfig
-  type: vless
-  server: 82.41.162.189
-  port: 443
-  udp: true
-  uuid: 891f0db1-7a8c-40b5-9c47-39f540e12c64
-  tls: true
-  servername: b555a3t.de17.dunmore.icu
-  reality-opts:
-    public-key: IVZ-JmJkXnYqO7wRyaQC-fia2pP0Y9gwVbcuuEc7tnA
-    short-id: d27691e9594ce748
-  client-fingerprint: chrome
-  network: tcp
-- name: 261-V2rayNPVTConfig
-  type: vless
-  server: 66.248.205.34
-  port: 443
-  udp: true
-  uuid: 97e864de-1ea1-4b12-8196-f9c98c56d2b2
-  tls: true
-  servername: www.cloudflare.com
-  reality-opts:
-    public-key: ubwwgSSyLXMbD4Qq9EVDcekBJTa4FjqNWEaBbZ4M23o
-    short-id: bd35a069790bc427
-  client-fingerprint: chrome
-  network: tcp
-- name: 262-fastkanfig
-  type: vless
-  server: 187.55.169.119
-  port: 443
-  udp: true
-  uuid: a82ec5f3-043b-4f0b-a12e-6c81414fd0bc
-  tls: true
-  servername: gnl7847.maxleshax.icu
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: SUhJ4k2qX791MtexRs-RYx8VkNbIZQoh_2S-j1qRsgA
-    short-id: 58116b824e4487d0
-  client-fingerprint: chrome
-  network: tcp
-- name: 263-hopev2ray💕
-  type: vless
-  server: 137.74.16.237
-  port: 443
-  udp: true
-  uuid: aaec4e42-a095-44b6-a239-f16d234a0798
-  tls: true
-  servername: www.icloud.com
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: 7LSzvilTVKGMtBDuKGeMrLtlhY7tQf5YcG566dEgO0I
-    short-id: b390e0a721d242b0
-  client-fingerprint: chrome
-  network: tcp
-- name: 264-fastkanfig
-  type: vless
-  server: 82.24.145.31
-  port: 443
-  udp: true
-  uuid: adeaaf7a-bb8c-48d6-b1cc-0645a3a619b6
-  tls: true
-  servername: 64fcdag.nl28.hopnode.icu
-  reality-opts:
-    public-key: Dkot74uZTbKvQ0_NcPHgdb8pq9j_RxigEMZUxeelDFY
-    short-id: b562c58e1a4c8839
-  client-fingerprint: chrome
-  network: grpc
-  grpc-opts:
-    grpc-service-name: 320cf91358c1
-- name: 265-hopev2ray💜
-  type: vless
-  server: 51.77.217.70
-  port: 2053
-  udp: true
-  uuid: c543f005-59f7-40c1-9ae6-37505691d5be
-  tls: true
-  servername: www.google.com
-  reality-opts:
-    public-key: UKvonm_uE7TSwksQIVQuNYgYwmcidr_g4lDIE2JW_Ag
-    short-id: 4868e772d098f0af
-  client-fingerprint: chrome
-  network: tcp
-- name: 266-V2ray_confiig
-  type: vless
-  server: 164.37.224.51
-  port: 443
-  udp: true
-  uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
-  tls: true
-  servername: 5d0319t.nl7.h1clayd.click
-  reality-opts:
-    public-key: l-GzBDuNuhnjxoRlZqKvT7jAt_sbVAxhGFsAttO5kXs
-    short-id: 361d0dd59c70516f
-  client-fingerprint: chrome
-  network: tcp
-- name: 267-fastkanfig
-  type: vless
-  server: 45.82.65.88
-  port: 443
-  udp: true
-  uuid: e5ef7a47-0673-4900-9a7e-5ebe32d7c8f0
-  tls: true
-  servername: client-jfs99cgk.flyserv.xyz
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: EBISh6QAVskJ_nvet-Qio9jS2yqxe9de6GMScYlbjhI
-    short-id: 226509f017e4c36d
-  client-fingerprint: chrome
-  network: tcp
-- name: 268-Tarkahodeh 🏴
-  type: vless
-  server: 194.150.166.228
-  port: 9443
-  udp: true
-  uuid: ff6d2dda-7b90-404e-9951-34b3124bfdfa
-  tls: true
-  servername: storage.yandexcloud.net
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: M6Ck7wUfOLhQl4582CBnaXwscPEP6SCpdEkUDzoj4Fc
-    short-id: ad20d2ba
-  client-fingerprint: chrome
-  network: tcp
-- name: 269-v2ping
+- name: 275-v2ping
   type: vless
   server: 88.216.190.245
   port: 443
@@ -3395,7 +3473,7 @@ proxies:
     short-id: 3c49
   client-fingerprint: chrome
   network: tcp
-- name: 270-V2ray_confiig
+- name: 276-V2ray_confiig
   type: vless
   server: 141.0.187.6
   port: 11443
@@ -3409,135 +3487,21 @@ proxies:
     short-id: 21bb339df984afbd
   client-fingerprint: chrome
   network: tcp
-- name: 272-NexGozar 6
+- name: 277-✅ vistav2ray کانال ما ✅
   type: vless
-  server: 178.107.58.7
-  port: 443
+  server: 179.253.160.51
+  port: 8443
   udp: true
-  uuid: 507138da-7e9c-45e5-b72c-2afacab290a5
+  uuid: 5cddd303-5908-4838-b90f-edc5044ff969
   tls: true
-  servername: gb01.importmsk.org
+  servername: nl20.zelviroi.org
   flow: xtls-rprx-vision
   reality-opts:
-    public-key: tApd-0KLGjOb1mUQcYJfMkvlI1av0mhva-yHkLji1BQ
-    short-id: ''
+    public-key: ilbq6Njk7yI7eFVcESkLcZoO3XGoalnQpDXY1AjYekE
+    short-id: d81829213f791f06
   client-fingerprint: chrome
   network: tcp
-- name: 273-fastkanfig
-  type: vless
-  server: 151.242.31.124
-  port: 52014
-  udp: true
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  tls: true
-  servername: cloudflare.com
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  client-fingerprint: chrome
-  network: tcp
-- name: 274-VPsave
-  type: vless
-  server: 38.114.120.152
-  port: 52014
-  udp: true
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  tls: true
-  servername: cloudflare.com
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  client-fingerprint: chrome
-  network: tcp
-- name: 275-fastkanfig
-  type: vless
-  server: 64.204.147.205
-  port: 52014
-  udp: true
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  tls: true
-  servername: cloudflare.com
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  client-fingerprint: chrome
-  network: tcp
-- name: 276-VPsave
-  type: vless
-  server: 87.82.61.115
-  port: 52014
-  udp: true
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  tls: true
-  servername: cloudflare.com
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  client-fingerprint: chrome
-  network: tcp
-- name: 277-NexGozar 8
-  type: vless
-  server: 199.195.198.44
-  port: 443
-  udp: true
-  uuid: 89fe9fc2-c19b-5a13-ac5d-13edc7a408e8
-  tls: true
-  servername: gateway.icloud.com
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: pU6GeeLYaSzkwHX9DYSsXoCOKqxwNW516OqWC51EAFE
-    short-id: 7c5ccad252201846
-  client-fingerprint: chrome
-  network: tcp
-- name: 278-NexGozar 8
-  type: vless
-  server: 109.66.98.46
-  port: 443
-  udp: true
-  uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
-  tls: true
-  servername: 15b171g.nl7.h1clayd.click
-  reality-opts:
-    public-key: zbz--PMjcIC4Ggr3j-ibDf0fzXRTj0lM_HzjPJyMkVE
-    short-id: 50a749f0eccb628c
-  client-fingerprint: chrome
-  network: grpc
-  grpc-opts:
-    grpc-service-name: 5b79e8a94241
-- name: 279-proxy_online_net
-  type: vless
-  server: 195.206.235.240
-  port: 443
-  udp: true
-  uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
-  tls: true
-  servername: 15b171g.nl7.h1clayd.click
-  reality-opts:
-    public-key: zbz--PMjcIC4Ggr3j-ibDf0fzXRTj0lM_HzjPJyMkVE
-    short-id: 50a749f0eccb628c
-  client-fingerprint: chrome
-  network: grpc
-  grpc-opts:
-    grpc-service-name: 5b79e8a94241
-- name: 280-fastkanfig
-  type: vless
-  server: 153.52.141.253
-  port: 443
-  udp: true
-  uuid: eb2c21bf-ac84-442e-8869-c0f208ef9a4c
-  tls: true
-  servername: twitch.tv
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: kB6YhYZbonyvtLdx3jwkzyNH9JrYhvCsdj8gcVVDHU4
-    short-id: 1bf9037908116e5e
-  client-fingerprint: chrome
-  network: tcp
-- name: 281-proxy_online_net
+- name: 278-proxy_online_net
   type: vless
   server: 149.7.16.145
   port: 52014
@@ -3551,34 +3515,76 @@ proxies:
     short-id: d4b7e8c1a9f2b3e5
   client-fingerprint: chrome
   network: tcp
-- name: 282-NexGozar 8
+- name: 279-leviconfigs🪐-15
   type: vless
-  server: 158.173.198.16
-  port: 52014
+  server: 104.16.80.73
+  port: 443
   udp: true
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  uuid: 03707fb7-0990-440f-88f6-b0e0f7242a38
   tls: true
-  servername: cloudflare.com
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  client-fingerprint: chrome
-  network: tcp
-- name: 283-proxy_online_net
+  servername: de-new.ariyuz.org
+  skip-cert-verify: true
+  network: ws
+  ws-opts:
+    path: /?TELEGRAM-leviconfigs?ed=512
+    headers:
+      Host: 104.16.80.73
+- name: 280-prrofile_purple ViP ⚡
   type: vless
-  server: 172.99.190.56
-  port: 52014
+  server: 188.114.98.0
+  port: 443
   udp: true
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  uuid: 495c7195-85b8-498a-bf20-2ea9ce9175b5
   tls: true
-  servername: cloudflare.com
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  client-fingerprint: chrome
-  network: tcp
+  servername: snip.edgeoneai.cc.cd
+  skip-cert-verify: true
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: snip.edgeoneai.cc.cd
+- name: 281-hopev2ray💕
+  type: vless
+  server: 104.21.53.134
+  port: 443
+  udp: true
+  uuid: 7893b302-3882-4c38-9ab6-6313f1575d1a
+  tls: true
+  servername: cf.udpid.org
+  skip-cert-verify: true
+  network: ws
+  ws-opts:
+    path: /@zyzzzoao
+    headers:
+      Host: cf.udpid.org
+- name: 282-CUSTOMVPNSERVER
+  type: vless
+  server: 104.18.4.130
+  port: 8443
+  udp: true
+  uuid: 83f03646-fb28-44cc-9d2c-8853f6c09285
+  tls: true
+  servername: r4fnviw9jl4i4rx.zjde5.de5.net
+  skip-cert-verify: true
+  network: ws
+  ws-opts:
+    path: /XIXVPN?ed
+    headers:
+      Host: r4fnviw9jl4i4rx.zjde5.de5.net
+- name: 283-v2ray313 کانالمون 🍓
+  type: vless
+  server: 172.67.118.45
+  port: 2083
+  udp: true
+  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
+  tls: true
+  servername: site.check-looks.space
+  skip-cert-verify: true
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: 172.67.118.45
 - name: 284-🩵+ Azarakhsh_Proxy+🩷
   type: trojan
   server: 104.16.159.6
@@ -3592,72 +3598,7 @@ proxies:
     path: /6b777a91
     headers:
       Host: bangladeshipatri.com
-- name: 285-🔰 prrofile_purple (تلگرام)
-  type: trojan
-  server: 146.75.57.120
-  port: 443
-  udp: true
-  password: MiTiVPN
-  sni: firefox.com
-  skip-cert-verify: true
-  network: ws
-  ws-opts:
-    path: /
-    headers:
-      Host: mitivpn--mitivpn.ac.ir
-- name: 286-🩵+ Azarakhsh_Proxy+🩷
-  type: trojan
-  server: 190.93.244.202
-  port: 443
-  udp: true
-  password: bpb-trojan
-  sni: fcspring.ggff.net
-  skip-cert-verify: true
-  network: ws
-  ws-opts:
-    path: /tr?ed
-    headers:
-      Host: fcspring.ggff.net
-- name: 287-prrofile_purple 𝗙𝗮𝗦𝗧 💚
-  type: trojan
-  server: 188.114.97.6
-  port: 443
-  udp: true
-  password: humanity
-  sni: www.calmlunch.com
-  skip-cert-verify: true
-  network: ws
-  ws-opts:
-    path: //assignment
-    headers:
-      Host: www.calmlunch.com
-- name: 288-TEL Father_vpn
-  type: trojan
-  server: 198.62.62.23
-  port: 443
-  udp: true
-  password: humanity
-  sni: www.calmlunch.com
-  skip-cert-verify: true
-  network: ws
-  ws-opts:
-    path: /assignment
-    headers:
-      Host: www.calmlunch.com
-- name: 289-TEL Father_vpn
-  type: trojan
-  server: 27.50.48.49
-  port: 443
-  udp: true
-  password: mitivpn
-  sni: gamingdll.ir
-  skip-cert-verify: true
-  network: ws
-  ws-opts:
-    path: /index.html/ed=mitivpn
-    headers:
-      Host: gamingdll.ir
-- name: 290-⚜️ ➠ EXPRESSVPN_420
+- name: 285-⚜️ ➠ EXPRESSVPN_420
   type: trojan
   server: 104.25.95.49
   port: 443
@@ -3670,46 +3611,7 @@ proxies:
     path: /?Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET
     headers:
       Host: ltf8.jueson.de5.net
-- name: 291-V2rayLs Telegram ✅️
-  type: trojan
-  server: 199.232.78.160
-  port: 443
-  udp: true
-  password: MITIVpN
-  sni: ssl.fastly.com
-  skip-cert-verify: true
-  network: ws
-  ws-opts:
-    path: /
-    headers:
-      Host: mitivpn---ss--s---mitivpn-44e.global.ssl.fastly.net
-- name: 292-🔰 prrofile_purple (تلگرام)
-  type: trojan
-  server: 167.82.64.120
-  port: 443
-  udp: true
-  password: MiTiVPN
-  sni: firefox.com
-  skip-cert-verify: true
-  network: ws
-  ws-opts:
-    path: /
-    headers:
-      Host: mitivpn--mitivpn.ac.ir
-- name: 293-⚡️ Nap_v2ray 🇮🇶
-  type: trojan
-  server: 199.232.78.254
-  port: 443
-  udp: true
-  password: MiTiVPN
-  sni: cdn.akamai.steamstatic.com
-  skip-cert-verify: true
-  network: ws
-  ws-opts:
-    path: /---@MiTiVPN---@MiTiVPN
-    headers:
-      Host: Abu.ac.ir
-- name: 295-TEL Father_vpn
+- name: 286-TEL Father_vpn
   type: trojan
   server: 104.17.108.189
   port: 443
@@ -3722,7 +3624,20 @@ proxies:
     path: /ca-cl
     headers:
       Host: go.appsflyer.com.r3xxe.eu.cc
-- name: 296-TEL Father_vpn
+- name: 287-🩵+ Azarakhsh_Proxy+🩷
+  type: trojan
+  server: 190.93.244.202
+  port: 443
+  udp: true
+  password: bpb-trojan
+  sni: fcspring.ggff.net
+  skip-cert-verify: true
+  network: ws
+  ws-opts:
+    path: /tr?ed
+    headers:
+      Host: fcspring.ggff.net
+- name: 288-TEL Father_vpn
   type: trojan
   server: 89.116.46.68
   port: 443
@@ -3735,46 +3650,73 @@ proxies:
     path: /my-wbv
     headers:
       Host: zaintest.vuclip.com.cyylr.eu.cc
-- name: 297-prrofile_purple 𝗙𝗮𝗦𝗧 💚
+- name: 289-pass_net 3
   type: trojan
-  server: 104.18.35.86
+  server: 104.18.43.174
   port: 443
   udp: true
-  password: humanity
-  sni: www.volumerOot.coM.
+  password: xhl549341
+  sni: tro.baiyi.cloudns.org
   skip-cert-verify: true
   network: ws
   ws-opts:
-    path: /assignment
+    path: /
     headers:
-      Host: www.volumerOot.coM.
-- name: 298-Telegram v2rayng3
+      Host: 104.18.43.174
+- name: 290-TEL Father_vpn
   type: trojan
-  server: 104.18.9.83
+  server: 27.50.48.49
   port: 443
   udp: true
-  password: humanity
-  sni: 104.18.9.83
+  password: mitivpn
+  sni: gamingdll.ir
   skip-cert-verify: true
   network: ws
   ws-opts:
-    path: /assignment
+    path: /index.html/ed=mitivpn
     headers:
-      Host: www.calmlunch.com
-- name: 299-prrofile_purple 𝗙𝗮𝗦𝗧 💚
+      Host: gamingdll.ir
+- name: 291-✔︎𝐜𝐡𝐚𝐧𝐧𝐞𝐥➪ ConfigV2rayForFree
   type: trojan
-  server: 141.193.213.172
+  server: 104.18.154.96
+  port: 2083
+  udp: true
+  password: nzrc4ma4087c1ukr
+  sni: dl2.rahetejarat.com
+  skip-cert-verify: true
+  network: httpupgrade
+- name: 292-✔︎𝐜𝐡𝐚𝐧𝐧𝐞𝐥➪ ConfigV2rayForFree
+  type: trojan
+  server: 188.114.96.4
+  port: 2083
+  udp: true
+  password: nzrc4ma4087c1ukr
+  sni: dl2.rahetejarat.com
+  skip-cert-verify: true
+  network: httpupgrade
+- name: 293-✔︎𝐜𝐡𝐚𝐧𝐧𝐞𝐥➪ ConfigV2rayForFree
+  type: trojan
+  server: 188.114.96.5
+  port: 2083
+  udp: true
+  password: nzrc4ma4087c1ukr
+  sni: dl2.rahetejarat.com
+  skip-cert-verify: true
+  network: httpupgrade
+- name: 294-🔰 prrofile_purple (تلگرام)
+  type: trojan
+  server: 146.75.57.120
   port: 443
   udp: true
-  password: humanity
-  sni: www.calmlunch.com
+  password: MiTiVPN
+  sni: firefox.com
   skip-cert-verify: true
   network: ws
   ws-opts:
-    path: /assignment
+    path: /
     headers:
-      Host: www.calmlunch.com
-- name: 300-VPsave
+      Host: mitivpn--mitivpn.ac.ir
+- name: 295-VPsave
   type: trojan
   server: 185.18.250.252
   port: 443
@@ -3787,19 +3729,80 @@ proxies:
     path: /assignment
     headers:
       Host: www.calmlunch.com
-- name: 301-Tarkshodeh 🇺🇲
+- name: 296-prrofile_purple 𝗙𝗮𝗦𝗧 💚
   type: trojan
-  server: 188.42.145.180
+  server: 188.114.97.6
   port: 443
   udp: true
   password: humanity
-  sni: www.volumeroot.com
+  sni: www.calmlunch.com
+  skip-cert-verify: true
+  network: ws
+  ws-opts:
+    path: //assignment
+    headers:
+      Host: www.calmlunch.com
+- name: 297-Tarkshodeh 🇧🇿
+  type: trojan
+  server: 199.232.78.101
+  port: 443
+  udp: true
+  password: mitivpn
+  sni: ssl.fastly.com
+  skip-cert-verify: true
+  network: ws
+  ws-opts:
+    path: /---@Tarkshodeh---@Tarkshodeh/---@Tarkshodeh---@Tarkshodeh/---@Tarkshodeh---@Tarkshodeh/D-e2@Tarkshodeh---@Tarkshodeh/---@Tarkshodeh---@Tarkshodeh/---@Tarkshodeh---@Tarkshodeh
+    headers:
+      Host: mitivpn---ss--s---mitivpn-11e.global.ssl.fastly.net
+- name: 298-✔︎𝐜𝐡𝐚𝐧𝐧𝐞𝐥➪ ConfigV2rayForFree
+  type: trojan
+  server: 188.114.96.1
+  port: 2083
+  udp: true
+  password: nzrc4ma4087c1ukr
+  sni: dl2.rahetejarat.com
+  skip-cert-verify: true
+  network: httpupgrade
+- name: 299-prrofile_purple 𝗙𝗮𝗦𝗧 💚
+  type: trojan
+  server: 104.18.35.86
+  port: 443
+  udp: true
+  password: humanity
+  sni: www.volumerOot.coM.
   skip-cert-verify: true
   network: ws
   ws-opts:
     path: /assignment
     headers:
-      Host: www.volumeroot.com
+      Host: www.volumerOot.coM.
+- name: 300-Telegram v2rayng3
+  type: trojan
+  server: 104.18.9.83
+  port: 443
+  udp: true
+  password: humanity
+  sni: 104.18.9.83
+  skip-cert-verify: true
+  network: ws
+  ws-opts:
+    path: /assignment
+    headers:
+      Host: www.calmlunch.com
+- name: 301-TEL Father_vpn
+  type: trojan
+  server: 198.62.62.23
+  port: 443
+  udp: true
+  password: humanity
+  sni: www.calmlunch.com
+  skip-cert-verify: true
+  network: ws
+  ws-opts:
+    path: /assignment
+    headers:
+      Host: www.calmlunch.com
 - name: 302-✔︎𝐜𝐡𝐚𝐧𝐧𝐞𝐥➪ ConfigV2rayForFree
   type: trojan
   server: 45.128.76.242
@@ -3813,33 +3816,7 @@ proxies:
     path: /assignment
     headers:
       Host: www.trusteeforward.com
-- name: 303-🔰 prrofile_purple (تلگرام)
-  type: trojan
-  server: 146.75.59.186
-  port: 443
-  udp: true
-  password: lDU6Jpl4nSXA-x4sWmb1LQ
-  sni: cdn.akamai.steamstatic.com
-  skip-cert-verify: true
-  network: ws
-  ws-opts:
-    path: /TELEGRAM-@NUFiLTER-TELEGRAM-@NUFiLTER-TELEGRAM-@NUFiLTER-TELEGRAM-@NUFiLTER-TELEGRAM-@NUFiLTER-TELEGRAM-@NUFiLTER-TELEGRAM-@NUFiLTER-TELEGRAM-@NUFiLTER
-    headers:
-      Host: copy_az_channel_NUFiLTER_6i.global.ssl.fastly.net.
-- name: 305-leviconfigs🪐-6
-  type: trojan
-  server: 140.248.185.253
-  port: 443
-  udp: true
-  password: MiTiVPN
-  sni: ssl.fastly.com
-  skip-cert-verify: true
-  network: ws
-  ws-opts:
-    path: /---@MiTiVPN---@MiTiVPN/---@MiTiVPN---@MiTiVPN/---@MiTiVPN---@MiTiVPN/s-w@MiTiVPN---@MiTiVPN/---@MiTiVPN---@MiTiVPN/---@MiTiVPN---@MiTiVPN
-    headers:
-      Host: 4-mitivpn--mitivpn------mitivpn.global.ssl.fastly.net
-- name: 306-Tarkshodeh 🇺🇲
+- name: 303-Tarkshodeh 🇺🇲
   type: trojan
   server: 8.47.69.0
   port: 443
@@ -3852,29 +3829,33 @@ proxies:
     path: /assignment
     headers:
       Host: www.pleadcourt.org
-- name: 308-pass_net 3
+- name: 305-🔰 prrofile_purple (تلگرام)
   type: trojan
-  server: 104.18.43.174
+  server: 167.82.64.120
   port: 443
   udp: true
-  password: xhl549341
-  sni: tro.baiyi.cloudns.org
+  password: MiTiVPN
+  sni: firefox.com
   skip-cert-verify: true
   network: ws
   ws-opts:
     path: /
     headers:
-      Host: 104.18.43.174
-- name: 309-✔︎𝐜𝐡𝐚𝐧𝐧𝐞𝐥➪ ConfigV2rayForFree
+      Host: mitivpn--mitivpn.ac.ir
+- name: 306-⚡️ Nap_v2ray 🇮🇶
   type: trojan
-  server: 104.18.154.96
-  port: 2083
+  server: 199.232.78.254
+  port: 443
   udp: true
-  password: nzrc4ma4087c1ukr
-  sni: dl2.rahetejarat.com
+  password: MiTiVPN
+  sni: cdn.akamai.steamstatic.com
   skip-cert-verify: true
-  network: httpupgrade
-- name: 310-Tarkshodeh 🇧🇿
+  network: ws
+  ws-opts:
+    path: /---@MiTiVPN---@MiTiVPN
+    headers:
+      Host: Abu.ac.ir
+- name: 308-Tarkshodeh 🇧🇿
   type: trojan
   server: 167.82.76.7
   port: 443
@@ -3887,20 +3868,7 @@ proxies:
     path: /---@Tarkshodeh---@Tarkshodeh/---@Tarkshodeh---@Tarkshodeh/---@Tarkshodeh---@Tarkshodeh/D-e2@Tarkshodeh---@Tarkshodeh/---@Tarkshodeh---@Tarkshodeh/---@Tarkshodeh---@Tarkshodeh
     headers:
       Host: mitivpn---ss--s---mitivpn-33e.global.ssl.fastly.net
-- name: 311-Tarkshodeh 🇧🇿
-  type: trojan
-  server: 199.232.78.101
-  port: 443
-  udp: true
-  password: mitivpn
-  sni: ssl.fastly.com
-  skip-cert-verify: true
-  network: ws
-  ws-opts:
-    path: /---@Tarkshodeh---@Tarkshodeh/---@Tarkshodeh---@Tarkshodeh/---@Tarkshodeh---@Tarkshodeh/D-e2@Tarkshodeh---@Tarkshodeh/---@Tarkshodeh---@Tarkshodeh/---@Tarkshodeh---@Tarkshodeh
-    headers:
-      Host: mitivpn---ss--s---mitivpn-11e.global.ssl.fastly.net
-- name: 312-Tarkshodeh 🇧🇿
+- name: 309-Tarkshodeh 🇧🇿
   type: trojan
   server: 199.232.78.160
   port: 443
@@ -3913,33 +3881,71 @@ proxies:
     path: /---@Tarkshodeh---@Tarkshodeh/---@Tarkshodeh---@Tarkshodeh/---@Tarkshodeh---@Tarkshodeh/D-e2@Tarkshodeh---@Tarkshodeh/---@Tarkshodeh---@Tarkshodeh/---@Tarkshodeh---@Tarkshodeh
     headers:
       Host: mitivpn---ss--s---mitivpn-44e.global.ssl.fastly.net
-- name: 313-✔︎𝐜𝐡𝐚𝐧𝐧𝐞𝐥➪ ConfigV2rayForFree
+- name: 311-V2rayLs Telegram ✅️
   type: trojan
-  server: 188.114.96.1
-  port: 2083
+  server: 199.232.78.160
+  port: 443
   udp: true
-  password: nzrc4ma4087c1ukr
-  sni: dl2.rahetejarat.com
+  password: MITIVpN
+  sni: ssl.fastly.com
   skip-cert-verify: true
-  network: httpupgrade
-- name: 314-✔︎𝐜𝐡𝐚𝐧𝐧𝐞𝐥➪ ConfigV2rayForFree
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: mitivpn---ss--s---mitivpn-44e.global.ssl.fastly.net
+- name: 312-leviconfigs🪐-6
   type: trojan
-  server: 188.114.96.4
-  port: 2083
+  server: 140.248.185.253
+  port: 443
   udp: true
-  password: nzrc4ma4087c1ukr
-  sni: dl2.rahetejarat.com
+  password: MiTiVPN
+  sni: ssl.fastly.com
   skip-cert-verify: true
-  network: httpupgrade
-- name: 315-✔︎𝐜𝐡𝐚𝐧𝐧𝐞𝐥➪ ConfigV2rayForFree
+  network: ws
+  ws-opts:
+    path: /---@MiTiVPN---@MiTiVPN/---@MiTiVPN---@MiTiVPN/---@MiTiVPN---@MiTiVPN/s-w@MiTiVPN---@MiTiVPN/---@MiTiVPN---@MiTiVPN/---@MiTiVPN---@MiTiVPN
+    headers:
+      Host: 4-mitivpn--mitivpn------mitivpn.global.ssl.fastly.net
+- name: 313-🔰 prrofile_purple (تلگرام)
   type: trojan
-  server: 188.114.96.5
-  port: 2083
+  server: 146.75.59.186
+  port: 443
   udp: true
-  password: nzrc4ma4087c1ukr
-  sni: dl2.rahetejarat.com
+  password: lDU6Jpl4nSXA-x4sWmb1LQ
+  sni: cdn.akamai.steamstatic.com
   skip-cert-verify: true
-  network: httpupgrade
+  network: ws
+  ws-opts:
+    path: /TELEGRAM-@NUFiLTER-TELEGRAM-@NUFiLTER-TELEGRAM-@NUFiLTER-TELEGRAM-@NUFiLTER-TELEGRAM-@NUFiLTER-TELEGRAM-@NUFiLTER-TELEGRAM-@NUFiLTER-TELEGRAM-@NUFiLTER
+    headers:
+      Host: copy_az_channel_NUFiLTER_6i.global.ssl.fastly.net.
+- name: 314-cnetvpn
+  type: trojan
+  server: 151.101.36.244
+  port: 443
+  udp: true
+  password: mitivpn
+  sni: ns2.firefox.com
+  skip-cert-verify: true
+  network: ws
+  ws-opts:
+    path: /---@MiTiVPN---@MiTiVPN/---@MiTiVPN---@MiTiVPN/---@MiTiVPN---@MiTiVPN/NLSus---@MiTiVPN---@MiTiVPN/---@MiTiVPN---@MiTiVPN/---@MiTiVPN---@MiTiVPN
+    headers:
+      Host: mitivpn-mitivpn.ac.ir
+- name: 315-Tarkshodeh 🇺🇲
+  type: trojan
+  server: 188.42.145.180
+  port: 443
+  udp: true
+  password: humanity
+  sni: www.volumeroot.com
+  skip-cert-verify: true
+  network: ws
+  ws-opts:
+    path: /assignment
+    headers:
+      Host: www.volumeroot.com
 - name: 316-TEL Father_vpn
   type: trojan
   server: 104.16.72.70
@@ -3953,19 +3959,19 @@ proxies:
     path: /index.php/ed=mitivpn
     headers:
       Host: gamingdll.ir
-- name: 317-cnetvpn
+- name: 317-prrofile_purple 𝗙𝗮𝗦𝗧 💚
   type: trojan
-  server: 151.101.36.244
+  server: 141.193.213.172
   port: 443
   udp: true
-  password: mitivpn
-  sni: ns2.firefox.com
+  password: humanity
+  sni: www.calmlunch.com
   skip-cert-verify: true
   network: ws
   ws-opts:
-    path: /---@MiTiVPN---@MiTiVPN/---@MiTiVPN---@MiTiVPN/---@MiTiVPN---@MiTiVPN/NLSus---@MiTiVPN---@MiTiVPN/---@MiTiVPN---@MiTiVPN/---@MiTiVPN---@MiTiVPN
+    path: /assignment
     headers:
-      Host: mitivpn-mitivpn.ac.ir
+      Host: www.calmlunch.com
 - name: 318-pass_net 1
   type: trojan
   server: 107.174.218.92
@@ -4010,7 +4016,16 @@ proxies:
     path: /TELEGRAM-@NUFiLTER-TELEGRAM-@NUFiLTER-TELEGRAM-@NUFiLTER-TELEGRAM-@NUFiLTER-TELEGRAM-@NUFiLTER-TELEGRAM-@NUFiLTER-TELEGRAM-@NUFiLTER-TELEGRAM-@NUFiLTER
     headers:
       Host: looaboi4jji.global.ssl.fastly.net.
-- name: 322-NexGozar 9
+- name: 322-⚡07 ⚡Telegram t.me ex_proxies
+  type: trojan
+  server: 154.23.160.126
+  port: 8444
+  udp: true
+  password: 7791bb300c8e7840b29e95b062148425
+  sni: 154.23.160.126
+  skip-cert-verify: true
+  network: tcp
+- name: 323-NexGozar 9
   type: trojan
   server: proxy.csctvawtfagent.com
   port: 443
@@ -4023,51 +4038,16 @@ proxies:
     path: /trojan-cf
     headers:
       Host: proxy.csctvawtfagent.com
-- name: 323-⚡07 ⚡Telegram t.me ex_proxies
+- name: 324-AZARBAYJB1
   type: trojan
-  server: 154.23.160.126
-  port: 8444
+  server: sclass-b1.catcat321.com
+  port: 20051
   udp: true
-  password: 7791bb300c8e7840b29e95b062148425
-  sni: 154.23.160.126
+  password: d7563108-615c-4338-a7bd-77f359869a4a
+  sni: hk.catxstar.com
   skip-cert-verify: true
   network: tcp
-- name: 324-prrofile_purple 𝗙𝗮𝗦𝗧 💚
-  type: trojan
-  server: www.speedtest.net
-  port: 443
-  udp: true
-  password: humanity
-  sni: www.calmlunch.com
-  skip-cert-verify: true
-  network: ws
-  ws-opts:
-    path: /assignment
-    headers:
-      Host: www.calmlunch.com
 - name: 325-Tarkshodeh 🇧🇿
-  type: trojan
-  server: 151.101.56.7
-  port: 443
-  udp: true
-  password: mitivpn
-  sni: ssl.fastly.com
-  skip-cert-verify: true
-  network: ws
-  ws-opts:
-    path: /---@Tarkshodeh---@Tarkshodeh/---@Tarkshodeh---@Tarkshodeh/---@Tarkshodeh---@Tarkshodeh/D-e2@Tarkshodeh---@Tarkshodeh/---@Tarkshodeh---@Tarkshodeh/---@Tarkshodeh---@Tarkshodeh
-    headers:
-      Host: mitivpn---ss--s---mitivpn-22e.global.ssl.fastly.net
-- name: 326-AZARBAYJB1🧐 6
-  type: trojan
-  server: 193.108.119.15
-  port: 443
-  udp: true
-  password: 0ab6c98dae3b48e8b9c4a776b6c9c19a
-  sni: courses.iloverussia2026.com
-  skip-cert-verify: true
-  network: tcp
-- name: 327-Tarkshodeh 🇧🇿
   type: trojan
   server: 151.101.56.56
   port: 443
@@ -4080,24 +4060,54 @@ proxies:
     path: /---@Tarkshodeh---@Tarkshodeh/---@Tarkshodeh---@Tarkshodeh/---@Tarkshodeh---@Tarkshodeh/D-e2@Tarkshodeh---@Tarkshodeh/---@Tarkshodeh---@Tarkshodeh/---@Tarkshodeh---@Tarkshodeh
     headers:
       Host: mitivpn---ss--s---mitivpn-66e.global.ssl.fastly.net
-- name: 328-fastkanfig
+- name: 326-Tarkshodeh 🇧🇿
   type: trojan
-  server: 217.217.222.230
-  port: 20003
+  server: 151.101.56.7
+  port: 443
   udp: true
-  password: ca71cf46-cebd-42f1-8c1f-42f60dac6246
+  password: mitivpn
+  sni: ssl.fastly.com
+  skip-cert-verify: true
+  network: ws
+  ws-opts:
+    path: /---@Tarkshodeh---@Tarkshodeh/---@Tarkshodeh---@Tarkshodeh/---@Tarkshodeh---@Tarkshodeh/D-e2@Tarkshodeh---@Tarkshodeh/---@Tarkshodeh---@Tarkshodeh/---@Tarkshodeh---@Tarkshodeh
+    headers:
+      Host: mitivpn---ss--s---mitivpn-22e.global.ssl.fastly.net
+- name: 327-VPsave
+  type: trojan
+  server: sclass-b1.catcat321.com
+  port: 20027
+  udp: true
+  password: d7563108-615c-4338-a7bd-77f359869a4a
   sni: hk.catxstar.com
   skip-cert-verify: true
   network: tcp
-- name: 329-appsooner کانال تلگرام 🕊️
+- name: 328-prrofile_purple 𝗙𝗮𝗦𝗧 💚
   type: trojan
-  server: 46.203.233.127
-  port: 8446
+  server: www.speedtest.net
+  port: 443
   udp: true
-  password: Ixtv9_2nDz2YYxxiM3Q7Xncf1OZRHSDF
-  sni: filesf1c9.static.tv-av.fun
+  password: humanity
+  sni: www.calmlunch.com
   skip-cert-verify: true
-  network: tcp
+  network: ws
+  ws-opts:
+    path: /assignment
+    headers:
+      Host: www.calmlunch.com
+- name: 329-prrofile_purple 𝗙𝗮𝗦𝗧 💚
+  type: trojan
+  server: 151.101.56.255
+  port: 443
+  udp: true
+  password: MiTiVPN
+  sni: ssl.fastly.com
+  skip-cert-verify: true
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: mitivpn---nl--s---mitivpn-2.global.ssl.fastly.net
 - name: 330-pass_net 3
   type: trojan
   server: 78.17.171.140
@@ -4111,35 +4121,31 @@ proxies:
     path: /2fc2ec03a65d451dffa4592d68c43a29?
     headers:
       Host: ra-p1.victorycloud.ru
-- name: 331-prrofile_purple 𝗙𝗮𝗦𝗧 💚
+- name: 331-AZARBAYJB1🧐 6
   type: trojan
-  server: 151.101.56.255
-  port: 443
-  udp: true
-  password: MiTiVPN
-  sni: ssl.fastly.com
-  skip-cert-verify: true
-  network: ws
-  ws-opts:
-    path: /
-    headers:
-      Host: mitivpn---nl--s---mitivpn-2.global.ssl.fastly.net
-- name: 332-pass_net 4
-  type: trojan
-  server: 45.135.228.80
-  port: 443
-  udp: true
-  password: UX82473651
-  sni: faithful-lemming.otter826.click
-  skip-cert-verify: true
-  network: tcp
-- name: 333-Tel- AZARBAYJAB1🍶 10
-  type: trojan
-  server: 149.28.130.108
+  server: 193.108.119.15
   port: 443
   udp: true
   password: 0ab6c98dae3b48e8b9c4a776b6c9c19a
-  sni: searchcreativejobsandshowcaseyourartistictalents.com
+  sni: courses.iloverussia2026.com
+  skip-cert-verify: true
+  network: tcp
+- name: 332-fastkanfig
+  type: trojan
+  server: 217.217.222.230
+  port: 20003
+  udp: true
+  password: ca71cf46-cebd-42f1-8c1f-42f60dac6246
+  sni: hk.catxstar.com
+  skip-cert-verify: true
+  network: tcp
+- name: 333-appsooner کانال تلگرام 🕊️
+  type: trojan
+  server: 46.203.233.127
+  port: 8446
+  udp: true
+  password: Ixtv9_2nDz2YYxxiM3Q7Xncf1OZRHSDF
+  sni: filesf1c9.static.tv-av.fun
   skip-cert-verify: true
   network: tcp
 - name: 334-pass_net 4
@@ -4160,25 +4166,7 @@ proxies:
   sni: 193.124.46.65
   skip-cert-verify: true
   network: tcp
-- name: 336-AZARBAYJB1
-  type: trojan
-  server: sclass-b1.catcat321.com
-  port: 20051
-  udp: true
-  password: d7563108-615c-4338-a7bd-77f359869a4a
-  sni: hk.catxstar.com
-  skip-cert-verify: true
-  network: tcp
-- name: 337-VPsave
-  type: trojan
-  server: sclass-b1.catcat321.com
-  port: 20027
-  udp: true
-  password: d7563108-615c-4338-a7bd-77f359869a4a
-  sni: hk.catxstar.com
-  skip-cert-verify: true
-  network: tcp
-- name: 338-Tel- ProxyMtAlpha🧊 5
+- name: 336-Tel- ProxyMtAlpha🧊 5
   type: trojan
   server: lm10.ehsanazizi-speed-server.com
   port: 2127
@@ -4187,13 +4175,31 @@ proxies:
   sni: lm10.ehsanazizi-speed-server.com
   skip-cert-verify: true
   network: tcp
-- name: 339-fastkanfig
+- name: 337-fastkanfig
   type: trojan
   server: sclass-c2.catcat321.com
   port: 20003
   udp: true
   password: ca71cf46-cebd-42f1-8c1f-42f60dac6246
   sni: hk.catxstar.com
+  skip-cert-verify: true
+  network: tcp
+- name: 338-Tel- AZARBAYJAB1🍶 10
+  type: trojan
+  server: 149.28.130.108
+  port: 443
+  udp: true
+  password: 0ab6c98dae3b48e8b9c4a776b6c9c19a
+  sni: searchcreativejobsandshowcaseyourartistictalents.com
+  skip-cert-verify: true
+  network: tcp
+- name: 339-pass_net 4
+  type: trojan
+  server: 45.135.228.80
+  port: 443
+  udp: true
+  password: UX82473651
+  sni: faithful-lemming.otter826.click
   skip-cert-verify: true
   network: tcp
 - name: 340-🔰 prrofile_purple (تلگرام)
@@ -4209,7 +4215,7 @@ proxies:
     path: /
     headers:
       Host: mitivpn--mitivpn.ac.ir
-- name: 341-CUSTOMVPNSERVER
+- name: 343-CUSTOMVPNSERVER
   type: trojan
   server: www.multiplydose.com
   port: 443
@@ -4222,7 +4228,7 @@ proxies:
     path: /assignment
     headers:
       Host: www.multiplydose.com
-- name: 347-🩵+ Azarakhsh_Proxy+🩷
+- name: 346-🩵+ Azarakhsh_Proxy+🩷
   type: trojan
   server: zula.ir
   port: 443
@@ -4260,6 +4266,7 @@ proxy-groups:
   - 荷兰 NL
   - 法国 FR
   - 加拿大 CA
+  - 澳洲 AU
   - 俄罗斯 RU
   - 土耳其 TR
   - 印度 IN
@@ -4277,7 +4284,6 @@ proxy-groups:
   - 以色列 IL
   - 伊朗 IR
   - 哈萨克 KZ
-  - 立陶宛 LT
   - 拉脱维亚 LV
   - 马来西亚 MY
   - 尼日利亚 NG
@@ -4304,6 +4310,7 @@ proxy-groups:
   - 荷兰 NL
   - 法国 FR
   - 加拿大 CA
+  - 澳洲 AU
   - 俄罗斯 RU
   - 土耳其 TR
   - 印度 IN
@@ -4321,7 +4328,6 @@ proxy-groups:
   - 以色列 IL
   - 伊朗 IR
   - 哈萨克 KZ
-  - 立陶宛 LT
   - 拉脱维亚 LV
   - 马来西亚 MY
   - 尼日利亚 NG
@@ -4337,8 +4343,8 @@ proxy-groups:
   tolerance: 50
   proxies:
   - 001-🇭🇰 t.me v2ray_configs_pools
-  - 002-香港2 ripaojiedian
-  - 003-香港 ripaojiedian
+  - 002-🇭🇰 香港 ripaojiedian
+  - 003-香港2 ripaojiedian
   - 004-香港 ripaojiedian
 - name: 台湾 TW
   type: url-test
@@ -4346,522 +4352,521 @@ proxy-groups:
   interval: 300
   tolerance: 50
   proxies:
-  - 005-台湾2 ripaojiedian
-  - 006-台湾 ripaojiedian
-  - 007-台湾1 ripaojiedian
+  - 005-台湾 ripaojiedian
+  - 006-台湾1 ripaojiedian
 - name: 日本 JP
   type: url-test
   url: https://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
   proxies:
-  - 008-214195 - 🇯🇵 Japan freenettir
-  - 009-日本5 ripaojiedian
-  - 010-日本 ripaojiedian
-  - 011-日本3 ripaojiedian
-  - 012-日本1 ripaojiedian
-  - 013-日本2 ripaojiedian
+  - 007-日本4 ripaojiedian
+  - 008-日本3 ripaojiedian
+  - 009-日本 ripaojiedian
+  - 010-日本2 ripaojiedian
+  - 011-日本1 ripaojiedian
 - name: 新加坡 SG
   type: url-test
   url: https://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
   proxies:
-  - 014-🇸🇬 www.v2nodes.com vless-SG-4...
-  - 015-🇸🇬 www.v2nodes.com vless-SG-1... 4
-  - 016-🇸🇬 www.v2nodes.com vless-SG-1... 1
+  - 012-🇸🇬 www.v2nodes.com vless-SG-4...
+  - 013-🇸🇬 www.v2nodes.com vless-SG-1... 4
+  - 014-🇸🇬 www.v2nodes.com vless-SG-1... 1
+  - 015-🇸🇬 www.v2nodes.com vless-SG-3...
+  - 016-🇸🇬 Join+Telegram Farah_VPN 🇸🇬
   - 017-🇸🇬 Join+Telegram Farah_VPN 🇸🇬
-  - 018-🇸🇬 www.v2nodes.com vless-SG-3...
-  - 019-🇸🇬 Join+Telegram Farah_VPN 🇸🇬
-  - 020-🇸🇬04 ⚡Telegram t.me ex_proxies
+  - 018-🇸🇬04 ⚡Telegram t.me ex_proxies
 - name: 美国 US
   type: url-test
   url: https://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
   proxies:
-  - 021-GozargahAzad 🇺🇸
-  - 022-214183 - 🇺🇸 United States freenettir
-  - 023-US 🇺🇸 jojo_config 500A7A
-  - 024-GozargahAzad 🇺🇸
-  - 025-🇺🇸251203 ⚡️Telegram t.me SOSkeyNET
-  - 026-🇺🇸 t.me v2ray_configs_pools
-  - 027-US 🇺🇸 jojo_config 79E120
-  - 028-🇺🇸 Join+Telegram Farah_VPN 🇺🇸
-  - 029-🇺🇸US-🚀 VPNine1
-  - 030-T.me Vpn_Mafia 🇺🇸
-  - 031-🇺🇸251228 ⚡️Telegram t.me SOSkeyNET
-  - 032-214173 - 🇺🇸 United States freenettir
-  - 033-214179 - 🇺🇸 United States freenettir
-  - 034-🇺🇸251120 ⚡️Telegram t.me SOSkeyNET
-  - 035-🇺🇸 CxrolVPN
-  - 036-cnetvpn🇺🇸(125)
-  - 037-🇺🇸139875 ⚡️Telegram t.me SOSkeyNET
-  - 038-214198 - 🇺🇸 United States freenettir
-  - 039-🇺🇸139733 ⚡️Telegram t.me SOSkeyNET
-  - 040-cnetvpn 🇺🇸
-  - 041-美国5 ripaojiedian
+  - 019-US 🇺🇸 jojo_config 79E120
+  - 020-🇺🇸 t.me v2ray_configs_pools
+  - 021-🇺🇸251203 ⚡️Telegram t.me SOSkeyNET
+  - 022-US 🇺🇸 jojo_config 500A7A
+  - 023-T.me Vpn_Mafia 🇺🇸
+  - 024-🇺🇸 Join+Telegram Farah_VPN 🇺🇸
+  - 025-🇺🇸US-🚀 VPNine1
+  - 026-🇺🇸251228 ⚡️Telegram t.me SOSkeyNET
+  - 027-214183 - 🇺🇸 United States freenettir
+  - 028-214173 - 🇺🇸 United States freenettir
+  - 029-214179 - 🇺🇸 United States freenettir
+  - 030-GozargahAzad 🇺🇸
+  - 031-214178 - 🇺🇸 United States freenettir
+  - 032-214175 - 🇺🇸 United States freenettir
+  - 033-🇺🇸 25 exclavevpn
+  - 034-214213 - 🇺🇸 United States freenettir
+  - 035-🇺🇸 美国 CNServer 21
+  - 036-🇺🇸139733 ⚡️Telegram t.me SOSkeyNET
+  - 037-cnetvpn 🇺🇸
+  - 038-美国5 ripaojiedian
 - name: 韩国 KR
   type: url-test
   url: https://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
   proxies:
-  - 042-214197 - 🇰🇷 South Korea freenettir
-  - 043-韩国 ripaojiedian
-  - 044-🇰🇷KR-🚀 VPNine1
+  - 039-214197 - 🇰🇷 South Korea freenettir
+  - 040-韩国 ripaojiedian
 - name: 英国 GB
   type: url-test
   url: https://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
   proxies:
-  - 045-214188 - 🇬🇧 United Kingdom freenetti
-  - 046-🇬🇧 CxrolVPN
-  - 047-🇬🇧 𝐆𝐁 Fear_Config
-  - 048-🇬🇧 CxrolVPN
-  - 049-🇬🇧 CxrolVPN
-  - 050-🇬🇧 Join+Telegram Farah_VPN 🇬🇧
+  - 041-214188 - 🇬🇧 United Kingdom freenetti
+  - 042-🇬🇧 英国 GBR
+  - 043-🇬🇧139842 ⚡️Telegram t.me SOSkeyNET
+  - 044-🇬🇧 CxrolVPN
+  - 045-🇬🇧 CxrolVPN
+  - 046-🇬🇧 𝐆𝐁 Fear_Config
+  - 047-🇬🇧 CxrolVPN
+  - 048-monix_shop8 🇬🇧
 - name: 德国 DE
   type: url-test
   url: https://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
   proxies:
-  - 051-🇩🇪All² BigSmoke_Config
-  - 052-🇩🇪All⁵ BigSmoke_Config
-  - 053-214189 - 🇩🇪 Germany freenettir
-  - 054-🇩🇪 𝐃𝐄³ Fear_Config
-  - 055-🇩🇪All⁴ BigSmoke_Config
-  - 056-🇩🇪 𝐃𝐄¹ Fear_Config
-  - 057-🇩🇪 𝐃𝐄⁴ Fear_Config
-  - 058-🇩🇪 Config_On کانال تلگرام
-  - 059-cnetvpn 🇩🇪
-  - 060-𝗠𝗲𝘁𝗶𝗩𝗜𝗣⚡🇩🇪⚡•2•
-  - 061-🇩🇪All⁷ BigSmoke_Config
-  - 062-🇩🇪All⁷ BigSmoke_Config
-  - 063-🇩🇪 IRAN_V2PING
-  - 064-🇩🇪 IRAN_V2PING
-  - 065-🇩🇪 IRAN_V2PING
+  - 049-🇩🇪All⁵ BigSmoke_Config
+  - 050-🇩🇪 𝐃𝐄¹ Fear_Config
+  - 051-🇩🇪 𝐃𝐄³ Fear_Config
+  - 052-🇩🇪 𝐃𝐄¹ Fear_Config
+  - 053-🇩🇪All⁴ BigSmoke_Config
+  - 055-𝗠𝗲𝘁𝗶𝗩𝗜𝗣⚡🇩🇪⚡•2•
+  - 056-cnetvpn 🇩🇪
+  - 057-🇩🇪All⁷ BigSmoke_Config
+  - 058-🇩🇪All⁷ BigSmoke_Config
+  - 059-🇩🇪 IRAN_V2PING
+  - 060-🇩🇪 IRAN_V2PING
+  - 061-🇩🇪 IRAN_V2PING
 - name: 荷兰 NL
   type: url-test
   url: https://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
   proxies:
-  - 066-🇳🇱 𝐍𝐋² Fear_Config
-  - 067-🇳🇱 𝐍𝐋³ Fear_Config
-  - 068-🇳🇱 𝐍𝐋 Fear_Config
-  - 069-🇳🇱139817 ⚡️Telegram t.me SOSkeyNET
-  - 072-🇳🇱 CxrolVPN
-  - 073-🇳🇱 CxrolVPN
+  - 062-🇳🇱 𝐍𝐋 Fear_Config
+  - 063-🇳🇱 𝐍𝐋³ Fear_Config
+  - 064-GozargahAzad 🇳🇱
+  - 065-🇳🇱139817 ⚡️Telegram t.me SOSkeyNET
+  - 066-🇳🇱 CxrolVPN
+  - 067-🇳🇱 CxrolVPN
 - name: 法国 FR
   type: url-test
   url: https://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
   proxies:
-  - 075-monix_shop8 🇫🇷
-  - 076-🇫🇷 Join+Telegram Farah_VPN 🇫🇷
-  - 077-🇫🇷251183 ⚡️Telegram t.me SOSkeyNET
-  - 078-🇫🇷251181 ⚡️Telegram t.me SOSkeyNET
-  - 079-🇫🇷251182 ⚡️Telegram t.me SOSkeyNET
-  - 080-🇫🇷 Join+Telegram Farah_VPN 🇫🇷
+  - 071-🇫🇷251095 ⚡️Telegram t.me SOSkeyNET
+  - 072-214180 - 🇫🇷 France freenettir
+  - 073-🇫🇷251088 ⚡️Telegram t.me SOSkeyNET
+  - 074-🇫🇷 Join+Telegram Farah_VPN 🇫🇷
+  - 075-🇫🇷 Join+Telegram Farah_VPN 🇫🇷
 - name: 加拿大 CA
   type: url-test
   url: https://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
   proxies:
+  - 076-🇨🇦 Join+Telegram Farah_VPN 🇨🇦
+  - 077-🇨🇦139769 ⚡️Telegram t.me SOSkeyNET
+  - 078-🇨🇦139766 ⚡️Telegram t.me SOSkeyNET
+  - 079-🇨🇦139901 ⚡️Telegram t.me SOSkeyNET
+  - 080-WallWeb Acqua 🇨🇦-IP
   - 081-🇨🇦139770 ⚡️Telegram t.me SOSkeyNET
-  - 083-WallWeb Acqua 🇨🇦-IP
-  - 084-🇨🇦 Join+Telegram Farah_VPN 🇨🇦
-  - 085-🇨🇦139814 ⚡️Telegram t.me SOSkeyNET
+- name: 澳洲 AU
+  type: url-test
+  url: https://www.gstatic.com/generate_204
+  interval: 300
+  tolerance: 50
+  proxies:
+  - 082-🇦🇺 澳大利亚 AUS
 - name: 俄罗斯 RU
   type: url-test
   url: https://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
   proxies:
-  - 086-214181 - 🇷🇺 Russia freenettir
-  - 087-🇷🇺139882 ⚡️Telegram t.me SOSkeyNET
-  - 088-214205 - 🇷🇺 Russia freenettir
-  - 089-🇷🇺139881 ⚡️Telegram t.me SOSkeyNET
-  - 090-🇷🇺RU-🚀 VPNine1
+  - 083-🇷🇺139882 ⚡️Telegram t.me SOSkeyNET
+  - 084-214181 - 🇷🇺 Russia freenettir
+  - 085-🇷🇺139881 ⚡️Telegram t.me SOSkeyNET
+  - 086-🇷🇺RU-🚀 VPNine1
+  - 087-🇷🇺RU-🚀 VPNine1
 - name: 土耳其 TR
   type: url-test
   url: https://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
   proxies:
-  - 091-monix_shop8 🇹🇷
-  - 092-GozargahAzad 🇹🇷
-  - 093-cnetvpn 🇹🇷
-  - 094-ترکیه🇹🇷 ATOVPN_گیگی3500⚡
-  - 095-🇹🇷 𝗧𝗨𝗥𝗞𝗘𝗬 𝗙𝗔𝗦𝗧 🚀
+  - 088-monix_shop8 🇹🇷
+  - 089-GozargahAzad 🇹🇷
+  - 090-cnetvpn 🇹🇷
+  - 091-ترکیه🇹🇷 ATOVPN_گیگی3500⚡
+  - 092-🇹🇷 𝗧𝗨𝗥𝗞𝗘𝗬 𝗙𝗔𝗦𝗧 🚀
 - name: 印度 IN
   type: url-test
   url: https://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
   proxies:
-  - 096-WallWeb Shipzo 🇮🇳
-  - 097-WallWeb Shipzo 🇮🇳
+  - 093-WallWeb Shipzo 🇮🇳
+  - 094-WallWeb Shipzo 🇮🇳
 - name: 阿根廷 AR
   type: url-test
   url: https://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
   proxies:
-  - 098-🇦🇷 Join+Telegram Farah_VPN 🇦🇷
-  - 099-Tel MARAMBASHI 🇦🇷
+  - 095-🇦🇷 Join+Telegram Farah_VPN 🇦🇷
+  - 096-Tel MARAMBASHI 🇦🇷
 - name: 阿联酋 AE
   type: url-test
   url: https://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
   proxies:
-  - 100-🇦🇪251093 ⚡️Telegram t.me SOSkeyNET
-  - 101-🇦🇪 Join+Telegram Farah_VPN 🇦🇪
+  - 097-🇦🇪251093 ⚡️Telegram t.me SOSkeyNET
+  - 098-🇦🇪 www.v2nodes.com vless-AE-1... 1
+  - 099-🇦🇪 Join+Telegram Farah_VPN 🇦🇪
 - name: 巴西 BR
   type: url-test
   url: https://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
   proxies:
+  - 103-🇧🇷 巴西 BRA
+  - 104-🇧🇷 巴西 BRA
   - 105-🇧🇷 巴西 BRA
-  - 106-🇧🇷 巴西 BRA
-  - 107-🇧🇷 巴西 BRA 5
-  - 108-🇧🇷 巴西 BRA 6
+  - 106-🇧🇷 巴西 BRA 1
 - name: 瑞士 CH
   type: url-test
   url: https://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
   proxies:
-  - 109-GozargahAzad 🇨🇭
-  - 110-⚡️ Nap_v2ray 🇨🇭
-  - 111-🇨🇭 瑞士 CHE
+  - 107-GozargahAzad 🇨🇭
+  - 108-⚡️ Nap_v2ray 🇨🇭
+  - 109-🇨🇭 瑞士 CHE 1
 - name: 哥斯达黎加 CR
   type: url-test
   url: https://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
   proxies:
+  - 111-Tarkshodeh 🇨🇷
+  - 112-Tarkshodeh 🇨🇷
   - 113-Tarkshodeh 🇨🇷
   - 114-Tarkshodeh 🇨🇷
   - 115-Tarkshodeh 🇨🇷
-  - 116-Tarkshodeh 🇨🇷
-  - 117-Tarkshodeh 🇨🇷
 - name: 捷克 CZ
   type: url-test
   url: https://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
   proxies:
-  - 118-🇨🇿 www.v2nodes.com vless-CZ-1...
+  - 116-🇨🇿 www.v2nodes.com vless-CZ-1...
 - name: 丹麦 DK
   type: url-test
   url: https://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
   proxies:
-  - 119-🇩🇰 𝐃𝐊 Fear_Config
+  - 117-🇩🇰 𝐃𝐊 Fear_Config
 - name: 爱沙尼亚 EE
   type: url-test
   url: https://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
   proxies:
-  - 120-🇪🇪139885 ⚡️Telegram t.me SOSkeyNET
+  - 118-🇪🇪139885 ⚡️Telegram t.me SOSkeyNET
 - name: 芬兰 FI
   type: url-test
   url: https://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
   proxies:
-  - 125-214209 - 🇫🇮 Finland freenettir
-  - 126-🇫🇮02 ⚡Telegram t.me ex_proxies
-  - 127-TELEGRAM--MARAMBASHI--MARAMBASHI--MA
-  - 128-𝗝𝗼𝗶𝗻 ➺ CoonfigCloud • 🇫🇮
-  - 129-cnetvpn 🇫🇮
+  - 123-214209 - 🇫🇮 Finland freenettir
+  - 124-Cnetvpn 🇫🇮
+  - 125-TELEGRAM--MARAMBASHI--MARAMBASHI--MA
+  - 126-𝗝𝗼𝗶𝗻 ➺ CoonfigCloud • 🇫🇮
+  - 127-cnetvpn 🇫🇮
 - name: 以色列 IL
   type: url-test
   url: https://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
   proxies:
+  - 128-Tarkshodeh 🇮🇱
+  - 129-Tarkshodeh 🇮🇱
   - 130-Tarkshodeh 🇮🇱
   - 131-Tarkshodeh 🇮🇱
   - 132-Tarkshodeh 🇮🇱
-  - 133-Tarkshodeh 🇮🇱
-  - 134-Tarkshodeh 🇮🇱
 - name: 伊朗 IR
   type: url-test
   url: https://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
   proxies:
-  - 135-🇮🇷IR-🚀 VPNine1
-  - 136-TanhaNet 🇮🇷
-  - 138-🇮🇷251160 ⚡️Telegram t.me SOSkeyNET
+  - 133-🇮🇷IR-🚀 VPNine1
+  - 134-TanhaNet 🇮🇷
+  - 136-🇮🇷251160 ⚡️Telegram t.me SOSkeyNET
 - name: 哈萨克 KZ
   type: url-test
   url: https://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
   proxies:
-  - 140-🇰🇿249902 ⚡️Telegram t.me v2ray_confi
-  - 141-🇰🇿 25 exclavevpn
-- name: 立陶宛 LT
-  type: url-test
-  url: https://www.gstatic.com/generate_204
-  interval: 300
-  tolerance: 50
-  proxies:
-  - 142-🇱🇹251096 ⚡️Telegram t.me SOSkeyNET
+  - 138-🇰🇿249902 ⚡️Telegram t.me v2ray_confi
+  - 139-🇰🇿 25 exclavevpn
 - name: 拉脱维亚 LV
   type: url-test
   url: https://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
   proxies:
-  - 143-🇱🇻LV-🚀 VPNine1
-  - 144-monix_shop8 🇱🇻
+  - 140-🇱🇻LV-🚀 VPNine1
+  - 141-🇱🇻 拉脱维亚 LVA 1
 - name: 马来西亚 MY
   type: url-test
   url: https://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
   proxies:
-  - 145-🇲🇾 Join+Telegram Farah_VPN 🇲🇾
+  - 142-🇲🇾 Join+Telegram Farah_VPN 🇲🇾
 - name: 尼日利亚 NG
   type: url-test
   url: https://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
   proxies:
+  - 143-Tarkshodeh 🇳🇬
+  - 144-Tarkshodeh 🇳🇬
+  - 145-Tarkshodeh 🇳🇬
   - 146-Tarkshodeh 🇳🇬
   - 147-Tarkshodeh 🇳🇬
-  - 148-Tarkshodeh 🇳🇬
-  - 149-Tarkshodeh 🇳🇬
-  - 150-Tarkshodeh 🇳🇬
 - name: 波兰 PL
   type: url-test
   url: https://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
   proxies:
-  - 151-🇵🇱251081 ⚡️Telegram t.me SOSkeyNET
-  - 152-🇵🇱 www.v2nodes.com vless-PL-1...
-  - 153-🇵🇱PL-🚀 VPNine1
-  - 154-🇵🇱 波兰 POL 1
+  - 148-🇵🇱251081 ⚡️Telegram t.me SOSkeyNET
+  - 149-🇵🇱PL-🚀 VPNine1
+  - 150-🇵🇱 www.v2nodes.com vless-PL-1...
+  - 151-🇵🇱 波兰 POL 3
 - name: 瑞典 SE
   type: url-test
   url: https://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
   proxies:
-  - 155-🇸🇪 t.me V2rayngVPN
+  - 152-🇸🇪 t.me V2rayngVPN
 - name: 乌克兰 UA
   type: url-test
   url: https://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
   proxies:
-  - 156-Tel MARAMBASHI 🇺🇦
-  - 157-Tel MARAMBASHI 🇺🇦
-  - 158-TELEGRAM--MARAMBASHI--MARAMBASHI--MA
+  - 153-Tel MARAMBASHI 🇺🇦
+  - 154-TELEGRAM--MARAMBASHI--MARAMBASHI--MA
+  - 155-Tel MARAMBASHI 🇺🇦
 - name: 越南 VN
   type: url-test
   url: https://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
   proxies:
-  - 159-🇻🇳 www.v2nodes.com vless-VN-1...
+  - 156-🇻🇳 www.v2nodes.com vless-VN-1...
 - name: 其它 OTHER
   type: url-test
   url: https://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
   proxies:
-  - 160-NETMelliAnti
-  - 161-hopev2ray🤍
-  - 162-NOFILTERING2
-  - 163-vpnbaz
-  - 164-🇺🇲 𝐔𝐒 Fear_Config
-  - 165-hopev2ray🩶
-  - 166-v2rayng3
-  - 167-NexGozar 14
-  - 168-ᴛᴇʟᴇɢʀᴀᴍ ɪᴅ ꜰxxɴᴇᴛ🐜
-  - 169-VPsave
-  - 170-All Operators MaSTeRSeRVeR1
-  - 171-VPsave
-  - 172-NexGozar 11
-  - 174-V2ray_confiig
-  - 175-NexGozar 12
-  - 176-NexGozar 7
-  - 177-NexGozar 10
-  - 178-meliproxyy
-  - 179-configraygan
-  - 180-All Operators MaSTeRSeRVeR1
-  - 181-All Operators MaSTeRSeRVeR1
-  - 182-All Operators MaSTeRSeRVeR1
-  - 183-VPsave
-  - 184-NexGozar 1
-  - 185-⚜️𝗝𝗼𝗶𝗻 ➠ Telegram tik7net_vpn
-  - 186-meliproxyy
-  - 187-All Operators MaSTeRSeRVeR1
-  - 188-V2ray_confiig
-  - 189-210409
-  - 190-All Operators MaSTeRSeRVeR1
-  - 191-⚜️𝗝𝗼𝗶𝗻 ➠ Telegram tik7net_vpn
-  - 192-VPsave
-  - 193-19613 - Telegram configraygan
-  - 194-🔵 chillguy_vpn
-  - 195-Nexus_Panell چنل تلگرام
-  - 196-⚡05 ⚡Telegram t.me ex_proxies
-  - 197-VPsave
-  - 198-NexGozar 12
-  - 199-vmesskhodam
-  - 200-confiig_hub
-  - 201-NexGozar 11
-  - 202-NexGozar 9
-  - 203-leviconfigs🪐-10
-  - 204-NexGozar 10
-  - 205-⚜️𝗝𝗼𝗶𝗻 ➠ Telegram tik7net_vpn
-  - 206-leviconfigs🪐-9
-  - 207-210411
-  - 208-VPsave
-  - 209-vpnbaz
-  - 210-vmesskhodam
-  - 211-Nexus_Panell چنل تلگرام
-  - 212-Nexus_Panell چنل تلگرام
-  - 213-V2rayNPVTConfig
-  - 214-NexGozar 7
-  - 215-leviconfigs🪐-15
-  - 216-🔵 chillguy_vpn
-  - 217-185272
-  - 218-NexGozar 9
-  - 219-⚡06 ⚡Telegram t.me ex_proxies
-  - 220-NexGozar 10
-  - 221-Tarkshodeh 🇿🇼
-  - 222-proxy_online_net
-  - 223-fastkanfig
-  - 224-Tarkshodeh 🇸🇻
-  - 225-Tarkshodeh 🇸🇻
-  - 226-Napsternetvirani
-  - 227-25655 - Telegram V2All
-  - 228-19582 - Telegram configraygan
-  - 229-hex_proxy ³
-  - 230-fastkanfig
-  - 231-⚜️𝗝𝗼𝗶𝗻 ➠ Telegram tik7net_vpn
-  - 232-fastkanfig
-  - 233-Channel Daily_Configs
-  - 234-fastkanfig
-  - 235-Telegram 👉🏼 planB_net • 01
-  - 236-fastkanfig
-  - 237-Telegram mtmvpn
-  - 238-VConfing
-  - 239-hex_proxy ¹
-  - 240-v2ray_configs_pools
-  - 241-i10VPN⁹
-  - 242-meliproxyy
-  - 243-bored_vpn
-  - 244-V2raySaman
+  - 157-All Operators MaSTeRSeRVeR1
+  - 158-All Operators MaSTeRSeRVeR1
+  - 159-All Operators MaSTeRSeRVeR1
+  - 160-VPsave
+  - 161-All Operators MaSTeRSeRVeR1
+  - 162-⚜️𝗝𝗼𝗶𝗻 ➠ Telegram tik7net_vpn
+  - 163-NexGozar 10
+  - 164-All Operators MaSTeRSeRVeR1
+  - 165-meliproxyy
+  - 166-configraygan
+  - 167-19613 - Telegram configraygan
+  - 168-Nexus_Panell چنل تلگرام
+  - 169-leviconfigs🪐-10
+  - 170-vmesskhodam
+  - 171-210409
+  - 172-VPsave
+  - 173-vpnbaz
+  - 174-VPsave
+  - 175-leviconfigs🪐-9
+  - 176-V2ray_confiig
+  - 177-🔵 chillguy_vpn
+  - 178-NexGozar 14
+  - 179-NexGozar 11
+  - 180-NexGozar 10
+  - 181-Nexus_Panell چنل تلگرام
+  - 182-VPsave
+  - 183-meliproxyy
+  - 184-⚡05 ⚡Telegram t.me ex_proxies
+  - 185-210411
+  - 186-vmesskhodam
+  - 187-⚜️𝗝𝗼𝗶𝗻 ➠ Telegram tik7net_vpn
+  - 188-NexGozar 12
+  - 189-Nexus_Panell چنل تلگرام
+  - 190-NexGozar 11
+  - 191-V2rayNPVTConfig
+  - 192-All Operators MaSTeRSeRVeR1
+  - 193-NexGozar 7
+  - 194-NETMelliAnti
+  - 195-NexGozar 12
+  - 196-hopev2ray🤍
+  - 197-NexGozar 9
+  - 199-hopev2ray🩶
+  - 200-ᴛᴇʟᴇɢʀᴀᴍ ɪᴅ ꜰxxɴᴇᴛ🐜
+  - 201-V2ray_confiig
+  - 202-VPsave
+  - 203-confiig_hub
+  - 204-NexGozar 7
+  - 205-v2rayng3
+  - 206-NexGozar 9
+  - 207-VPsave
+  - 208-vpnbaz
+  - 209-🇺🇲 𝐔𝐒 Fear_Config
+  - 210-NOFILTERING2
+  - 211-⚜️𝗝𝗼𝗶𝗻 ➠ Telegram tik7net_vpn
+  - 212-⚡06 ⚡Telegram t.me ex_proxies
+  - 213-Tarkshodeh 🇿🇼
+  - 214-NexGozar 6
+  - 215-VPsave
+  - 216-25655 - Telegram V2All
+  - 217-hex_proxy ⁵
+  - 218-fastkanfig
+  - 219-Channel Daily_Configs
+  - 220-V2ray_confiig
+  - 221-v2rayng3
+  - 223-Tarkahodeh 🏴
+  - 224-19582 - Telegram configraygan
+  - 225-NexGozar 3
+  - 226-Channel Daily_Configs
+  - 227-Tarkshodeh 🇸🇻
+  - 228-daredevill_404
+  - 229-proxy_online_net
+  - 230-hex_proxy ²
+  - 231-proxy_online_net
+  - 232-Telegram 👉🏼 planB_net • 01
+  - 233-CUSTOMVPNSERVER
+  - 234-VPsave
+  - 235-fastkanfig
+  - 236-Channel Daily_Configs
+  - 237-proxy_online_net
+  - 238-Tarkshodeh 🇸🇻
+  - 239-i10VPN⁹
+  - 241-v2rayng3
+  - 242-fastkanfig
+  - 243-hex_proxy ⁵
+  - 244-proxy_online_net
   - 245-V2ray_confiig
-  - 246-19521 - Telegram configraygan
+  - 246-proxy_online_net
   - 247-fastkanfig
-  - 248-NexGozar 10
-  - 249-V2rayNPVTConfig
-  - 251-VPsave
-  - 252-🔵 chillguy_vpn
-  - 253-B2Hub
-  - 254-Channel Daily_Configs
-  - 255-VPsave
-  - 256-fastkanfig
-  - 257-fastkanfig
-  - 258-hopev2ray🧡
+  - 248-Channel Daily_Configs
+  - 249-fastkanfig
+  - 250-⚜️𝗝𝗼𝗶𝗻 ➠ Telegram tik7net_vpn
+  - 251-fastkanfig
+  - 252-fastkanfig
+  - 253-hex_proxy ¹
+  - 254-V2ray_confiig
+  - 256-V2ray_confiig
+  - 257-Napsternetvirani
+  - 258-bored_vpn
   - 259-fastkanfig
-  - 260-fastkanfig
-  - 261-V2rayNPVTConfig
-  - 262-fastkanfig
-  - 263-hopev2ray💕
-  - 264-fastkanfig
-  - 265-hopev2ray💜
-  - 266-V2ray_confiig
-  - 267-fastkanfig
-  - 268-Tarkahodeh 🏴
-  - 269-v2ping
-  - 270-V2ray_confiig
-  - 272-NexGozar 6
+  - 260-V2raySaman
+  - 261-fastkanfig
+  - 262-NexGozar 14
+  - 263-hex_proxy ³
+  - 264-NexGozar 3
+  - 265-🚹93 v2ray_configs_pools
+  - 266-NOFILTERING2
+  - 267-VPsave
+  - 268-fastkanfig
+  - 269-NexGozar 5
+  - 270-OutlineReleasedKey
+  - 271-vpnsal
+  - 272-fastkanfig
   - 273-fastkanfig
-  - 274-VPsave
-  - 275-fastkanfig
-  - 276-VPsave
-  - 277-NexGozar 8
-  - 278-NexGozar 8
-  - 279-proxy_online_net
-  - 280-fastkanfig
-  - 281-proxy_online_net
-  - 282-NexGozar 8
-  - 283-proxy_online_net
+  - 274-fastkanfig
+  - 275-v2ping
+  - 276-V2ray_confiig
+  - 277-✅ vistav2ray کانال ما ✅
+  - 278-proxy_online_net
+  - 279-leviconfigs🪐-15
+  - 280-prrofile_purple ViP ⚡
+  - 281-hopev2ray💕
+  - 282-CUSTOMVPNSERVER
+  - 283-v2ray313 کانالمون 🍓
   - 284-🩵+ Azarakhsh_Proxy+🩷
-  - 285-🔰 prrofile_purple (تلگرام)
-  - 286-🩵+ Azarakhsh_Proxy+🩷
-  - 287-prrofile_purple 𝗙𝗮𝗦𝗧 💚
+  - 285-⚜️ ➠ EXPRESSVPN_420
+  - 286-TEL Father_vpn
+  - 287-🩵+ Azarakhsh_Proxy+🩷
   - 288-TEL Father_vpn
-  - 289-TEL Father_vpn
-  - 290-⚜️ ➠ EXPRESSVPN_420
-  - 291-V2rayLs Telegram ✅️
-  - 292-🔰 prrofile_purple (تلگرام)
-  - 293-⚡️ Nap_v2ray 🇮🇶
-  - 295-TEL Father_vpn
-  - 296-TEL Father_vpn
-  - 297-prrofile_purple 𝗙𝗮𝗦𝗧 💚
-  - 298-Telegram v2rayng3
+  - 289-pass_net 3
+  - 290-TEL Father_vpn
+  - 291-✔︎𝐜𝐡𝐚𝐧𝐧𝐞𝐥➪ ConfigV2rayForFree
+  - 292-✔︎𝐜𝐡𝐚𝐧𝐧𝐞𝐥➪ ConfigV2rayForFree
+  - 293-✔︎𝐜𝐡𝐚𝐧𝐧𝐞𝐥➪ ConfigV2rayForFree
+  - 294-🔰 prrofile_purple (تلگرام)
+  - 295-VPsave
+  - 296-prrofile_purple 𝗙𝗮𝗦𝗧 💚
+  - 297-Tarkshodeh 🇧🇿
+  - 298-✔︎𝐜𝐡𝐚𝐧𝐧𝐞𝐥➪ ConfigV2rayForFree
   - 299-prrofile_purple 𝗙𝗮𝗦𝗧 💚
-  - 300-VPsave
-  - 301-Tarkshodeh 🇺🇲
+  - 300-Telegram v2rayng3
+  - 301-TEL Father_vpn
   - 302-✔︎𝐜𝐡𝐚𝐧𝐧𝐞𝐥➪ ConfigV2rayForFree
-  - 303-🔰 prrofile_purple (تلگرام)
-  - 305-leviconfigs🪐-6
-  - 306-Tarkshodeh 🇺🇲
-  - 308-pass_net 3
-  - 309-✔︎𝐜𝐡𝐚𝐧𝐧𝐞𝐥➪ ConfigV2rayForFree
-  - 310-Tarkshodeh 🇧🇿
-  - 311-Tarkshodeh 🇧🇿
-  - 312-Tarkshodeh 🇧🇿
-  - 313-✔︎𝐜𝐡𝐚𝐧𝐧𝐞𝐥➪ ConfigV2rayForFree
-  - 314-✔︎𝐜𝐡𝐚𝐧𝐧𝐞𝐥➪ ConfigV2rayForFree
-  - 315-✔︎𝐜𝐡𝐚𝐧𝐧𝐞𝐥➪ ConfigV2rayForFree
+  - 303-Tarkshodeh 🇺🇲
+  - 305-🔰 prrofile_purple (تلگرام)
+  - 306-⚡️ Nap_v2ray 🇮🇶
+  - 308-Tarkshodeh 🇧🇿
+  - 309-Tarkshodeh 🇧🇿
+  - 311-V2rayLs Telegram ✅️
+  - 312-leviconfigs🪐-6
+  - 313-🔰 prrofile_purple (تلگرام)
+  - 314-cnetvpn
+  - 315-Tarkshodeh 🇺🇲
   - 316-TEL Father_vpn
-  - 317-cnetvpn
+  - 317-prrofile_purple 𝗙𝗮𝗦𝗧 💚
   - 318-pass_net 1
   - 319-213422
   - 320-🔰 prrofile_purple (تلگرام)
   - 321-🔰 prrofile_purple (تلگرام)
-  - 322-NexGozar 9
-  - 323-⚡07 ⚡Telegram t.me ex_proxies
-  - 324-prrofile_purple 𝗙𝗮𝗦𝗧 💚
+  - 322-⚡07 ⚡Telegram t.me ex_proxies
+  - 323-NexGozar 9
+  - 324-AZARBAYJB1
   - 325-Tarkshodeh 🇧🇿
-  - 326-AZARBAYJB1🧐 6
-  - 327-Tarkshodeh 🇧🇿
-  - 328-fastkanfig
-  - 329-appsooner کانال تلگرام 🕊️
+  - 326-Tarkshodeh 🇧🇿
+  - 327-VPsave
+  - 328-prrofile_purple 𝗙𝗮𝗦𝗧 💚
+  - 329-prrofile_purple 𝗙𝗮𝗦𝗧 💚
   - 330-pass_net 3
-  - 331-prrofile_purple 𝗙𝗮𝗦𝗧 💚
-  - 332-pass_net 4
-  - 333-Tel- AZARBAYJAB1🍶 10
+  - 331-AZARBAYJB1🧐 6
+  - 332-fastkanfig
+  - 333-appsooner کانال تلگرام 🕊️
   - 334-pass_net 4
   - 335-leviconfigs🪐-13
-  - 336-AZARBAYJB1
-  - 337-VPsave
-  - 338-Tel- ProxyMtAlpha🧊 5
-  - 339-fastkanfig
+  - 336-Tel- ProxyMtAlpha🧊 5
+  - 337-fastkanfig
+  - 338-Tel- AZARBAYJAB1🍶 10
+  - 339-pass_net 4
   - 340-🔰 prrofile_purple (تلگرام)
-  - 341-CUSTOMVPNSERVER
-  - 347-🩵+ Azarakhsh_Proxy+🩷
+  - 343-CUSTOMVPNSERVER
+  - 346-🩵+ Azarakhsh_Proxy+🩷
   - 350-appsooner کانال تلگرام 🕊️
 rules:
 - DOMAIN,1500020991.vodplayer.wxamedia.com,REJECT
@@ -4897,6 +4902,7 @@ rules:
 - DOMAIN,ad.jia.360.cn,REJECT
 - DOMAIN,ad.life.360.cn,REJECT
 - DOMAIN,ad.maoyan.com,REJECT
+- DOMAIN,ad.nbxskeji.com,REJECT
 - DOMAIN,ad.partner.gifshow.com,REJECT
 - DOMAIN,ad.player.baidu.com,REJECT
 - DOMAIN,ad.qingting.fm,REJECT
@@ -5159,10 +5165,12 @@ rules:
 - DOMAIN,c.bidtoolads.com,REJECT
 - DOMAIN,c.etoolads.cn,REJECT
 - DOMAIN,c.evidon.com,REJECT
+- DOMAIN,c.gdt.qq.com,REJECT
 - DOMAIN,c.gj.qq.com,REJECT
 - DOMAIN,c.kuaiduizuoye.com,REJECT
 - DOMAIN,c.sayhi.360.cn,REJECT
 - DOMAIN,c2.gdt.qq.com,REJECT
+- DOMAIN,c3.gdt.qq.com,REJECT
 - DOMAIN,canvas-cdn.gdt.qq.com,REJECT
 - DOMAIN,catalog.fjwhcbsh.com,REJECT
 - DOMAIN,cbjs.baidu.com,REJECT
@@ -5561,6 +5569,7 @@ rules:
 - DOMAIN,recmd-cmp.hismarttv.com,REJECT
 - DOMAIN,recommend-drcn.hms.dbankcloud.cn,REJECT
 - DOMAIN,report.dxunion.cn,REJECT
+- DOMAIN,report.shunchangzhixing.com,REJECT
 - DOMAIN,report.tencentmusic.com,REJECT
 - DOMAIN,report.tv.kohesport.qq.com,REJECT
 - DOMAIN,res.hubcloud.com.cn,REJECT
@@ -5592,6 +5601,7 @@ rules:
 - DOMAIN,saxysec.com,REJECT
 - DOMAIN,scs.openspeech.cn,REJECT
 - DOMAIN,sdk-ab-config.qquanquan.com,REJECT
+- DOMAIN,sdk-adx.shanghailingye.cn,REJECT
 - DOMAIN,sdk-cache.video.ptqy.gitv.tv,REJECT
 - DOMAIN,sdk-track.66mobi.com,REJECT
 - DOMAIN,sdk.1rtb.net,REJECT
@@ -5615,6 +5625,7 @@ rules:
 - DOMAIN,sdkconfig.ad.xiaomi.com,REJECT
 - DOMAIN,sdkconfig.play.aiseet.atianqi.com,REJECT
 - DOMAIN,sdkconfig.video.qq.com,REJECT
+- DOMAIN,sdkg.fancyapi.com,REJECT
 - DOMAIN,sdklog.zhangyuyidong.cn,REJECT
 - DOMAIN,sdkoptedge.chinanetcenter.com,REJECT
 - DOMAIN,sdkreport.e.qq.com,REJECT
@@ -5632,6 +5643,7 @@ rules:
 - DOMAIN,service.vmos.cn,REJECT
 - DOMAIN,sf16-static.i18n-pglstatp.com,REJECT
 - DOMAIN,sf3-fe-tos.pglstatp-toutiao.com,REJECT
+- DOMAIN,sf6-fe-tos.pglstatp-toutiao.com,REJECT
 - DOMAIN,shihuo-new.log.shihuocdn.cn,REJECT
 - DOMAIN,shihuo.log.shihuocdn.cn,REJECT
 - DOMAIN,shouji.sogou.com,REJECT
@@ -5652,6 +5664,7 @@ rules:
 - DOMAIN,stat.y.qq.com,REJECT
 - DOMAIN,static-s.iqiyi.com,REJECT
 - DOMAIN,static.ads-twitter.com,REJECT
+- DOMAIN,static.fancyapi.com,REJECT
 - DOMAIN,statichf.shihuocdn.cn,REJECT
 - DOMAIN,statics.woozooo.com,REJECT
 - DOMAIN,stats.wp.com,REJECT
@@ -5692,6 +5705,7 @@ rules:
 - DOMAIN,tj.video.qq.com,REJECT
 - DOMAIN,tk.anythinktech.com,REJECT
 - DOMAIN,tk.statisticslinks.com,REJECT
+- DOMAIN,tm.sigmob.cn,REJECT
 - DOMAIN,tmead.y.qq.com,REJECT
 - DOMAIN,tmeadcomm.y.qq.com,REJECT
 - DOMAIN,tmfmazu-wangka.m.qq.com,REJECT
@@ -5728,6 +5742,7 @@ rules:
 - DOMAIN,tracking-adnet.vivo.com.cn,REJECT
 - DOMAIN,tracking.miui.com,REJECT
 - DOMAIN,tracking.rus.miui.com,REJECT
+- DOMAIN,tstatic.66mobi.com,REJECT
 - DOMAIN,tuiguang.meitu.com,REJECT
 - DOMAIN,tvapp.hpplay.cn,REJECT
 - DOMAIN,tvuser-ch.cedock.com,REJECT
@@ -5743,6 +5758,7 @@ rules:
 - DOMAIN,uedas.qidian.com,REJECT
 - DOMAIN,uhabo.com,REJECT
 - DOMAIN,ulog-sdk.gifshow.com,REJECT
+- DOMAIN,ulog-sdk.ksapisrv.com,REJECT
 - DOMAIN,ulogjs.gifshow.com,REJECT
 - DOMAIN,ulogs.umeng.com,REJECT
 - DOMAIN,ulogs.umengcloud.com,REJECT
@@ -5751,6 +5767,7 @@ rules:
 - DOMAIN,umini.shujupie.com,REJECT
 - DOMAIN,union-mlog.bigda.com,REJECT
 - DOMAIN,union-record.oss-cn-zhangjiakou.aliyuncs.com,REJECT
+- DOMAIN,union.eff.qq.com,REJECT
 - DOMAIN,unityads.unity3d.com,REJECT
 - DOMAIN,upc.zztfly.com,REJECT
 - DOMAIN,update.avlyun.sec.miui.com,REJECT
@@ -5764,6 +5781,7 @@ rules:
 - DOMAIN,v.110route.cn,REJECT
 - DOMAIN,v.adintl.cn,REJECT
 - DOMAIN,v.adx.hubcloud.com.cn,REJECT
+- DOMAIN,v.gdt.qq.com,REJECT
 - DOMAIN,v1-ad.video.yximgs.com,REJECT
 - DOMAIN,v2-ad.video.yximgs.com,REJECT
 - DOMAIN,v2-api-channel-launcher.hismarttv.com,REJECT
@@ -5772,6 +5790,7 @@ rules:
 - DOMAIN,v2mi.gdt.qq.com,REJECT
 - DOMAIN,v3-ad.video.yximgs.com,REJECT
 - DOMAIN,v3.gdt.qq.com,REJECT
+- DOMAIN,v3mi.gdt.qq.com,REJECT
 - DOMAIN,vd6.l.qq.com,REJECT
 - DOMAIN,vi.l.qq.com,REJECT
 - DOMAIN,video-ad.sm.cn,REJECT
@@ -5839,6 +5858,8 @@ rules:
 - DOMAIN-SUFFIX,adsmoloco.com,REJECT
 - DOMAIN-SUFFIX,adx.adwangmai.com,REJECT
 - DOMAIN-SUFFIX,data.hicloud.com,REJECT
+- DOMAIN-SUFFIX,fancyapi.com,REJECT
+- DOMAIN-SUFFIX,pglstatp-toutiao.com,REJECT
 - DOMAIN-SUFFIX,ubixioe.com,REJECT
 - DOMAIN-SUFFIX,unityads.unity3d.com,REJECT
 - DOMAIN-SUFFIX,vlion.cn,REJECT
