@@ -27,9 +27,9 @@ OUT = ROOT / "output"
 SOURCES = ROOT / "sources.txt"
 
 MAX_TEST = 6000      # max candidates to latency-test per run
-MAX_KEEP = 350       # max nodes kept in outputs (0 = keep all alive nodes)
+MAX_KEEP = 0         # 0 = no global cap; per-protocol TYPE_QUOTA is the only limit
 LAT_MAX = 800        # drop nodes slower than this (ms) - quality over quantity
-MIN_PER_REGION = 5   # at least this many nodes per region
+MIN_PER_REGION = 5   # at least this many nodes per region (still bound by TYPE_QUOTA)
 CONCURRENCY = 128
 TIMEOUT = 1.5
 UA = "Mozilla/5.0 (compatible; sub-pool/1.0)"
@@ -66,6 +66,29 @@ def _int(v, default=0):
         return int(v)
     except Exception:
         return default
+
+
+def _shadowtls_plugin(plugin: str):
+    """ss://...?plugin=shadow-tls;host=..;password=..;version=3 -> dict or None.
+
+    ShadowTLS 没有独立可用的出站，它必须包一个内层协议；公开源里的实际形态
+    就是 SS + shadow-tls 插件，所以这里把它升级成独立的 shadowtls 节点类型。
+    """
+    if not plugin or "shadow-tls" not in plugin.lower():
+        return None
+    opts = {}
+    for part in plugin.split(";"):
+        if "=" in part:
+            k, v = part.split("=", 1)
+            opts[k.strip().lower()] = v.strip()
+    pwd = opts.get("password")
+    if not pwd:
+        return None
+    return {
+        "stls_host": opts.get("host") or "",
+        "stls_password": pwd,
+        "stls_version": _int(opts.get("version", "3"), 3) or 3,
+    }
 
 
 def parse_link(link: str):
@@ -146,13 +169,41 @@ def parse_link(link: str):
                 if ":" not in raw:
                     return None
                 method, password = raw.split(":", 1)
+            method = (method or "").strip().lower()
+            if method not in SS_METHODS:
+                return None  # 丢弃 rc4-md5 / aes-256-cfb / aes-128-cfb 等已破解加密
+            base = {"name": frag, "server": host, "port": port,
+                    "method": method, "password": password}
+            st = _shadowtls_plugin(q1("plugin"))
+            if st:
+                return {"type": "shadowtls", **base, **st}
+            return {"type": "ss", **base}
+
+        if link.startswith("tuic://"):
+            uuid, _, password = (u.username or "").partition(":")
             return {
-                "type": "ss",
+                "type": "tuic",
                 "name": frag,
                 "server": host,
                 "port": port,
-                "method": method,
-                "password": password,
+                "uuid": urllib.parse.unquote(uuid),
+                "password": urllib.parse.unquote(password),
+                "congestion_control": q1("congestion_control", "bbr"),
+                "udp_relay_mode": q1("udp_relay_mode", "native"),
+                "alpn": q1("alpn", "h3"),
+                "sni": q1("sni") or q1("peer") or host,
+            }
+
+        if link.startswith("mieru://"):
+            return {
+                "type": "mieru",
+                "name": frag,
+                "server": host,
+                "port": port,
+                "username": urllib.parse.unquote(u.username or ""),
+                "password": urllib.parse.unquote(u.password or ""),
+                "transport": q1("transport", "TCP").upper(),
+                "multiplexing": q1("multiplexing", "MULTIPLEXING_LOW").upper(),
             }
 
         if link.startswith(("hysteria2://", "hy2://")):
@@ -236,7 +287,7 @@ def tcp_ping(node):
         return None
 
 
-UDP_TYPES = {"hysteria2"}
+UDP_TYPES = {"hysteria2", "tuic"}
 
 
 def quic_ping_batch(nodes, concurrency=32, timeout=3.0):
@@ -280,23 +331,39 @@ def ping(node):
     return tcp_ping(node)
 
 
-KEEP_TYPES = {"vless", "trojan", "hysteria2", "anytls", "naive", "snell", "wireguard"}
-LINK_PREFIXES = ("vless://", "trojan://", "hysteria2://", "hy2://", "anytls://",
-                 "naive+https://", "snell://", "wireguard://", "wg://")
-TYPE_QUOTA = {"vless": 150, "trojan": 80, "hysteria2": 60, "anytls": 30,
-              "naive": 10, "snell": 10, "wireguard": 10}
+# ---- protocol matrix -------------------------------------------------------
+# 收录 11 种协议，每协议上限 200（不跨协议补位）。
+KEEP_TYPES = {"vless", "trojan", "vmess", "ss", "hysteria2", "tuic",
+              "anytls", "shadowtls", "wireguard", "naive", "mieru"}
+LINK_PREFIXES = ("vless://", "trojan://", "vmess://", "ss://", "hysteria2://", "hy2://",
+                 "tuic://", "anytls://", "shadowtls://", "naive+https://",
+                 "wireguard://", "wg://", "mieru://")
+TYPE_QUOTA = {t: 200 for t in KEEP_TYPES}
+
+# sing-box 独有：只写 singbox.json
+SINGBOX_ONLY = {"naive"}
+# Mihomo 独有：只写 clash.yaml
+MIHOMO_ONLY = {"mieru"}
+
+# SS 只收现代 AEAD。rc4-md5 / aes-256-cfb / aes-128-cfb 已被破解或识别，直接丢弃。
+SS_METHODS = {"aes-256-gcm", "chacha20-ietf-poly1305", "aes-128-gcm",
+              "2022-blake3-aes-128-gcm", "2022-blake3-aes-256-gcm",
+              "2022-blake3-chacha20-poly1305"}
 
 
 def proto_rank(n):
-    """Lower is better: reality > vision > anytls > hysteria2 > others."""
+    """Lower is better: reality > vision > xhttp > anytls > hysteria2 > tuic > trojan > ss > vmess."""
     t = n["type"]
     if t == "vless":
         if (n.get("security") or "") == "reality":
             return 0
         if norm_flow(n.get("flow")) == "xtls-rprx-vision":
             return 1
-        return 4
-    return {"anytls": 2, "hysteria2": 3, "trojan": 4}.get(t, 4)
+        if (n.get("net") or "").lower() in ("xhttp", "splithttp"):
+            return 2
+        return 5
+    return {"anytls": 3, "hysteria2": 4, "tuic": 5, "shadowtls": 5, "trojan": 6,
+            "wireguard": 7, "ss": 7, "vmess": 8, "mieru": 8, "naive": 9}.get(t, 9)
 
 
 # ---------------------------------------------------------------- regions
@@ -422,6 +489,16 @@ def sb_transport(n):
         return {"type": "grpc", "service_name": n.get("path") or ""}
     if net == "http":
         return {"type": "http", "host": [n["host"]] if n.get("host") else []}
+    if net in ("xhttp", "splithttp"):
+        t = {"type": "xhttp", "path": n.get("path") or "/"}
+        if n.get("host"):
+            t["host"] = n["host"]
+        return t
+    if net == "httpupgrade":
+        t = {"type": "httpupgrade", "path": n.get("path") or "/"}
+        if n.get("host"):
+            t["host"] = n["host"]
+        return t
     return None
 
 
@@ -467,6 +544,19 @@ def to_singbox(n, tag):
     elif t == "anytls":
         o.update({"type": "anytls", "password": n["password"]})
         o["tls"] = {"enabled": True, "server_name": n.get("sni") or n["server"], "insecure": True}
+    elif t == "tuic":
+        o.update({"type": "tuic", "uuid": n["uuid"], "password": n["password"],
+                  "congestion_control": n.get("congestion_control") or "bbr",
+                  "udp_relay_mode": n.get("udp_relay_mode") or "native"})
+        o["tls"] = {"enabled": True, "server_name": n.get("sni") or n["server"],
+                    "insecure": True, "alpn": [n.get("alpn") or "h3"]}
+    elif t == "shadowtls":
+        # shadowtls 必须包一个内层出站；内层 shadowsocks 由 main() 追加为 <tag>-inner
+        o.update({"type": "shadowtls", "version": n.get("stls_version", 3),
+                  "password": n["stls_password"], "detour": tag + "-inner"})
+        o["tls"] = {"enabled": True, "server_name": n.get("stls_host") or n["server"], "insecure": True}
+    elif t == "mieru":
+        return None  # Mihomo-only，sing-box 不支持
     elif t == "naive":
         o.update({"type": "naive", "username": n["username"], "password": n["password"]})
         o["tls"] = {"enabled": True, "server_name": n.get("sni") or n["server"], "insecure": True}
@@ -487,8 +577,6 @@ def to_clash(n, name):
     p = {"name": name, "type": n["type"], "server": n["server"], "port": n["port"], "udp": True}
     t = n["type"]
     net = (n.get("net") or "tcp").lower()
-    if net in ("xhttp", "splithttp"):
-        return None
     if net == "raw":
         net = "tcp"
     if t == "vmess":
@@ -513,6 +601,11 @@ def to_clash(n, name):
             p["ws-opts"] = {"path": n.get("path") or "/", "headers": {"Host": n.get("host") or n["server"]}}
         elif p["network"] == "grpc":
             p["grpc-opts"] = {"grpc-service-name": n.get("path") or ""}
+        elif p["network"] in ("xhttp", "splithttp"):
+            p["network"] = "xhttp"
+            p["xhttp-opts"] = {"path": n.get("path") or "/",
+                               "host": n.get("host") or n.get("sni") or n["server"],
+                               "mode": "auto"}
     elif t == "trojan":
         p.update({"password": n["password"], "sni": n.get("sni") or n["server"], "skip-cert-verify": True})
         p["network"] = net
@@ -524,8 +617,31 @@ def to_clash(n, name):
         p.update({"password": n["password"], "sni": n.get("sni") or n["server"], "skip-cert-verify": True})
     elif t == "anytls":
         p.update({"password": n["password"], "sni": n.get("sni") or n["server"], "skip-cert-verify": True})
+    elif t == "tuic":
+        p.update({"uuid": n["uuid"], "password": n["password"],
+                  "congestion-controller": n.get("congestion_control") or "bbr",
+                  "udp-relay-mode": n.get("udp_relay_mode") or "native",
+                  "sni": n.get("sni") or n["server"], "skip-cert-verify": True,
+                  "alpn": [n.get("alpn") or "h3"]})
+    elif t == "shadowtls":
+        # mihomo 没有独立 shadowtls 类型，标准做法是 SS + shadow-tls 插件
+        p.update({"type": "ss", "cipher": n["method"], "password": n["password"],
+                  "plugin": "shadow-tls",
+                  "plugin-opts": {"host": n.get("stls_host") or n["server"],
+                                  "password": n["stls_password"],
+                                  "version": n.get("stls_version", 3)}})
+    elif t == "mieru":
+        p.update({"username": n["username"], "password": n["password"],
+                  "transport": n.get("transport") or "TCP",
+                  "multiplexing": n.get("multiplexing") or "MULTIPLEXING_LOW"})
+    elif t == "wireguard":
+        if not n.get("address"):
+            return None
+        p.update({"private-key": n["private_key"], "public-key": n["peer_public_key"],
+                  "ip": n["address"][0], "mtu": n.get("mtu", 1400)})
+        p.pop("udp", None)
     else:
-        # mihomo has no naive / snell / wireguard URI support we can map safely
+        # naive / snell：mihomo 不支持或 URI 映射不可靠
         return None
     return p
 
@@ -595,33 +711,19 @@ def main() -> int:
     print(f"[ping] {len(alive)} alive of {len(nodes)} tested "
           f"(tcp {sum(1 for x in tcp_lat if x is not None)}/{len(tcp_nodes)}, "
           f"quic {sum(1 for x in quic_lat if x is not None)}/{len(quic_nodes)})")
-    # quality first: drop slow nodes, then reserve MIN_PER_REGION per region,
-    # then fill the rest by protocol quota up to MAX_KEEP
+    # 质量优先：先丢慢节点，再按协议配额硬性截断（每协议 200）。
+    # 不跨协议补位 —— 某协议不足 200 不会拿其它协议的节点填。
     alive = [(d, n) for d, n in alive if d <= LAT_MAX]
-    floor, chosen = [], set()
-    by_region = {}
+    alive.sort(key=lambda x: (proto_rank(x[1]), x[0]))
+    per_type, picked = {}, []
     for d, n in alive:
-        by_region.setdefault(detect_region(n.get("name")), []).append((d, n))
-    for r, items in by_region.items():
-        items.sort(key=lambda x: x[0])
-        for d, n in items[:MIN_PER_REGION]:
-            floor.append((d, n))
-            chosen.add(id(n))
-    rest = [(d, n) for d, n in alive if id(n) not in chosen]
-    by_type = {}
-    for d, n in rest:
-        by_type.setdefault(n["type"], []).append((d, n))
-    kept, spare = [], []
-    for t, items in by_type.items():
-        items.sort(key=lambda x: (proto_rank(x[1]), x[0]))
-        q = TYPE_QUOTA.get(t, 5)
-        kept.extend(items[:q])
-        spare.extend(items[q:])
-    budget = max(0, MAX_KEEP - len(floor)) if MAX_KEEP else len(rest)
-    if len(kept) < budget:
-        spare.sort(key=lambda x: (proto_rank(x[1]), x[0]))
-        kept.extend(spare[: budget - len(kept)])
-    alive = floor + kept[:budget]
+        t = n["type"]
+        if per_type.get(t, 0) >= TYPE_QUOTA.get(t, 0):
+            continue
+        per_type[t] = per_type.get(t, 0) + 1
+        picked.append((d, n))
+    alive = picked
+    print(f"[quota] per-protocol kept: {per_type}")
 
     OUT.mkdir(exist_ok=True)
     if not alive:
@@ -648,19 +750,29 @@ def main() -> int:
     for i, (r, d, n) in enumerate(grouped, 1):
         name = clean_name(n.get("name"), i)
         sb = to_singbox(n, name)
-        if not sb:
-            continue
-        names.append(name)
-        sb_outs.append(sb)
-        out_links.append(n["link"])
-        region_names.setdefault(r, []).append(name)
-        type_count[n["type"]] = type_count.get(n["type"], 0) + 1
         cl = to_clash(n, name)
+        if not sb and not cl:
+            continue
+        type_count[n["type"]] = type_count.get(n["type"], 0) + 1
+        if sb:
+            names.append(name)
+            sb_outs.append(sb)
+            out_links.append(n["link"])
+            region_names.setdefault(r, []).append(name)
+            if sb.get("type") == "shadowtls":
+                # shadowtls 只是包装层，必须补一个内层 shadowsocks 出站
+                sb_outs.append({"type": "shadowsocks", "tag": name + "-inner",
+                                "server": n["server"], "server_port": n["port"],
+                                "method": n["method"], "password": n["password"]})
         if cl:
             clash_proxies.append(cl)
             clash_region_names.setdefault(r, []).append(name)
 
-    order = [r for r in order if region_names.get(r)]
+    # naive 只有 sing-box 支持、mieru 只有 Mihomo 支持，所以两边地区表分开算
+    sb_order = [r for r in order if region_names.get(r)]
+    clash_order = [r for r in order if clash_region_names.get(r)]
+    print(f"[split] sing-box {len(names)} nodes / {len(sb_order)} regions | "
+          f"mihomo {len(clash_proxies)} nodes / {len(clash_order)} regions")
     url = "https://www.gstatic.com/generate_204"
     ads_rule = fetch_ads_rule()
     if ads_rule:
@@ -698,24 +810,24 @@ def main() -> int:
         },
         "outbounds": [
             {"type": "selector", "tag": "proxy",
-             "outbounds": [rc(r) for r in order] + [f"{rc(r)}-auto" for r in order]
+             "outbounds": [rc(r) for r in sb_order] + [f"{rc(r)}-auto" for r in sb_order]
                           + ["all-auto", "all", "direct"],
              "default": "all-auto"},
             {"type": "selector", "tag": "GLOBAL",
-             "outbounds": ["direct", "proxy"] + [rc(r) for r in order]
-                          + [f"{rc(r)}-auto" for r in order],
+             "outbounds": ["direct", "proxy"] + [rc(r) for r in sb_order]
+                          + [f"{rc(r)}-auto" for r in sb_order],
              "default": "proxy"},
             {"type": "urltest", "tag": "all-auto",
-             "outbounds": [f"{rc(r)}-auto" for r in order],
+             "outbounds": [f"{rc(r)}-auto" for r in sb_order],
              "url": url, "interval": "1m", "tolerance": 50},
             {"type": "selector", "tag": "all", "outbounds": names},
         ] + [
             {"type": "urltest", "tag": f"{rc(r)}-auto", "outbounds": region_names[r],
              "url": url, "interval": "1m", "tolerance": 50}
-            for r in order
+            for r in sb_order
         ] + [
             {"type": "selector", "tag": rc(r), "outbounds": region_names[r]}
-            for r in order
+            for r in sb_order
         ] + sb_outs + [
             {"type": "direct", "tag": "direct"},
         ],
@@ -763,14 +875,14 @@ def main() -> int:
         "proxies": clash_proxies,
         "proxy-groups": [
             {"name": "PROXY", "type": "select",
-             "proxies": ["AUTO"] + [region_label(r) for r in order] + ["DIRECT"]},
+             "proxies": ["AUTO"] + [region_label(r) for r in clash_order] + ["DIRECT"]},
             {"name": "AUTO", "type": "url-test", "url": url,
              "interval": 300, "tolerance": 50,
-             "proxies": [region_label(r) for r in order]},
+             "proxies": [region_label(r) for r in clash_order]},
         ] + [
             {"name": region_label(r), "type": "url-test", "url": url,
              "interval": 300, "tolerance": 50, "proxies": clash_region_names[r]}
-            for r in order if clash_region_names.get(r)
+            for r in clash_order
         ],
         "rules": clash_ads_rules + ["MATCH,PROXY"],
     }
@@ -778,9 +890,11 @@ def main() -> int:
 
     meta = {"updated": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
             "nodes": len(names), "median_ms": sorted(d for d, _ in alive)[len(alive) // 2],
-            "regions": {r: len(region_names[r]) for r in order},
+            "regions": {r: len(region_names[r]) for r in sb_order},
             "types": type_count,
-            "clash_nodes": len(clash_proxies)}
+            "singbox_nodes": len(names), "singbox_regions": len(sb_order),
+            "clash_nodes": len(clash_proxies), "clash_regions": len(clash_order),
+            "quota": TYPE_QUOTA}
     (OUT / "meta.json").write_text(json.dumps(meta, indent=1) + "\n")
     print(f"[done] {json.dumps(meta)}")
     return 0

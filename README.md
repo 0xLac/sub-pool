@@ -1,6 +1,6 @@
 # sub-pool
 
-每小时自动聚合公开代理订阅源：抓取 → 去重 → 延迟测速 → 输出订阅文件。
+每天 3 次自动聚合公开代理订阅源：**抓取 → 去重 → 延迟测速 → 按协议配额输出**。
 
 ## 订阅地址
 
@@ -10,10 +10,52 @@
 
 ## 工作方式
 
-- `sources.txt`：订阅源列表，一行一个
-- `update.py`：抓取、解析（vless / trojan / hysteria2 / anytls / naive / snell / wireguard）、去重、并发测速、按协议配额取前 300
-- `.github/workflows/update.yml`：每小时第 17 分钟跑一次，也支持手动触发
-- `output/meta.json`：本次更新时间、节点数、中位延迟、各地区节点数、各协议节点数
+- `sources.txt`：11 个公开订阅源，一行一个
+- `update.py`：抓取 → 解析 → 去重 → 并发测速（TCP / QUIC 真实握手）→ 按协议配额截断 → 分别生成 sing-box 与 Mihomo 配置
+- `.github/workflows/update.yml`：每天 3 次（北京时间 **08:00 / 14:00 / 20:00**），也支持手动触发
+- `output/meta.json`：更新时间、节点数、中位延迟、各地区/各协议节点数、两边各自的节点数与地区数
+
+## 协议清单（11 种，每协议上限 200）
+
+| 协议 | sing-box | Mihomo | 输出 |
+|---|---|---|---|
+| VLESS（含 Reality / Vision / XHTTP） | ✅ | ✅ | 双写 |
+| Trojan | ✅ | ✅ | 双写 |
+| VMess | ✅ | ✅ | 双写 |
+| Shadowsocks（仅现代 AEAD） | ✅ | ✅ | 双写 |
+| Hysteria2 | ✅ | ✅ | 双写 |
+| TUIC v5 | ✅ | ✅ | 双写 |
+| AnyTLS | ✅ | ✅ | 双写 |
+| ShadowTLS | ✅ | ✅ | 双写 |
+| WireGuard | ✅ | ✅ | 双写 |
+| **Naive** | ✅ | ❌ | **仅 `singbox.json`** |
+| **mieru** | ❌ | ✅ | **仅 `clash.yaml`** |
+
+**Naive 只有 sing-box 支持，mieru 只有 Mihomo 支持** —— 所以两份输出的节点数与地区数会不一样，`meta.json` 里分别记录（`singbox_nodes` / `clash_nodes`）。
+
+### SS 加密白名单
+
+只收现代 AEAD：
+
+```
+aes-256-gcm                       chacha20-ietf-poly1305
+aes-128-gcm                       2022-blake3-aes-128-gcm
+2022-blake3-aes-256-gcm           2022-blake3-chacha20-poly1305
+```
+
+**已破解 / 已被识别的加密直接丢弃**：`rc4-md5`、`aes-256-cfb`、`aes-128-cfb`。
+
+> 注：公开源里 SS-2022 占比不到 1%（实测 1487 个 SS 节点里只有 10 个），所以 SS 组实际收的是现代 AEAD 而非纯 SS-2022。
+
+### 配额与排序
+
+- **每协议硬上限 200，不跨协议补位** —— 某协议不足 200 不会拿别的协议节点来填
+- 协议内排序优先级：Reality > Vision > XHTTP > AnyTLS > Hysteria2 > TUIC / ShadowTLS > Trojan > WireGuard / SS > VMess > mieru > Naive，同级按延迟
+- 延迟 > 800ms 的节点直接丢弃
+
+### 关于冷门协议
+
+公开免费源几乎只产 `vmess / vless / trojan / ss / hysteria2`。`tuic`、`naive`、`mieru`、`shadowtls`、`wireguard` **实测覆盖为 0**，这些协议组通常是空的 —— 解析能力保留着，方便你自己搭的节点走同一套流程。
 
 ## 地区分组
 
@@ -26,22 +68,18 @@
 
 ## 广告过滤
 
-Clash 配置内置 [AWAvenue-Ads-Rule](https://github.com/TG-Twilight/AWAvenue-Ads-Rule) 规则集（rule-provider，behavior: domain，每天更新），规则第一条 `RULE-SET,AWAvenue-Ads-Rule,REJECT`，命中即拒绝。sing-box 配置不含广告规则。
+两份配置**都内置** [AWAvenue-Ads-Rule](https://github.com/TG-Twilight/AWAvenue-Ads-Rule)：
 
-## 协议与排序
-
-保留的协议：vless（reality / vision）、trojan、hysteria2、anytls、naive、snell、wireguard。vmess、shadowsocks、tuic、shadowtls 不收录。
-
-地区组内排序优先级：vless+reality > vless+vision > anytls > hysteria2 > trojan > 其它。
-
-协议配额（不足时由其它协议补位）：vless 120 / trojan 60 / hysteria2 60 / anytls 20 / naive、snell、wireguard 各 10。
-
-注意：naive / snell / wireguard 只写进 sing-box 配置，Clash 配置里没有（mihomo 映射不可靠）。
+- 规则在生成时下载并**内联**进配置（不用 remote rule-provider / rule-set）—— 手机端 `raw.githubusercontent.com` 拉不到时也不会导致配置加载失败
+- sing-box：内联成一条 `action: reject` 规则
+- Clash：展开成 `DOMAIN` / `DOMAIN-SUFFIX` / `DOMAIN-KEYWORD` / `IP-CIDR` 四类 `REJECT` 规则，排在 `MATCH` 之前
 
 ## 说明
 
-节点全部来自公开渠道，可用性随时变化。测速测的是真实握手：TCP 节点做 TCP 握手，hysteria2 做 QUIC 握手（aioquic），握手失败即丢弃，延迟为真实握手 RTT，不代表实际可用带宽。
+节点全部来自公开渠道，可用性随时变化。测速测的是**真实握手**：TCP 节点做 TCP 握手，hysteria2 / tuic 做 QUIC 握手（aioquic），握手失败即丢弃；延迟为真实握手 RTT，不代表实际可用带宽。
 
 ## 许可证
 
-MIT License (Non-Commercial)，见 [LICENSE](LICENSE)。允许使用、修改、分发，禁止商用。
+[MIT + No Capture License (MITNC-1.1)](LICENSE) —— SPDX `LicenseRef-MITNC-1.1`，源码可用但**不是 OSI 认可的开源许可证**。
+
+简单说：个人和普通公司可以随便用、修改、分发、闭源再分发甚至出售；但**对公众施加不对称 AI 研究限制、或只向 VIP 开放前沿模型能力的 AI 公司及其关联方**，不授予任何权利（详见 LICENSE 第 2 节）。

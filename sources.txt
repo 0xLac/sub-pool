@@ -1,4 +1,5 @@
 # Public subscription sources (base64 or plain link lists). One URL per line.
+# 只抓公开免费源；协议过滤在 update.py 里做（见 KEEP_TYPES / SS_METHODS）。
 https://raw.githubusercontent.com/Surfboardv2ray/TGParse/main/splitted/mixed
 https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/v2ray.txt
 https://raw.githubusercontent.com/ermaozi01/free_clash_vpn/main/subscribe/v2ray.txt
@@ -7,3 +8,6 @@ https://raw.githubusercontent.com/mahdibland/V2RayAggregator/master/Eternity.txt
 https://raw.githubusercontent.com/ripaojiedian/freenode/main/sub
 https://raw.githubusercontent.com/Pawdroid/Free-servers/main/sub
 https://raw.githubusercontent.com/freefq/free/master/v2
+https://raw.githubusercontent.com/lanzm/MetaFetch/master/list.txt
+https://raw.githubusercontent.com/haiwanai/free-nodes/main/sub.txt
+https://raw.githubusercontent.com/zhuhaiuk/free-nodes/main/nodes.txt
