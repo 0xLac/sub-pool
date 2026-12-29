@@ -773,7 +773,7 @@ def main() -> int:
     clash_order = [r for r in order if clash_region_names.get(r)]
     print(f"[split] sing-box {len(names)} nodes / {len(sb_order)} regions | "
           f"mihomo {len(clash_proxies)} nodes / {len(clash_order)} regions")
-    url = "https://www.gstatic.com/generate_204"
+    url = "http://cp.cloudflare.com/generate_204"
     ads_rule = fetch_ads_rule()
     if ads_rule:
         print(f"[ads] inline reject rule: { {k: len(v) for k, v in ads_rule.items()} }")
