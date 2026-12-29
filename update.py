@@ -388,6 +388,10 @@ FLAG_TO_CODE = {
     "\U0001F1E8\U0001F1FE": "CY", "\U0001F1EE\U0001F1F8": "IS", "\U0001F1F1\U0001F1FA": "LU", "\U0001F1F2\U0001F1F9": "MT",
     "\U0001F1E8\U0001F1F7": "CR", "\U0001F1F5\U0001F1E6": "PA", "\U0001F1F5\U0001F1EA": "PE", "\U0001F1E8\U0001F1F4": "CO",
     "\U0001F1FA\U0001F1FE": "UY", "\U0001F1F5\U0001F1FE": "PY", "\U0001F1FB\U0001F1EA": "VE", "\U0001F1F2\U0001F1F4": "MO",
+    "\U0001F1E7\U0001F1EA": "BE", "\U0001F1E6\U0001F1F1": "AL", "\U0001F1E7\U0001F1E6": "BA", "\U0001F1F2\U0001F1EA": "ME",
+    "\U0001F1F2\U0001F1F0": "MK", "\U0001F1E7\U0001F1F4": "BO", "\U0001F1EA\U0001F1E8": "EC", "\U0001F1E9\U0001F1F4": "DO",
+    "\U0001F1ED\U0001F1F3": "HN", "\U0001F1F3\U0001F1EE": "NI", "\U0001F1F8\U0001F1FB": "SV", "\U0001F1EC\U0001F1F9": "GT",
+    "\U0001F1E8\U0001F1FA": "CU", "\U0001F1EF\U0001F1F2": "JM", "\U0001F1F9\U0001F1F9": "TT", "\U0001F1E7\U0001F1F8": "BS",
 }
 
 # (code, chinese name, keyword patterns matched as whole tokens)
@@ -409,6 +413,71 @@ REGION_RULES = [
     ("TR", "\u571f\u8033\u5176", ["\u571f\u8033\u5176", "\u4f0a\u65af\u5766\u5e03\u5c14", "turkey", "turkiye", "istanbul", "tr"]),
     ("AR", "\u963f\u6839\u5ef7", ["\u963f\u6839\u5ef7", "argentina", "ar"]),
     ("LK", "\u65af\u91cc\u5170\u5361", ["\u65af\u91cc\u5170\u5361", "srilanka", "sri lanka", "lk"]),
+    # —— 以下为扩充：覆盖 FLAG_TO_CODE 里其余常见地区，降低落到 OTHER 的比例 ——
+    ("IT", "意大利", ["意大利", "米兰", "罗马", "italy", "milano", "milan", "rome", "it"]),
+    ("ES", "西班牙", ["西班牙", "马德里", "巴塞罗那", "spain", "madrid", "barcelona", "es"]),
+    ("CH", "瑞士", ["瑞士", "苏黎世", "switzerland", "zurich", "geneva", "ch"]),
+    ("SE", "瑞典", ["瑞典", "斯德哥尔摩", "sweden", "stockholm", "se"]),
+    ("PL", "波兰", ["波兰", "华沙", "poland", "warsaw", "pl"]),
+    ("UA", "乌克兰", ["乌克兰", "基辅", "ukraine", "kyiv", "kiev", "ua"]),
+    ("VN", "越南", ["越南", "胡志明", "河内", "vietnam", "ho chi minh", "hanoi", "vn"]),
+    ("TH", "泰国", ["泰国", "曼谷", "thailand", "bangkok", "th"]),
+    ("MY", "马来西亚", ["马来西亚", "吉隆坡", "malaysia", "kuala lumpur", "my"]),
+    ("PH", "菲律宾", ["菲律宾", "马尼拉", "philippines", "manila", "ph"]),
+    ("ID", "印尼", ["印尼", "印度尼西亚", "雅加达", "indonesia", "jakarta", "id"]),
+    ("BR", "巴西", ["巴西", "圣保罗", "brazil", "sao paulo", "br"]),
+    ("ZA", "南非", ["南非", "约翰内斯堡", "south africa", "johannesburg", "za"]),
+    ("AE", "阿联酋", ["阿联酋", "迪拜", "united arab emirates", "dubai", "uae", "ae"]),
+    ("IL", "以色列", ["以色列", "特拉维夫", "israel", "tel aviv", "il"]),
+    ("IR", "伊朗", ["伊朗", "德黑兰", "iran", "tehran", "ir"]),
+    ("KZ", "哈萨克斯坦", ["哈萨克", "阿拉木图", "kazakhstan", "almaty", "kz"]),
+    ("RO", "罗马尼亚", ["罗马尼亚", "布加勒斯特", "romania", "bucharest", "ro"]),
+    ("FI", "芬兰", ["芬兰", "赫尔辛基", "finland", "helsinki", "fi"]),
+    ("NO", "挪威", ["挪威", "奥斯陆", "norway", "oslo", "no"]),
+    ("DK", "丹麦", ["丹麦", "哥本哈根", "denmark", "copenhagen", "dk"]),
+    ("IE", "爱尔兰", ["爱尔兰", "都柏林", "ireland", "dublin", "ie"]),
+    ("PT", "葡萄牙", ["葡萄牙", "里斯本", "portugal", "lisbon", "pt"]),
+    ("CZ", "捷克", ["捷克", "布拉格", "czech", "prague", "cz"]),
+    ("AT", "奥地利", ["奥地利", "维也纳", "austria", "vienna", "at"]),
+    ("BG", "保加利亚", ["保加利亚", "索非亚", "bulgaria", "sofia", "bg"]),
+    ("LT", "立陶宛", ["立陶宛", "维尔纽斯", "lithuania", "vilnius", "lt"]),
+    ("LV", "拉脱维亚", ["拉脱维亚", "里加", "latvia", "riga", "lv"]),
+    ("EE", "爱沙尼亚", ["爱沙尼亚", "塔林", "estonia", "tallinn", "ee"]),
+    ("HU", "匈牙利", ["匈牙利", "布达佩斯", "hungary", "budapest", "hu"]),
+    ("GR", "希腊", ["希腊", "雅典", "greece", "athens", "gr"]),
+    ("MX", "墨西哥", ["墨西哥", "mexico", "mx"]),
+    ("CL", "智利", ["智利", "圣地亚哥", "chile", "santiago", "cl"]),
+    ("NZ", "新西兰", ["新西兰", "new zealand", "auckland", "nz"]),
+    ("KH", "柬埔寨", ["柬埔寨", "金边", "cambodia", "phnom penh", "kh"]),
+    ("BD", "孟加拉", ["孟加拉", "达卡", "bangladesh", "dhaka", "bd"]),
+    ("PK", "巴基斯坦", ["巴基斯坦", "卡拉奇", "pakistan", "karachi", "pk"]),
+    ("NG", "尼日利亚", ["尼日利亚", "拉各斯", "nigeria", "lagos", "ng"]),
+    ("EG", "埃及", ["埃及", "开罗", "egypt", "cairo", "eg"]),
+    ("SA", "沙特", ["沙特", "利雅得", "saudi", "riyadh", "sa"]),
+    ("QA", "卡塔尔", ["卡塔尔", "多哈", "qatar", "doha", "qa"]),
+    ("AM", "亚美尼亚", ["亚美尼亚", "埃里温", "armenia", "yerevan", "am"]),
+    ("GE", "格鲁吉亚", ["格鲁吉亚", "第比利斯", "georgia", "tbilisi", "ge"]),
+    ("AZ", "阿塞拜疆", ["阿塞拜疆", "巴库", "azerbaijan", "baku", "az"]),
+    ("BY", "白俄罗斯", ["白俄罗斯", "明斯克", "belarus", "minsk", "by"]),
+    ("SK", "斯洛伐克", ["斯洛伐克", "布拉迪斯拉发", "slovakia", "bratislava", "sk"]),
+    ("SI", "斯洛文尼亚", ["斯洛文尼亚", "卢布尔雅那", "slovenia", "ljubljana", "si"]),
+    ("HR", "克罗地亚", ["克罗地亚", "萨格勒布", "croatia", "zagreb", "hr"]),
+    ("RS", "塞尔维亚", ["塞尔维亚", "贝尔格莱德", "serbia", "belgrade", "rs"]),
+    ("CY", "塞浦路斯", ["塞浦路斯", "cyprus", "cy"]),
+    ("IS", "冰岛", ["冰岛", "雷克雅未克", "iceland", "reykjavik", "is"]),
+    ("LU", "卢森堡", ["卢森堡", "luxembourg", "lu"]),
+    ("MT", "马耳他", ["马耳他", "malta", "mt"]),
+    ("CR", "哥斯达黎加", ["哥斯达黎加", "costa rica", "cr"]),
+    ("PA", "巴拿马", ["巴拿马", "panama", "pa"]),
+    ("PE", "秘鲁", ["秘鲁", "利马", "peru", "lima", "pe"]),
+    ("CO", "哥伦比亚", ["哥伦比亚", "波哥大", "colombia", "bogota", "co"]),
+    ("UY", "乌拉圭", ["乌拉圭", "uruguay", "uy"]),
+    ("PY", "巴拉圭", ["巴拉圭", "paraguay", "py"]),
+    ("VE", "委内瑞拉", ["委内瑞拉", "venezuela", "ve"]),
+    ("MO", "澳门", ["澳门", "macau", "macao", "mo"]),
+    ("BE", "比利时", ["比利时", "布鲁塞尔", "belgium", "brussels", "be"]),
+    ("MD", "摩尔多瓦", ["摩尔多瓦", "moldova", "md"]),
+    ("MN", "蒙古", ["蒙古", "mongolia", "mn"]),
 ]
 
 REGION_ORDER = ["HK", "TW", "JP", "SG", "US", "KR", "GB", "DE", "NL", "FR", "CA", "AU", "RU", "TR", "IN", "AR", "LK"]
@@ -430,6 +499,10 @@ EXTRA_CN = {
     "NZ": "\u65b0\u897f\u5170", "ZA": "\u5357\u975e", "NG": "\u5c3c\u65e5\u5229\u4e9a", "EG": "\u57c3\u53ca",
     "CR": "\u54e5\u65af\u8fbe\u9ece\u52a0", "PA": "\u5df4\u62ff\u9a6c", "PE": "\u79d8\u9c81", "CO": "\u54e5\u4f26\u6bd4\u4e9a",
     "UY": "\u4e4c\u62c9\u572d", "PY": "\u5df4\u62c9\u572d", "VE": "\u59d4\u5185\u745e\u62c9",
+    # 新增国旗对应的中文名（这些地区只有国旗识别，无文字匹配规则）
+    "BA": "波黑", "BO": "玻利维亚", "BS": "巴哈马", "CU": "古巴", "DO": "多米尼加",
+    "EC": "厄瓜多尔", "GT": "危地马拉", "HN": "洪都拉斯", "JM": "牙买加", "ME": "黑山",
+    "MK": "北马其顿", "NI": "尼加拉瓜", "SV": "萨尔瓦多", "TT": "特立尼达和多巴哥",
 }
 
 
@@ -713,10 +786,27 @@ def main() -> int:
           f"quic {sum(1 for x in quic_lat if x is not None)}/{len(quic_nodes)})")
     # 质量优先：先丢慢节点，再按协议配额硬性截断（每协议 200）。
     # 不跨协议补位 —— 某协议不足 200 不会拿其它协议的节点填。
+    # 两轮选取：先给每个「真实地区」保底 MIN_PER_REGION 个（免得小地区
+    # 一两个节点全死就整组报废），再把剩余名额按协议配额填满。
+    # OTHER（识别不出地区）不参与保底，它本来就已经是最大的一类。
     alive = [(d, n) for d, n in alive if d <= LAT_MAX]
     alive.sort(key=lambda x: (proto_rank(x[1]), x[0]))
-    per_type, picked = {}, []
-    for d, n in alive:
+    per_type, region_cnt, picked, picked_ids = {}, {}, [], set()
+    for d, n in alive:  # 第一轮：地区保底
+        t = n["type"]
+        if per_type.get(t, 0) >= TYPE_QUOTA.get(t, 0):
+            continue
+        r = detect_region(n.get("name"))
+        if r == "OTHER" or region_cnt.get(r, 0) >= MIN_PER_REGION:
+            continue
+        per_type[t] = per_type.get(t, 0) + 1
+        region_cnt[r] = region_cnt.get(r, 0) + 1
+        picked.append((d, n))
+        picked_ids.add(id(n))
+    floor_n = len(picked)
+    for d, n in alive:  # 第二轮：协议配额填满
+        if id(n) in picked_ids:
+            continue
         t = n["type"]
         if per_type.get(t, 0) >= TYPE_QUOTA.get(t, 0):
             continue
@@ -724,6 +814,9 @@ def main() -> int:
         picked.append((d, n))
     alive = picked
     print(f"[quota] per-protocol kept: {per_type}")
+    print(f"[floor] region floor reserved {floor_n} nodes, "
+          f"{len([r for r in region_cnt if region_cnt[r] >= MIN_PER_REGION])} regions "
+          f"reached MIN_PER_REGION={MIN_PER_REGION}")
 
     OUT.mkdir(exist_ok=True)
     if not alive:
